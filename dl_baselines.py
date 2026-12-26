@@ -138,7 +138,7 @@ def inner_split(folds, train_idx, frac=0.1, grouped=True):
     return train_idx[tr], train_idx[va]
 
 
-def fold_column(folds, split):
+def fold_column(folds, split, usable=None):
     """Test-fold label of every image: the grouped folds of the ablation, or an ordinary stratified
     random 5-fold split that ignores near-duplicate groups (same split as the RF leakage test), or one fold per
     fruit in alphabetical order (leave one fruit out, as in the hand-crafted cross-source test)"""
@@ -146,9 +146,11 @@ def fold_column(folds, split):
         return folds['fold_all'].values
     if split == 'lofo':
         return folds['fruit'].map({f: k for k, f in enumerate(sorted(folds['fruit'].unique()))}).values
-    col = np.empty(len(folds), int)
-    for k, (_, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=SEED).split(folds, folds['y'].values)):
-        col[te] = k
+    # random split: drawn on the usable rows only (with --exclude this is the split of the cleaned-data RF test)
+    rows = np.arange(len(folds)) if usable is None else np.where(usable)[0]
+    col = np.full(len(folds), -1, int)
+    for k, (_, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=SEED).split(rows, folds['y'].values[rows])):
+        col[rows[te]] = k
     return col
 
 
@@ -194,7 +196,11 @@ class ArrayDataset:
         i = self.idx[n]
         x = self.rgb[i].astype(np.float32) / 255
         x = (x - MEAN) / STD
-        if self.use_depth:
+        if self.use_depth == 'depth':
+            # depth only (revision 2): the depth map replicated to three channels, so the ImageNet stem is kept
+            d = (self.depth[i].astype(np.float32) / 255 - 0.5) / 0.25
+            x = np.repeat(d[:, :, None], 3, 2)
+        elif self.use_depth:
             d = (self.depth[i].astype(np.float32) / 255 - 0.5) / 0.25
             x = np.concatenate([x, d[:, :, None]], 2)
         if self.train:
@@ -218,6 +224,57 @@ class ArrayDataset:
         return torch.from_numpy(np.ascontiguousarray(x.transpose(2, 0, 1))), int(self.y[i])
 
 
+class FusionNet:
+    """RGB-D fusion beyond the 4-channel stem (revision 2).
+
+    late:  two ImageNet-pretrained backbones (RGB, 3 ch; depth, 1 ch); their last feature maps are
+           concatenated channel-wise and classified by global pooling + linear head (feature-level fusion)
+    xattn: same two backbones; RGB tokens attend to depth tokens with one multi-head cross-attention
+           layer (residual, layer norm) before pooling + linear head
+    forward_features / forward_head are exposed so that Grad-CAM works exactly as for timm models.
+    """
+
+    def __new__(cls, backbone, fusion, pretrained=True, dim=256, heads=4):
+        import torch
+        import timm
+        nn = torch.nn
+
+        class _Fusion(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.rgb = timm.create_model(backbone, pretrained=pretrained, num_classes=0, global_pool='', in_chans=3)
+                self.dep = timm.create_model(backbone, pretrained=pretrained, num_classes=0, global_pool='', in_chans=1)
+                c = self.rgb.num_features
+                if fusion == 'late':
+                    self.head = nn.Linear(2 * c, 2)
+                else:
+                    self.q = nn.Conv2d(c, dim, 1)
+                    self.kv = nn.Conv2d(c, dim, 1)
+                    self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+                    self.norm = nn.LayerNorm(dim)
+                    self.head = nn.Linear(dim, 2)
+
+            def forward_features(self, x):
+                fr = self.rgb.forward_features(x[:, :3])
+                fd = self.dep.forward_features(x[:, 3:4])
+                if fusion == 'late':
+                    return torch.cat([fr, fd], 1)
+                b, _, h, w = fr.shape
+                q = self.q(fr).flatten(2).transpose(1, 2)
+                kv = self.kv(fd).flatten(2).transpose(1, 2)
+                a, _ = self.attn(q, kv, kv, need_weights=False)
+                z = self.norm(q + a)
+                return z.transpose(1, 2).reshape(b, -1, h, w)
+
+            def forward_head(self, f):
+                return self.head(f.mean((2, 3)))
+
+            def forward(self, x):
+                return self.forward_head(self.forward_features(x))
+
+        return _Fusion()
+
+
 def predict(model, loader, device):
     import torch
     model.eval()
@@ -228,18 +285,20 @@ def predict(model, loader, device):
     return np.concatenate(probs)
 
 
-def grad_cam(model, loader, device, size=56):
-    """Grad-CAM of the predicted class on the last feature map (timm forward_features / forward_head)"""
+def grad_cam(model, loader, device, size=56, target='pred'):
+    """Grad-CAM on the last feature map (timm forward_features / forward_head), of the predicted class
+    (target='pred') or of the true class (target='true')"""
     import torch
     import torch.nn.functional as F
     model.eval()
     cams = []
-    for x, _ in loader:
+    for x, t in loader:
         x = x.to(device)
         feats = model.forward_features(x)
         feats.retain_grad()
         logits = model.forward_head(feats)
-        score = logits.gather(1, logits.argmax(1, keepdim=True)).sum()
+        cls = t.to(device).view(-1, 1) if target == 'true' else logits.argmax(1, keepdim=True)
+        score = logits.gather(1, cls).sum()
         model.zero_grad()
         score.backward()
         w = feats.grad.mean((2, 3), keepdim=True)
@@ -260,26 +319,38 @@ def run_train(args):
     folds = pd.read_csv(find_folds_csv(args.folds_csv))
     rgb = np.load(os.path.join(args.cache, 'rgb.npy'), mmap_mode='r')
     depth = np.load(os.path.join(args.cache, 'depth.npy'), mmap_mode='r')
-    use_depth = args.input == 'rgbd'
-    name = (f"{args.model}_{args.input}" + ('' if args.split == 'grouped' else f"_{args.split}")
-            + ('' if args.seed == SEED else f"_seed{args.seed}"))
+    use_depth = {'rgb': False, 'rgbd': True, 'depth': 'depth'}[args.input]
+    fusion = getattr(args, 'fusion', 'early')
+    if fusion != 'early' and args.input != 'rgbd':
+        raise SystemExit("--fusion late/xattn needs --input rgbd")
+    name = (f"{args.model}_{args.input}" + ('' if fusion == 'early' else f"_{fusion}")
+            + ('' if args.split == 'grouped' else f"_{args.split}")
+            + ('' if args.seed == SEED else f"_seed{args.seed}") + ('_clean' if args.exclude else '')
+            + (f"_{args.tag}" if getattr(args, 'tag', '') else ''))
+    # Cleaned data (revision 2): images listed in --exclude (label conflicts) are dropped from training,
+    # validation and test; folds are otherwise unchanged
+    usable = np.ones(len(folds), bool)
+    if args.exclude:
+        usable = ~folds['path'].isin(set(pd.read_csv(find_folds_csv(args.exclude))['path'])).values
+        print(f"excluding {(~usable).sum()} images listed in {args.exclude}", flush=True)
     out = os.path.join(args.out, name)
     os.makedirs(out, exist_ok=True)
     per_fold_csv = os.path.join(out, 'per_fold.csv')
     done = done_folds(per_fold_csv)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     y = folds['y'].values
-    fold_of = fold_column(folds, args.split)
+    fold_of = fold_column(folds, args.split, usable)
     lr = args.lr or DEFAULT_LR.get(args.model, 3e-4)
     print(f"{name}: split={args.split}, seed={args.seed}, lr={lr}, epochs={args.epochs}, batch={args.batch}, "
+          f"label_smoothing={getattr(args, 'label_smoothing', 0.1)}, "
           f"device={device}", flush=True)
 
     for k in args.folds:
         if k in done:
             print(f"fold {k} already done, skipped")
             continue
-        test_idx = np.where(fold_of == k)[0]
-        train_idx, val_idx = inner_split(folds, np.where(fold_of != k)[0], grouped=args.split != 'random')
+        test_idx = np.where((fold_of == k) & usable)[0]
+        train_idx, val_idx = inner_split(folds, np.where((fold_of != k) & usable)[0], grouped=args.split != 'random')
         if args.limit:
             rs = np.random.RandomState(SEED)
             train_idx, val_idx, test_idx = (rs.permutation(a)[:args.limit] for a in (train_idx, val_idx, test_idx))
@@ -288,14 +359,17 @@ def run_train(args):
             drop_last=train, num_workers=args.workers, pin_memory=True, persistent_workers=args.workers > 0)
         train_dl, val_dl, test_dl = mk(train_idx, True), mk(val_idx, False), mk(test_idx, False)
 
-        model = timm.create_model(args.model, pretrained=not args.no_pretrained, num_classes=2,
-                                  in_chans=4 if use_depth else 3).to(device)
+        if fusion == 'early':
+            model = timm.create_model(args.model, pretrained=not args.no_pretrained, num_classes=2,
+                                      in_chans=4 if args.input == 'rgbd' else 3).to(device)
+        else:
+            model = FusionNet(args.model, fusion, pretrained=not args.no_pretrained).to(device)
         opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.05)
         steps = args.epochs * len(train_dl)
         warm = len(train_dl)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / warm) * 0.5 * (1 + np.cos(np.pi * min(s, steps) / steps)))
         scaler = torch.amp.GradScaler(enabled=device.type == 'cuda')
-        loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=0.1)
+        loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=getattr(args, 'label_smoothing', 0.1))
 
         best, best_state, history, t0 = -1, None, [], time.time()
         for epoch in range(args.epochs):
@@ -326,7 +400,7 @@ def run_train(args):
         pred = (prob >= 0.5).astype(int)
         best_epoch = int(np.argmax([h['val_f1'] for h in history]))
         held = folds['fruit'].values[test_idx[0]] if args.split == 'lofo' else 'all'
-        row = {'model': args.model, 'input': args.input, 'fruit': held, 'fold': k,
+        row = {'model': args.model, 'input': args.input, 'fusion': fusion, 'fruit': held, 'fold': k,
                'n_train': len(train_idx), 'n_val': len(val_idx), 'n_test': len(test_idx),
                'best_epoch': best_epoch, 'val_f1': best, 'train_seconds': train_seconds,
                **metrics(y[test_idx], pred, prob)}
@@ -337,13 +411,15 @@ def run_train(args):
                                  'y': y[test_idx], 'prob': prob}), os.path.join(out, 'oof_predictions.csv'))
         append_csv(pd.DataFrame([row]), per_fold_csv)
 
-        if k == 0 and not args.limit:
-            torch.save(best_state, os.path.join(out, 'fold0_weights.pt'))
+        if (k == 0 or args.cam_all_folds) and not args.limit:
+            if k == 0:
+                torch.save(best_state, os.path.join(out, 'fold0_weights.pt'))
             cam_dl = torch.utils.data.DataLoader(ArrayDataset(rgb, depth, test_idx, y, False, use_depth),
                                                  batch_size=32, num_workers=args.workers)
             cams = grad_cam(model, cam_dl, device)
-            np.savez_compressed(os.path.join(out, 'fold0_gradcam.npz'), cam=cams,
-                                paths=folds['path'].values[test_idx].astype(str), prob=prob)
+            extra = {'cam_true': grad_cam(model, cam_dl, device, target='true')} if args.cam_true else {}
+            np.savez_compressed(os.path.join(out, f'fold{k}_gradcam.npz'), cam=cams,
+                                paths=folds['path'].values[test_idx].astype(str), prob=prob, **extra)
         del model, opt, best_state
         torch.cuda.empty_cache()
 
@@ -357,7 +433,10 @@ def run_yolo(args):
     if not os.path.isdir(png):
         raise SystemExit("Run: python dl_baselines.py prep --png")
     name = os.path.splitext(os.path.basename(args.model))[0]
-    out = os.path.join(args.out, name)
+    usable = np.ones(len(folds), bool)
+    if args.exclude:
+        usable = ~folds['path'].isin(set(pd.read_csv(find_folds_csv(args.exclude))['path'])).values
+    out = os.path.join(args.out, name + ('' if args.seed == SEED else f"_seed{args.seed}") + ('_clean' if args.exclude else ''))
     os.makedirs(out, exist_ok=True)
     per_fold_csv = os.path.join(out, 'per_fold.csv')
     done = done_folds(per_fold_csv)
@@ -367,12 +446,12 @@ def run_yolo(args):
     for k in args.folds:
         if k in done:
             continue
-        test_idx = np.where(folds['fold_all'].values == k)[0]
-        train_idx, val_idx = inner_split(folds, np.where(folds['fold_all'].values != k)[0])
+        test_idx = np.where((folds['fold_all'].values == k) & usable)[0]
+        train_idx, val_idx = inner_split(folds, np.where((folds['fold_all'].values != k) & usable)[0])
         if args.limit:
             rs = np.random.RandomState(SEED)
             train_idx, val_idx, test_idx = (rs.permutation(a)[:args.limit] for a in (train_idx, val_idx, test_idx))
-        root = os.path.join(args.cache, f'yolo_fold{k}')
+        root = os.path.join(args.cache, f'yolo_fold{k}' + ('_clean' if args.exclude else ''))
         for split, idx in (('train', train_idx), ('val', val_idx)):
             for c in classes:
                 os.makedirs(os.path.join(root, split, c), exist_ok=True)
@@ -388,7 +467,7 @@ def run_yolo(args):
         t0 = time.time()
         model = YOLO(args.model)
         # Colour augmentation off (hue / saturation carry the ripeness signal), geometric only, as for the CNNs
-        model.train(data=root, epochs=args.epochs, imgsz=IMG, batch=args.batch, seed=SEED, deterministic=True,
+        model.train(data=root, epochs=args.epochs, imgsz=IMG, batch=args.batch, seed=args.seed, deterministic=True,
                     hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, auto_augment=None, erasing=0.0, fliplr=0.5, flipud=0.5,
                     workers=args.workers, project=os.path.join(out, 'runs'), name=f'fold{k}', exist_ok=True,
                     plots=False, verbose=False, amp=not args.no_amp)
@@ -496,7 +575,7 @@ def main():
     parser.add_argument('--png', action='store_true', help="prep: also write PNGs for YOLO")
     parser.add_argument('--no-amp', action='store_true', help="yolo: skip AMP (its self-check needs CUDA NMS in torchvision)")
     parser.add_argument('--model', default='efficientnet_b0')
-    parser.add_argument('--input', choices=['rgb', 'rgbd'], default='rgb')
+    parser.add_argument('--input', choices=['rgb', 'rgbd', 'depth'], default='rgb')
     parser.add_argument('--epochs', type=int, default=15)
     parser.add_argument('--batch', type=int, default=64)
     parser.add_argument('--lr', type=float, default=None)
@@ -508,6 +587,15 @@ def main():
     parser.add_argument('--seed', type=int, default=SEED,
                         help="train: training seed (folds unchanged); other seeds write to <name>_seed<n>")
     parser.add_argument('--no-pretrained', action='store_true')
+    parser.add_argument('--label-smoothing', type=float, default=0.1, help="train: label smoothing of the loss")
+    parser.add_argument('--tag', default='', help="train: suffix of the output name (e.g. a second training recipe)")
+    parser.add_argument('--fusion', choices=['early', 'late', 'xattn'], default='early',
+                        help="train, rgbd only: 4-channel stem (early), two-backbone feature fusion (late) "
+                             "or RGB-to-depth cross-attention (xattn)")
+    parser.add_argument('--exclude', default='',
+                        help="train: CSV with a 'path' column of images to drop (e.g. label_conflict_images.csv)")
+    parser.add_argument('--cam-all-folds', action='store_true', help="train: save Grad-CAM for every test fold")
+    parser.add_argument('--cam-true', action='store_true', help="train: also save Grad-CAM of the true class")
     parser.add_argument('--detector', default='IDEA-Research/grounding-dino-tiny')
     parser.add_argument('--segmenter', default='facebook/sam2.1-hiera-small')
     parser.add_argument('--box-threshold', type=float, default=0.3)

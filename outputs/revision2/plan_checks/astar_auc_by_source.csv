@@ -1,0 +1,10 @@
+stratum,n,auc,n_ripe
+"pooled, all sources",20862,0.8541235722521148,
+"pooled, main sources",20063,0.8584684350274052,
+banana / main,6880,0.871049661876585,3500.0
+durian / main,3039,0.882322885839835,1800.0
+guava / main,2202,0.9614920068985141,1183.0
+mango / main,4230,0.7908284393063585,1730.0
+mango / secondary (ripe only),399,,399.0
+papaya / main,3712,0.9024137260568806,1656.0
+papaya / secondary (ripe only),400,,400.0

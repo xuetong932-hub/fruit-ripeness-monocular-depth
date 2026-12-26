@@ -1,0 +1,91 @@
+fruit,mode,model,accuracy,f1_score,auc_score,n_train,n_test,selected_3d_features
+all,baseline,SVM,0.8219084491004327,0.8215037417568511,0.8802889576883384,17561,4391,
+all,baseline,Random Forest,0.8458209974948759,0.8455395464503476,0.9136129300346127,17561,4391,
+all,baseline,Gradient Boosting,0.8123434297426554,0.8119816856099142,0.8692049055723403,17561,4391,
+all,baseline,Logistic Regression,0.6961967661125028,0.6883645981629294,0.8131055064190219,17561,4391,
+all,baseline,Ensemble,0.8287406057845593,0.8283961421588106,0.8842768211997506,17561,4391,
+banana,baseline,SVM,0.8359550561797753,0.857418758067046,0.9482666638401911,4655,2225,
+banana,baseline,Random Forest,0.868314606741573,0.8834853679700312,0.9684697814427744,4655,2225,
+banana,baseline,Gradient Boosting,0.8660674157303371,0.881533183703531,0.9630685632317921,4655,2225,
+banana,baseline,Logistic Regression,0.8116853932584269,0.8378111329318753,0.9309827655650478,4655,2225,
+banana,baseline,Ensemble,0.8588764044943821,0.8756896305770031,0.9621110946233368,4655,2225,
+durian,baseline,SVM,0.8264669163545568,0.827250871430829,0.916794765927714,3203,801,
+durian,baseline,Random Forest,0.7403245942571786,0.7407314930411061,0.8389506447309916,3203,801,
+durian,baseline,Gradient Boosting,0.7940074906367042,0.794759855040606,0.9049704630629487,3203,801,
+durian,baseline,Logistic Regression,0.815230961298377,0.8158591699749392,0.9028075970272502,3203,801,
+durian,baseline,Ensemble,0.7940074906367042,0.7945635232096774,0.9016896398399289,3203,801,
+guava,baseline,SVM,0.9480286738351255,0.9475144386733799,0.9804881602914389,1751,558,
+guava,baseline,Random Forest,0.956989247311828,0.9568015019627921,0.9922258652094718,1751,558,
+guava,baseline,Gradient Boosting,0.9354838709677419,0.9356596413069646,0.9889107468123861,1751,558,
+guava,baseline,Logistic Regression,0.9659498207885304,0.9659734802517543,0.993471766848816,1751,558,
+guava,baseline,Ensemble,0.9605734767025089,0.9604602302443366,0.9921165755919854,1751,558,
+mango,baseline,SVM,0.9458844929513415,0.9481727384716055,0.9962815387108974,2444,2199,
+mango,baseline,Random Forest,0.9749886311959982,0.9755700299468735,0.999036279647739,2444,2199,
+mango,baseline,Gradient Boosting,0.9745338790359254,0.9750962649891267,0.9987641147549841,2444,2199,
+mango,baseline,Logistic Regression,0.952705775352433,0.9544715869423049,0.9958952401534388,2444,2199,
+mango,baseline,Ensemble,0.9595270577535243,0.9608847779499237,0.9988465071046518,2444,2199,
+papaya,baseline,SVM,0.9295261239368166,0.9294415329501866,0.9699997637776676,3293,823,
+papaya,baseline,Random Forest,0.9319562575941677,0.9318856594458246,0.9747271632060095,3293,823,
+papaya,baseline,Gradient Boosting,0.9258809234507898,0.925691995590676,0.9716592256631942,3293,823,
+papaya,baseline,Logistic Regression,0.8845686512758202,0.8843993372859275,0.9358833534122316,3293,823,
+papaya,baseline,Ensemble,0.9270959902794653,0.9269361168503171,0.974617910377247,3293,823,
+all,mask,SVM,0.787519927123662,0.7854499578801303,0.8840084452293007,17561,4391,
+all,mask,Random Forest,0.8353450239125484,0.8347692669081991,0.9209156415244253,17561,4391,
+all,mask,Gradient Boosting,0.8310179913459349,0.8304683285474334,0.8915016974313119,17561,4391,
+all,mask,Logistic Regression,0.7952630380323389,0.7946347016858265,0.8619057226142353,17561,4391,
+all,mask,Ensemble,0.8307902527897973,0.830262153333006,0.899770188805505,17561,4391,
+banana,mask,SVM,0.8660674157303371,0.881387832758552,0.955800987853221,4655,2225,
+banana,mask,Random Forest,0.8826966292134831,0.8956189816947524,0.9735627371589681,4655,2225,
+banana,mask,Gradient Boosting,0.8665168539325843,0.8819665783159025,0.9613311640133128,4655,2225,
+banana,mask,Logistic Regression,0.8355056179775281,0.8571955560155331,0.9439757205746224,4655,2225,
+banana,mask,Ensemble,0.8782022471910113,0.8916901404482974,0.9676492202460447,4655,2225,
+durian,mask,SVM,0.797752808988764,0.7982282697191587,0.8946706472718033,3203,801,
+durian,mask,Random Forest,0.7103620474406991,0.7104604086644162,0.8235596773169027,3203,801,
+durian,mask,Gradient Boosting,0.7690387016229713,0.7689153376094484,0.878698469160897,3203,801,
+durian,mask,Logistic Regression,0.7902621722846442,0.7901881801066745,0.8597725973448518,3203,801,
+durian,mask,Ensemble,0.7715355805243446,0.7713284158993399,0.8781744267293401,3203,801,
+guava,mask,SVM,0.9408602150537635,0.9409013078056787,0.9818433515482696,1751,558,
+guava,mask,Random Forest,0.9498207885304659,0.9499574987943058,0.9841530054644808,1751,558,
+guava,mask,Gradient Boosting,0.953405017921147,0.9536521740882489,0.985311475409836,1751,558,
+guava,mask,Logistic Regression,0.9408602150537635,0.9410602754706479,0.9849326047358834,1751,558,
+guava,mask,Ensemble,0.946236559139785,0.9466528459447421,0.9884881602914388,1751,558,
+mango,mask,SVM,0.9549795361527967,0.9565525910680553,0.997172996920417,2444,2199,
+mango,mask,Random Forest,0.9763528876762164,0.976875103204189,0.9996251823437247,2444,2199,
+mango,mask,Gradient Boosting,0.9727148703956344,0.9733596191993327,0.9989505105624291,2444,2199,
+mango,mask,Logistic Regression,0.952705775352433,0.9543418720842097,0.9934653411853693,2444,2199,
+mango,mask,Ensemble,0.9718053660754888,0.9724716065059772,0.9989248473715491,2444,2199,
+papaya,mask,SVM,0.9428918590522479,0.9428452782557044,0.9875687997543289,3293,823,
+papaya,mask,Random Forest,0.9428918590522479,0.9428598008990883,0.9878640776699029,3293,823,
+papaya,mask,Gradient Boosting,0.9441069258809235,0.9440722449719252,0.9852597264545391,3293,823,
+papaya,mask,Logistic Regression,0.93681652490887,0.9367969289091873,0.9691493633808139,3293,823,
+papaya,mask,Ensemble,0.9428918590522479,0.942866046700596,0.9883955779179364,3293,823,
+all,mask3d,SVM,0.7811432475518105,0.7784998009020831,0.8828108200556761,17561,4391,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+all,mask3d,Random Forest,0.8285128672284218,0.8278452028666302,0.9139141005938727,17561,4391,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+all,mask3d,Gradient Boosting,0.8282851286722842,0.8277974027519889,0.8937324559327902,17561,4391,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+all,mask3d,Logistic Regression,0.7913914825780004,0.7901825279816418,0.848145694319562,17561,4391,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+all,mask3d,Ensemble,0.8216807105442951,0.8209228554922856,0.8958196862180534,17561,4391,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+banana,mask3d,SVM,0.8413483146067415,0.8617044188844961,0.9485245797384096,4655,2225,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+banana,mask3d,Random Forest,0.8701123595505618,0.8854200573495441,0.969623336795766,4655,2225,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+banana,mask3d,Gradient Boosting,0.8674157303370786,0.8828322163546408,0.9612622686706379,4655,2225,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+banana,mask3d,Logistic Regression,0.8364044943820225,0.8577077526331521,0.9413417986277461,4655,2225,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+banana,mask3d,Ensemble,0.8732584269662922,0.8877562712681599,0.9637875479617577,4655,2225,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+durian,mask3d,SVM,0.7952559300873908,0.7958740063829292,0.9015625992504603,3203,801,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+durian,mask3d,Random Forest,0.7078651685393258,0.707762108005725,0.8199390205170551,3203,801,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+durian,mask3d,Gradient Boosting,0.7677902621722846,0.76715198118201,0.8865749857079336,3203,801,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+durian,mask3d,Logistic Regression,0.7952559300873908,0.7950311070383888,0.8661817950835293,3203,801,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+durian,mask3d,Ensemble,0.7590511860174781,0.758922487343911,0.88300832115861,3203,801,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+guava,mask3d,SVM,0.9265232974910395,0.9260327531922284,0.9804298724954462,1751,558,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+guava,mask3d,Random Forest,0.9551971326164874,0.9552282634891505,0.9841748633879781,1751,558,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+guava,mask3d,Gradient Boosting,0.946236559139785,0.9465217393325945,0.9848597449908926,1751,558,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+guava,mask3d,Logistic Regression,0.9336917562724014,0.9341656194873045,0.9822659380692169,1751,558,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+guava,mask3d,Ensemble,0.953405017921147,0.9536521740882489,0.9875701275045536,1751,558,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+mango,mask3d,SVM,0.9463392451114143,0.9485909770237252,0.9963017991247501,2444,2199,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+mango,mask3d,Random Forest,0.9722601182355616,0.9729262480115792,0.9992469879518072,2444,2199,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+mango,mask3d,Gradient Boosting,0.9731696225557072,0.9738343826800571,0.9990774758225728,2444,2199,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+mango,mask3d,Logistic Regression,0.9495225102319236,0.9513210820559594,0.9943405910638068,2444,2199,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+mango,mask3d,Ensemble,0.967712596634834,0.9686094766615176,0.9987870765573506,2444,2199,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+papaya,mask3d,SVM,0.9404617253948967,0.940421085835075,0.9878876999031488,3293,823,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+papaya,mask3d,Random Forest,0.9380315917375456,0.937981046617892,0.9874182080173859,3293,823,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+papaya,mask3d,Gradient Boosting,0.9380315917375456,0.9379892934201801,0.9849112985141615,3293,823,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+papaya,mask3d,Logistic Regression,0.9356014580801945,0.9355841490218124,0.9660312285923511,3293,823,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation
+papaya,mask3d,Ensemble,0.9501822600243013,0.9501542944013324,0.987875888786526,3293,823,d_grad_mean d_grad_std d_rough d_lap_absmean d_si_mean d_si_std d_nz_mean d_nz_std d_normal_entropy d_contrast d_homogeneity d_energy d_correlation

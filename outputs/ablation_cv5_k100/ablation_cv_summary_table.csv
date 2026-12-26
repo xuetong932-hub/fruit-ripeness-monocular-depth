@@ -1,0 +1,7 @@
+fruit,baseline,mask,mask3d
+all,0.8755 ± 0.0293 (Random Forest),0.8771 ± 0.0318 (Random Forest),0.8740 ± 0.0352 (Random Forest)
+banana,0.9090 ± 0.0390 (Random Forest),0.9100 ± 0.0511 (Random Forest),0.9034 ± 0.0509 (Random Forest)
+durian,0.7992 ± 0.0337 (Logistic Regression),0.7892 ± 0.0168 (Logistic Regression),0.7862 ± 0.0237 (Logistic Regression)
+guava,0.9307 ± 0.0228 (SVM),0.9254 ± 0.0230 (Ensemble),0.9302 ± 0.0241 (Ensemble)
+mango,0.9897 ± 0.0104 (Random Forest),0.9878 ± 0.0126 (Random Forest),0.9838 ± 0.0125 (Random Forest)
+papaya,0.9436 ± 0.0118 (SVM),0.9516 ± 0.0078 (Ensemble),0.9584 ± 0.0083 (Ensemble)

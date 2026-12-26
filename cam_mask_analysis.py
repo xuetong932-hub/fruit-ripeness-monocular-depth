@@ -13,7 +13,9 @@ Usage:
     python cam_mask_analysis.py --cache <dir with rgb.npy / depth.npy from dl_baselines.py prep>
 """
 import argparse
+import glob
 import os
+import re
 
 import cv2
 import numpy as np
@@ -46,6 +48,7 @@ def main():
     parser.add_argument('--folds-csv', default=os.path.join('outputs', 'folds.csv'))
     parser.add_argument('--dl', default=os.path.join('outputs', 'dl'))
     parser.add_argument('--out', default=os.path.join('outputs', 'extra', 'cam'))
+    parser.add_argument('--suffix', default='', help="model folder suffix, e.g. _clean (revision 2 runs)")
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
@@ -60,8 +63,17 @@ def main():
 
     rows = []
     mask_cache = {}
-    for name, label in MODELS.items():
-        d = np.load(os.path.join(args.dl, name, 'fold0_gradcam.npz'), allow_pickle=False)
+    models = dict(MODELS)
+    if args.suffix:
+        models = {n + args.suffix: l for n, l in MODELS.items()}
+        for fusion, lab in (('late', 'EfficientNet-B0 RGB-D late'), ('xattn', 'EfficientNet-B0 RGB-D x-attn')):
+            n = f'efficientnet_b0_rgbd_{fusion}{args.suffix}'
+            if os.path.isdir(os.path.join(args.dl, n)):
+                models[n] = lab
+    for name, label in models.items():
+      for cam_file in sorted(glob.glob(os.path.join(args.dl, name, 'fold*_gradcam.npz'))):
+        fold = int(re.search(r'fold(\d+)_gradcam', cam_file).group(1))
+        d = np.load(cam_file, allow_pickle=False)
         cams, paths, prob = d['cam'].astype(np.float32), d['paths'], d['prob']
         size = cams.shape[1]
         for cam, path, p in zip(cams, paths, prob):
@@ -78,7 +90,7 @@ def main():
                 if m.all():  # fallback full-image mask says nothing about attention
                     continue
                 e, a, hit = cam_stats(cam, m)
-                rows.append({'model': label, 'mask': kind, 'path': path, 'fruit': folds['fruit'].values[i],
+                rows.append({'model': label, 'fold': fold, 'mask': kind, 'path': path, 'fruit': folds['fruit'].values[i],
                              'y': y, 'correct': int((p >= 0.5) == y), 'energy_in': e, 'area': a, 'pointing': hit})
 
     df = pd.DataFrame(rows)
@@ -101,10 +113,47 @@ def main():
         w = g.pivot_table(index='path', columns='model', values='energy_in').dropna()
         for fruit in ['all'] + sorted(g['fruit'].unique()):
             sub = w if fruit == 'all' else w.loc[w.index.isin(g.loc[g['fruit'] == fruit, 'path'])]
+            if 'EfficientNet-B0 RGB-D' not in sub or 'EfficientNet-B0' not in sub:
+                continue
             a, b = sub['EfficientNet-B0 RGB-D'], sub['EfficientNet-B0']
             tests.append({'mask': kind, 'fruit': fruit, 'n': len(sub), 'rgbd_minus_rgb': float((a - b).mean()),
                           'p_wilcoxon': float(wilcoxon(a, b).pvalue) if len(sub) > 10 else np.nan})
     pd.DataFrame(tests).to_csv(os.path.join(args.out, 'rgbd_vs_rgb.csv'), index=False)
+
+    # Attention vs performance (revision 2)
+    # (a) per (model, fold, fruit) cell: pointing rate and mean energy share vs weighted F1 of that cell
+    from sklearn.metrics import f1_score
+    import statsmodels.formula.api as smf
+    from scipy.stats import spearmanr
+    probs = []
+    for name, label in models.items():
+        f = os.path.join(args.dl, name, 'oof_predictions.csv')
+        if os.path.isfile(f):
+            o = pd.read_csv(f)
+            o['model'] = label
+            probs.append(o)
+    rel = []
+    if probs:
+        o = pd.concat(probs)
+        o['pred'] = (o['prob'] >= 0.5).astype(int)
+        f1c = o.groupby(['model', 'fold', 'fruit']).apply(lambda g: f1_score(g['y'], g['pred'], average='weighted')).rename('f1')
+        for kind, g in df.groupby('mask'):
+            cell = g.groupby(['model', 'fold', 'fruit']).agg(pointing=('pointing', 'mean'), energy_in=('energy_in', 'mean')).join(f1c).dropna()
+            cell.to_csv(os.path.join(args.out, f'cells_{kind}.csv'))
+            for x in ('pointing', 'energy_in'):
+                r, p = spearmanr(cell[x], cell['f1'])
+                rel.append({'mask': kind, 'level': 'model-fold-fruit cells', 'x': x, 'n': len(cell), 'spearman': r, 'p': p})
+            # (b) per image: correctness ~ attention, with model and fruit fixed effects, standard errors clustered by image
+            for x in ('pointing', 'energy_in'):
+                gi = g.dropna(subset=['correct', x]).reset_index(drop=True)
+                gi['pointing'] = gi['pointing'].astype(int)
+                fit = smf.logit(f'correct ~ {x} + C(model) + C(fruit)', data=gi).fit(
+                    disp=0, cov_type='cluster', cov_kwds={'groups': pd.factorize(gi['path'])[0]})
+                rel.append({'mask': kind, 'level': 'image (logit, FE model+fruit)', 'x': x, 'n': len(gi),
+                            'coef': fit.params[x], 'odds_ratio': float(np.exp(fit.params[x] * (1 if x == 'pointing' else 0.1))),
+                            'p': fit.pvalues[x]})
+        pd.DataFrame(rel).to_csv(os.path.join(args.out, 'attention_vs_performance.csv'), index=False)
+        print(pd.DataFrame(rel).round(4).to_string(index=False))
 
     pd.set_option('display.width', 200)
     print(summary.round(3).to_string(index=False))

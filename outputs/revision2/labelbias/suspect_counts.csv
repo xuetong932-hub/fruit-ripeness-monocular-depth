@@ -1,0 +1,7 @@
+fruit,images,suspects,labelled_ripe,labelled_unripe,rate_pct
+all,20862,63,15,48,0.3019844693701466
+banana,6880,41,8,33,0.5959302325581395
+durian,3039,18,7,11,0.5923000987166831
+guava,2202,0,0,0,0.0
+mango,4629,4,0,4,0.0864117519982717
+papaya,4112,0,0,0,0.0

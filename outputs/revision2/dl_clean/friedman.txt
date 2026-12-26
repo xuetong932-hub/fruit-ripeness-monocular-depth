@@ -1,0 +1,13 @@
+blocks 25, methods 12, chi2 140.98, p 1.03e-24, CD 3.333
+ConvNeXt-Tiny                   2.68
+EfficientNet-B0                 3.54
+EfficientNet-B0 RGB-D x-attn    3.64
+EfficientNet-B0 RGB-D late      3.76
+EfficientNet-B0 RGB-D early     5.70
+YOLO26s-cls                     5.92
+HC + SAM mask + RF              7.90
+DINOv2 + SVM                    8.70
+HC + greyscale mask + RF        8.76
+HC + depth mask + RF            8.88
+HC + RF                         8.98
+HC + depth mask + 3D + RF       9.54

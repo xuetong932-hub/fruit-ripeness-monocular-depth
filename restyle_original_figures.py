@@ -74,7 +74,7 @@ def fig3(det, idx):
         print(rows[-1])
     t = pd.DataFrame(rows)
     t.to_csv(os.path.join(OUT, 'fig3_leakage_per_fruit.csv'), index=False)
-    fig, ax = plt.subplots(figsize=(DOUBLE, 3.0))
+    fig, ax = plt.subplots(figsize=(DOUBLE, 2.5))
     x = np.arange(len(t))
     w = 0.36
     kw = dict(capsize=2.2, error_kw=dict(elinewidth=0.7, capthick=0.7, ecolor=INK))
@@ -96,7 +96,7 @@ def fig3(det, idx):
 
 def fig4():
     s = pd.read_csv(os.path.join(ABL, 'ablation_cv_summary.csv'))
-    fig, ax = plt.subplots(figsize=(DOUBLE, 2.9))
+    fig, ax = plt.subplots(figsize=(DOUBLE, 2.35))
     x = np.arange(len(SUBSETS))
     w = 0.26
     for k, mode in enumerate(MODE_COL):
@@ -116,7 +116,7 @@ def fig5():
     wide = res.pivot_table(index=['fruit', 'model', 'fold'], columns='mode', values='f1_score')
     diffs = {'Mask − Baseline': (100 * (wide['mask'] - wide['baseline']), COLORS['cnn']),
              '(Mask + 3D) − Mask': (100 * (wide['mask3d'] - wide['mask']), COLORS['rgbd'])}
-    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.75), sharey=True, gridspec_kw={'wspace': 0.08})
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.3), sharey=True, gridspec_kw={'wspace': 0.08})
     rng = np.random.default_rng(0)
     for ax, (title, (d, col)) in zip(axes, diffs.items()):
         data = [d.xs(f, level='fruit').values for f in SUBSETS]
@@ -143,7 +143,7 @@ def fig6(det, idx):
     order = np.argsort(F)[::-1][:25]
     print({names[i]: round(float(F[i]), 1) for i in order[:3]}, 'd_si_std rank',
           int(np.where(np.argsort(F)[::-1] == names.index('d_si_std'))[0][0]) + 1)
-    fig, ax = plt.subplots(figsize=(DOUBLE, 2.9))
+    fig, ax = plt.subplots(figsize=(DOUBLE, 2.55))
     is3d = [names[i] in DEPTH_FEATURE_NAMES for i in order]
     ax.bar(range(25), F[order], width=0.72, color=[COLORS['rgbd'] if d else COLORS['dino'] for d in is3d])
     ax.set_yscale('log')

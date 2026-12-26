@@ -165,6 +165,19 @@ def cd_diagram(ax, ranks, cd):
         ax.plot([r[a] - 0.04, r[b] + 0.04], [yy, yy], color='k', lw=1.6, solid_capstyle='round')
 
 
+def rank_plot(ax, ranks):
+    """Average ranks only: the blocks share training data, so no critical difference is drawn"""
+    y = np.arange(len(ranks))[::-1]
+    for yi, (n, r) in zip(y, ranks.items()):
+        g = METHODS[n][1]
+        ax.plot([0, r], [yi, yi], color='#D5D5D5', lw=1.0, zorder=1)
+        ax.plot(r, yi, marker=MARKERS[g], color=COLORS[g], ms=4.5, mec='white', mew=0.6, zorder=3)
+        ax.text(r + 0.25, yi, f'{r:.1f}', va='center', fontsize=6.3, color='#333333')
+    ax.set_yticks(y, [METHODS[n][0] for n in ranks.index])
+    ax.set_xlim(0, len(ranks))
+    ax.set_xlabel('Average rank (1 = best)')
+
+
 def fig_comparison():
     ci = pd.read_csv(os.path.join(EXTRA, 'comparison', 'bootstrap_ci.csv'))
     ci = ci[ci['method'].isin(METHODS)].sort_values('f1')

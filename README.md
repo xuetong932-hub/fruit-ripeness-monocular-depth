@@ -6,7 +6,9 @@ Code and results for the paper
 
 The study tests whether relative depth maps from a monocular depth estimator (Depth Anything V2) improve hand-crafted fruit ripeness classification, either by segmenting the fruit or by adding 13 geometric descriptors. The data are 21,952 ripe/unripe images of banana, durian, guava, mango and papaya. All experiments use near-duplicate-grouped cross-validation.
 
-The main findings:
+> **Update, December 2026.** The study has been revised. The findings listed here describe the first version; see [Second revision](#second-revision-december-2026) for the current analyses, which replace them where they differ.
+
+The main findings of the first version:
 
 - **No ripeness information in depth.** Within a collection, the three feature sets reach the same F1, and an RGB-D network is worse than its RGB counterpart.
 - **Depth helps as a foreground mask across collections.** When a whole fruit collection is held out, the depth-assisted mask raises a random forest from an F1 of 0.55 to 0.73.
@@ -118,10 +120,10 @@ All scripts are run from the repository root. The first run extracts and caches 
 `outputs/` contains every table behind the paper, so the figures and statistics can be checked without rerunning the experiments:
 
 - **Ablation:** `ablation*/` holds the per-fold results of the ablation.
-- **Revision experiments:** `extra/` holds the results of each revision experiment, including out-of-fold predictions.
+- **Revision experiments:** `extra/` (at the repository root) holds the results of each revision experiment, including out-of-fold predictions.
 - **Networks:** `dl/<model>/` holds the per-fold metrics, training histories and out-of-fold predictions. `dl/sam/` holds the zero-shot masks (bit-packed, 160 × 160).
 - **Manual masks:** `annotation/` holds our manual papaya and durian masks (`annotations.json`: polygons in normalised image coordinates, 99 images) and their scores.
-- **Figures:** `figures/` holds the figures as PDF.
+- **Figures:** not stored; the figure scripts rebuild them.
 
 Not included, because they are large and can be regenerated:
 
@@ -129,6 +131,25 @@ Not included, because they are large and can be regenerated:
 - network weights;
 - Grad-CAM maps;
 - the FruitSeg30 images.
+
+## Second revision (December 2026)
+
+The main results now use the **cleaned data**: 20,862 images, after removing the 1,090 images whose copies carry the opposite label (`outputs/extra/leakage/label_conflict_images.csv`). All networks were retrained on them.
+
+What changed in the conclusions: the 3D features added nothing measurable on the pooled data (equivalent within ±1 point of weighted F1); the comparison of the depth-assisted and greyscale masks is inconclusive on the pooled data and differs between fruits; masking mattered most when both the fruit and its image source were held out. These statements apply to the labels, depth models and features tested here.
+
+| Files | Contents |
+|---|---|
+| `revision2_*.py`, `cam_clean_stats.py`, `cam_plan_checks.py` | Greyscale-mask control ("colour mask" in the code), cleaned-data analyses, grouping and mask thresholds, background control, leave-one-fruit-out, label checks, seeds, Grad-CAM |
+| `revision3_*.py` | Second training recipe; external sensor-depth checks (Fuji apples, oil palm) |
+| `revision4_*.py` | Fold tables, residual fruit in the background, resolution per fruit, copy-safe grouping, SAM masks that select the background |
+| `kaggle_dl/nb_rev*/` | Kaggle notebooks of the retrained networks |
+| `outputs/folds.csv`, `outputs/revision4/folds_*.csv` | Fold assignment, and ripe/unripe counts per fold |
+| `outputs/annotation/annotations.json` | Manual papaya and durian masks (polygons, 99 images) |
+| `outputs/revision2/`, `outputs/revision3/`, `outputs/revision4/` | Result tables |
+| `outputs/dl/*_clean*/` | Per-fold metrics and out-of-fold predictions of the retrained networks |
+
+The tables of the first version's extra experiments are in `extra/` at the repository root. The scripts look for them in `outputs/extra/`, so copy that folder there before running them. Feature caches, network weights, Grad-CAM maps and the external image collections are not included. Known issue: 290 SAM masks (246 guava, 40 papaya, 4 mango) select the background instead of the fruit; the masks are published as generated, and `outputs/revision4/sam_fixed_results.csv` gives the effect of correcting them.
 
 ## Licence
 

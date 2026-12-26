@@ -1,0 +1,15 @@
+network,seed,target,invalid
+Depth only,42,predicted,91
+Depth only,42,true,373
+RGB,1,predicted,9
+RGB,1,true,10
+RGB,2,predicted,0
+RGB,2,true,0
+RGB-D early,1,predicted,52
+RGB-D early,1,true,100
+RGB-D early,2,predicted,0
+RGB-D early,2,true,4
+RGB-D late,1,predicted,0
+RGB-D late,1,true,25
+RGB-D x-attn,1,predicted,0
+RGB-D x-attn,1,true,85

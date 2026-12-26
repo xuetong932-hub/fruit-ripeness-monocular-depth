@@ -21,6 +21,8 @@ SETUP = """import glob, shutil, os
 src = glob.glob('/kaggle/input/**/dl_baselines.py', recursive=True)
 assert src, 'Add the dataset %s/%s as input'
 shutil.copy(src[0], '/kaggle/working/dl_baselines.py')
+for extra in glob.glob('/kaggle/input/**/label_conflict_images.csv', recursive=True)[:1]:
+    shutil.copy(extra, '/kaggle/working/label_conflict_images.csv')
 os.chdir('/kaggle/working')
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 !pip -q install timm ultralytics 2>/dev/null | tail -1
@@ -56,6 +58,31 @@ NOTEBOOKS = {
              "Ultralytics YOLO26s classification model, 5 grouped folds, colour augmentation off. About 1.5 h on one GPU.",
              ["!python dl_baselines.py prep --png --workers 4",
               "!python dl_baselines.py yolo --model yolo26s-cls.pt --epochs 15 --batch 64"]),
+    # ---- revision 2 ----
+    "rev2-clean": ("Revision 2: networks retrained on the cleaned data",
+                   "Retrains EfficientNet-B0 (RGB, RGB-D) and ConvNeXt-Tiny (RGB) with the 1,090 label-conflict images "
+                   "removed from training, validation and test; saves Grad-CAM for all five test folds. About 4 h on one GPU.",
+                   ["!python dl_baselines.py prep --workers 4",
+                    "!python dl_baselines.py train --model efficientnet_b0 --input rgb --exclude label_conflict_images.csv --cam-all-folds",
+                    "!python dl_baselines.py train --model efficientnet_b0 --input rgbd --exclude label_conflict_images.csv --cam-all-folds",
+                    "!python dl_baselines.py train --model convnext_tiny --input rgb --exclude label_conflict_images.csv --cam-all-folds"]),
+    "rev2-fusion": ("Revision 2: late fusion and cross-attention RGB-D",
+                    "EfficientNet-B0 RGB-D with two-backbone feature-level (late) fusion and with RGB-to-depth "
+                    "cross-attention, cleaned data, 5 grouped folds, Grad-CAM for all folds. About 4-5 h on one GPU.",
+                    ["!python dl_baselines.py prep --workers 4",
+                     "!python dl_baselines.py train --model efficientnet_b0 --input rgbd --fusion late --exclude label_conflict_images.csv --cam-all-folds",
+                     "!python dl_baselines.py train --model efficientnet_b0 --input rgbd --fusion xattn --exclude label_conflict_images.csv --cam-all-folds"]),
+    "rev2-lofo": ("Revision 2: leave one fruit out on the cleaned data (ConvNeXt-Tiny added)",
+                  "ConvNeXt-Tiny (RGB) and EfficientNet-B0 (RGB, RGB-D) trained on four fruits and tested on the fifth, "
+                  "label-conflict images removed. About 5-6 h on one GPU.",
+                  ["!python dl_baselines.py prep --workers 4",
+                   "!python dl_baselines.py train --model convnext_tiny --input rgb --split lofo --exclude label_conflict_images.csv",
+                   "!python dl_baselines.py train --model efficientnet_b0 --input rgb --split lofo --exclude label_conflict_images.csv",
+                   "!python dl_baselines.py train --model efficientnet_b0 --input rgbd --split lofo --exclude label_conflict_images.csv"]),
+    "rev2-yolo": ("Revision 2: YOLO26s-cls on the cleaned data",
+                  "YOLO26s-cls, 5 grouped folds, label-conflict images removed. About 1.5 h on one GPU.",
+                  ["!python dl_baselines.py prep --png --workers 4",
+                   "!python dl_baselines.py yolo --model yolo26s-cls.pt --epochs 15 --batch 64 --exclude label_conflict_images.csv"]),
     "sam": ("Grounding DINO + SAM 2 fruit masks",
             "Zero-shot fruit masks (text prompt = fruit name) for all 21,952 images, saved at 160x160. About 1.5 h on one GPU.",
             ["!python dl_baselines.py sam --out /kaggle/working/results/sam"]),
@@ -76,6 +103,7 @@ def main():
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join("outputs", "folds.csv"), d)
     shutil.copy("dl_baselines.py", d)
+    shutil.copy(os.path.join("outputs", "extra", "leakage", "label_conflict_images.csv"), d)
     with open(os.path.join(d, "dataset-metadata.json"), "w", encoding="utf-8") as f:
         json.dump({
             "title": "Fruit Ripeness Grouped CV Folds",
