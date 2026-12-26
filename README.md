@@ -1,8 +1,8 @@
-# Monocular Depth as a Foreground Cue, Not a Ripeness Cue
+# Monocular Relative Depth for Binary Fruit Ripeness Classification Under Grouped and Leave-One-Fruit-Out Evaluation
 
 Code and results for the paper
 
-> T. Xue, J. Li and Y. Wang, "Monocular Depth as a Foreground Cue, Not a Ripeness Cue: A Leakage-Aware Study of Fruit Ripeness Classification," *IEEE Access* (under review), 2026.
+> T. Xue, Y. Wang, J. Li and W. W. Goh, "Monocular Relative Depth for Binary Fruit Ripeness Classification Under Grouped and Leave-One-Fruit-Out Evaluation," *IEEE Access* (under review), 2026.
 
 The study tests whether relative depth maps from a monocular depth estimator (Depth Anything V2) improve hand-crafted fruit ripeness classification, either by segmenting the fruit or by adding 13 geometric descriptors. The data are 21,952 ripe/unripe images of banana, durian, guava, mango and papaya. All experiments use near-duplicate-grouped cross-validation.
 
