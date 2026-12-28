@@ -40,7 +40,7 @@ The models predict the labels supplied with the images, not physiological ripene
 | Seeds and fusion (IV-H) | `python revision2_seeds_analysis.py`, `python revision4_audit.py fusion`, `python revision5_checks.py fusion` | `revision2/seeds/`, `revision4/fusion_fold_seed.csv`, `revision5/fusion.csv` |
 | Mask validation, background (IV-I) | `python external_mask_validation.py`, `python revision2_experiments.py annotol`, `python revision2_experiments.py bgclean`, `python revision4_audit.py background` | `extra/external_masks/`, `revision2/annotol/`, `revision2/bgclean/`, `revision4/background_*.csv` |
 | Fig. 10, attention (IV-J) | `python cam_mask_analysis.py --cache outputs/dl_cache --suffix _clean`, `python cam_clean_stats.py`, `python revision5_checks.py cam`, `python revision2_dl_figures.py --cache outputs/dl_cache gradcam` | `revision2/cam_clean/`, `revision4/cam_*.csv`, `revision5/cam_*.csv` |
-| Table X and its intervals | `python revision2_experiments.py lofo`, `python revision2_lofo_dl.py`, `python revision5_checks.py lofo` | `revision2/lofo/`, `revision5/lofo.csv` |
+| Table X and its intervals | `python revision2_experiments.py lofo`, `python revision2_lofo_dl.py`, `python revision5_checks.py lofo` | `revision2/lofo/` (scores), `revision5/lofo.csv` (**confidence intervals used in the paper**) |
 | Table XI | `python revision2_plan_checks.py rescore` | `revision2/plan_checks/rescore_rf.csv`, `dl/` |
 | Folds and counts (Supplementary S7) | `python revision4_audit.py folds`, `python revision5_checks.py cleaned banana` | `revision4/folds_*.csv`, `revision5/cleaned.csv`, `revision5/banana.csv` |
 | SAM boxes and inverted masks (S14) | `python revision5_checks.py boxes`, `python revision4_sam_inverted.py`, `python revision4_sam_fix.py` | `revision5/boxes.csv`, `revision4/sam_*.csv` |
@@ -58,6 +58,7 @@ The models predict the labels supplied with the images, not physiological ripene
 
 ### Details that are easy to miss
 
+- **Intervals for held-out fruits:** the paper uses `outputs/revision5/lofo.csv` (2,000 resamples, the same for all methods). The older files `outputs/revision2/lofo/bootstrap.csv` and `lofo_dl_diffs.csv` come from separate resampling runs, so their limits can differ slightly; the differences themselves are the same.
 - **SAM masks:** Grounding DINO is prompted with the known fruit name. Up to ten boxes with the highest scores are kept, and their SAM 2.1 masks are merged. 607 of the 20,862 images have no box and use the full frame; 2,571 have several boxes.
 - **SAM masks that select the background:** an automatic screening flags 290 images (246 guava, 40 papaya, 4 mango). The masks are published as generated; `outputs/revision4/sam_fixed_results.csv` shows the effect of correcting them.
 - **YOLO26s-cls:** HSV jitter, automatic augmentation and random erasing are switched off.
