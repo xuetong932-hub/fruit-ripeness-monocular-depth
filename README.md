@@ -14,7 +14,7 @@ Random forest, weighted F1, near-duplicates kept in one fold; one point is 0.01.
 - **Depth-assisted versus greyscale mask:** −0.24 points (−1.59 to 1.11); neither a difference nor equivalence was shown. The fruits differ: depth helps for papaya, the greyscale mask for banana.
 - **Fine-tuned networks:** adding depth to EfficientNet-B0 gave no consistent gain in five seeds and three fusion strategies.
 - **Fruit species held out:** 0.564 for whole images, 0.715 for greyscale masks and 0.740 for depth-assisted masks (mean of five fruits). The mix of image sources changes as well, and mango and papaya share one collection, so species and acquisition effects cannot be separated.
-- **Random versus grouped splits:** random splits scored 4.1 points higher for the random forest and 2.2 for EfficientNet-B0.
+- **Random versus grouped splits:** random splits scored 4.1 points higher for the random forest and 2.2 for EfficientNet-B0. Part of the gap comes from uneven folds: with folds balanced by fruit and class it is 3.0 points for the random forest.
 
 The models predict the labels supplied with the images, not physiological ripeness. Results and table numbers of the first version are in [First version](#first-version-published-data); they do not match the current paper.
 
@@ -45,6 +45,7 @@ The models predict the labels supplied with the images, not physiological ripene
 | Folds and counts (Supplementary S7) | `python revision4_audit.py folds`, `python revision5_checks.py cleaned banana` | `revision4/folds_*.csv`, `revision5/cleaned.csv`, `revision5/banana.csv` |
 | SAM boxes and inverted masks (S14) | `python revision5_checks.py boxes`, `python revision4_sam_inverted.py`, `python revision4_sam_fix.py` | `revision5/boxes.csv`, `revision4/sam_*.csv` |
 | Origin of the durian images, external durian test (S15) | `python revision6_durian.py feats <zip>`, `python revision6_durian.py external`, `python revision6_durian.py eye` | `revision6/` |
+| Folds balanced by fruit and class (S7m) | `python revision7_fruit_strata.py` | `revision7/` |
 
 ### Order of commands for the cleaned data
 
@@ -144,7 +145,7 @@ This gives `data_preparation/dataset/Ripe & Unripe Fruits/<class>/` and `data_pr
 ## Included results
 
 - `outputs/folds.csv`: groups and folds of all 21,952 images.
-- `outputs/revision2/` to `outputs/revision6/`: result tables of the current paper.
+- `outputs/revision2/` to `outputs/revision7/`: result tables of the current paper.
 - `outputs/extra/`: experiments on the published data, with out-of-fold predictions, and the list of removed images.
 - `outputs/dl/<model>/`: per-fold metrics, training histories and out-of-fold predictions; names with `_clean` belong to the cleaned data. `outputs/dl/sam/` holds the SAM masks (bit-packed, 160 × 160).
 - `outputs/annotation/`: manual papaya and durian masks (polygons in normalised coordinates, 99 images) and their scores.
