@@ -44,6 +44,7 @@ The models predict the labels supplied with the images, not physiological ripene
 | Table XI | `python revision2_plan_checks.py rescore` | `revision2/plan_checks/rescore_rf.csv`, `dl/` |
 | Folds and counts (Supplementary S7) | `python revision4_audit.py folds`, `python revision5_checks.py cleaned banana` | `revision4/folds_*.csv`, `revision5/cleaned.csv`, `revision5/banana.csv` |
 | SAM boxes and inverted masks (S14) | `python revision5_checks.py boxes`, `python revision4_sam_inverted.py`, `python revision4_sam_fix.py` | `revision5/boxes.csv`, `revision4/sam_*.csv` |
+| Origin of the durian images, external durian test (S15) | `python revision6_durian.py feats <zip>`, `python revision6_durian.py external`, `python revision6_durian.py eye` | `revision6/` |
 
 ### Order of commands for the cleaned data
 
@@ -105,13 +106,15 @@ The folds are in [fruit-ripeness-cv-folds](https://www.kaggle.com/datasets/xueto
 The images come from these public collections. Their licences apply, so please cite them:
 
 - [BananaID](https://data.mendeley.com/datasets/h6n5srjjyw/1)
-- two Roboflow durian datasets, e.g. [Durian Thesis](https://universe.roboflow.com/carl-bwzge/durian-thesis)
+- [Durian Thesis](https://universe.roboflow.com/carl-bwzge/durian-thesis), versions 3 and 2 (version 2 also on Kaggle as [DurianDB](https://www.kaggle.com/datasets/vohoangtu/duriandb))
 - the [Guava Fruit Dataset](https://data.mendeley.com/datasets/w3fg8jjmzr/1)
 - the [Mango Shelf-Life Dataset](https://data.mendeley.com/datasets/rk4mm635rn/1)
 - [Papaya-maturity v15](https://universe.roboflow.com/academy-workspace/papaya-maturity-lvicf)
 - the [Fruit Image Dataset: 22 Classes](https://www.kaggle.com/datasets/mdsagorahmed/fruit-image-dataset-22-classes)
 
 The class mappings are described in the paper (Section III-A) and on each Kaggle page.
+
+For the external durian test, download [durian-soure-ripeness](https://www.kaggle.com/datasets/ntmduyn/durian-soure-ripeness), a copy of the Roboflow project [durian-ripeness v3](https://universe.roboflow.com/new-workspace-7qbtz/durian-ripeness-pe5jb) (CC BY 4.0). `outputs/revision6/external_index.csv` lists the images that were used.
 
 For the external mask validation, download [FruitSeg30](https://doi.org/10.17632/vkht8pfsp3) (Shamrat et al., *Data in Brief* 56, 2024). Place its Banana, Guava and Mango_* classes in `outputs/external/fruitseg30/<class>/{Images,Mask}`.
 
@@ -141,7 +144,7 @@ This gives `data_preparation/dataset/Ripe & Unripe Fruits/<class>/` and `data_pr
 ## Included results
 
 - `outputs/folds.csv`: groups and folds of all 21,952 images.
-- `outputs/revision2/` to `outputs/revision5/`: result tables of the current paper.
+- `outputs/revision2/` to `outputs/revision6/`: result tables of the current paper.
 - `outputs/extra/`: experiments on the published data, with out-of-fold predictions, and the list of removed images.
 - `outputs/dl/<model>/`: per-fold metrics, training histories and out-of-fold predictions; names with `_clean` belong to the cleaned data. `outputs/dl/sam/` holds the SAM masks (bit-packed, 160 × 160).
 - `outputs/annotation/`: manual papaya and durian masks (polygons in normalised coordinates, 99 images) and their scores.
