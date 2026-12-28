@@ -2,8 +2,8 @@
 """
 Network leakage test on the cleaned data (Fig. 7). EfficientNet-B0 (RGB, seed 42) under the random stratified split of
 the cleaned images (dl_baselines.py train --split random --exclude label_conflict_images.csv) against the grouped run.
-Each random-split test image is flagged by whether a member of its 6-bit near-duplicate group lies in the training
-folds; both predictions (random and grouped split) of the same images are scored. Group bootstrap (1,000) for the gap.
+Each random-split test image is flagged by whether a member of its 6-bit near-duplicate group lies in the other four
+folds (including the internal validation subset); both predictions (random and grouped split) of the same images are scored. Group bootstrap (1,000) for the gap.
 Output: outputs/revision2/leakclean/dl_leakage_like_for_like.csv, outputs/revision2/figures/fig7_leakage.png
 """
 import os
@@ -37,7 +37,7 @@ def table(suffix='_clean', out='dl_leakage_like_for_like.csv'):
         te = m.fold == k
         m.loc[te, 'dup'] = m.loc[te, 'group'].isin(tr)
     rows = []
-    for name, s in [('all', m), ('near-duplicate in training', m[m.dup]), ('no near-duplicate in training', m[~m.dup])] + \
+    for name, s in [('all', m), ('group member in the other folds', m[m.dup]), ('no group member in the other folds', m[~m.dup])] + \
             [(fr, m[m.fruit == fr]) for fr in ex.SUBSETS if fr != 'all']:
         rows.append({'images': name, 'n': len(s), 'random_split': wf1(s.y, s.prob), 'grouped_split': wf1(s.y, s.pg)})
     t = pd.DataFrame(rows)
@@ -86,7 +86,7 @@ def figure(t):
             b.text(xi, v - 0.003, f'{v:.3f}', ha='center', va='top', rotation=90, fontsize=5.8,
                    color='white' if col == 'random_split' else INK)
     b.set_xticks(x, [f'Yes\n{int(sub.n.iloc[0]):,}', f'No\n{int(sub.n.iloc[1]):,}'])
-    b.set_xlabel('Duplicate in train (n)')
+    b.set_xlabel('Group member in\nother folds (n)')
     b.set_ylim(0.90, 1.03)
     b.set_yticks([0.90, 0.92, 0.94, 0.96, 0.98, 1.00])
     b.set_xlim(-0.5, 1.5)

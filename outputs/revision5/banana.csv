@@ -1,0 +1,24 @@
+dhash,ripe_images,unripe_images,closest_ripe,closest_unripe,mean_abs_grey_difference
+0000000607060000,1,1,ripe banana/2993.jpg,unripe banana/1968.jpg,15.353759765625
+000003070f070302,1,1,ripe banana/2177.jpg,unripe banana/2741.jpg,12.760009765625
+0000040606060000,1,3,ripe banana/1601.jpg,unripe banana/1779.jpg,6.975830078125
+0000040606060400,1,1,ripe banana/1752.jpg,unripe banana/2077.jpg,13.82421875
+00000406060e0c00,1,2,ripe banana/1721.jpg,unripe banana/1603.jpg,5.147216796875
+0000060606060000,4,2,ripe banana/1533.jpg,unripe banana/1860.jpg,5.5361328125
+0000060606060200,1,2,ripe banana/1693.jpg,unripe banana/2277.jpg,7.279541015625
+0000060606060400,4,1,ripe banana/1935.jpg,unripe banana/2053.jpg,5.31787109375
+0000060606060600,1,5,ripe banana/1613.jpg,unripe banana/2193.jpg,6.5888671875
+0000060607060000,2,2,ripe banana/1569.jpg,unripe banana/1935.jpg,8.165283203125
+000006060e0c0000,1,1,ripe banana/1657.jpg,unripe banana/1783.jpg,7.84814453125
+000006061e0e0604,1,1,ripe banana/1025.jpg,unripe banana/2633.jpg,7.162353515625
+0000060707060000,1,1,ripe banana/1541.jpg,unripe banana/1998.jpg,5.607177734375
+0000080c0c0c0800,1,1,ripe banana/1866.jpg,unripe banana/2345.jpg,8.976318359375
+00000c0c0c0c0400,2,1,ripe banana/1848.jpg,unripe banana/1107.jpg,6.388671875
+00000c0e0e0c0000,3,1,ripe banana/1733.jpg,unripe banana/2305.jpg,6.75537109375
+00000c0e0e0e0000,1,2,ripe banana/1553.jpg,unripe banana/1595.jpg,5.2412109375
+0003070707070707,1,1,ripe banana/2425.jpg,unripe banana/2666.jpg,14.00146484375
+0006070707070700,1,1,ripe banana/2029.jpg,unripe banana/3257.jpg,15.671875
+00060e0e0e0c0800,1,1,ripe banana/2826.jpg,unripe banana/1328.jpg,10.9169921875
+0181838383878780,1,1,ripe banana/1112.jpg,unripe banana/3039.jpg,13.041259765625
+018d0f8f87838080,1,1,ripe banana/2186.jpg,unripe banana/2536.jpg,9.466552734375
+0307078f8f868680,1,1,ripe banana/530.jpg,unripe banana/158.jpg,8.28125

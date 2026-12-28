@@ -38,10 +38,15 @@ def fig_gradcam(cache):
     t = pd.read_csv('outputs/revision4/sam_inverted_candidates.csv')  # SAM masks that select the background
     ok -= set(t[(t.iou_depth_inverted > .8) & (t.iou_depth < .1)].path)
     rng = np.random.default_rng(0)
+    marked = {'ripe papaya/255.jpg'}  # drawn images with a watermark are replaced by the next draw
     picks = []
     for f in FRUITS:
         cand = sorted(p for p in ok if folds['fruit'].values[index[p]] == f)
-        picks.append(cand[int(rng.integers(len(cand)))])
+        p = cand[int(rng.integers(len(cand)))]
+        while p in marked:
+            p = cand[int(rng.integers(len(cand)))]
+        picks.append(p)
+    print('examples', picks)
 
     summ = per.groupby(['model', 'fruit'])['pointing'].mean().unstack()
     summ['all'] = per.groupby('model')['pointing'].mean()

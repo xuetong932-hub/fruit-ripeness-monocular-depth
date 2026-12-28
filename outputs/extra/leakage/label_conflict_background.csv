@@ -1,0 +1,25 @@
+fruit,data,region,model,n,f1
+durian,original,whole image,RF,3999,0.7221455220910871
+durian,original,whole image,LR,3999,0.794299675425688
+durian,original,fruit only,RF,3999,0.7166314489909904
+durian,original,fruit only,LR,3999,0.7760538785018566
+durian,original,background only,RF,3999,0.7206836567164667
+durian,original,background only,LR,3999,0.7832623119233837
+durian,cleaned,whole image,RF,3036,0.9193534251105202
+durian,cleaned,whole image,LR,3036,0.8981465453305548
+durian,cleaned,fruit only,RF,3036,0.9119712026771399
+durian,cleaned,fruit only,LR,3036,0.8608942697273839
+durian,cleaned,background only,RF,3036,0.9124364604186364
+durian,cleaned,background only,LR,3036,0.8886651806546089
+guava,original,whole image,RF,2309,0.9211592289145385
+guava,original,whole image,LR,2309,0.9314484833417591
+guava,original,fruit only,RF,2309,0.9200786367306231
+guava,original,fruit only,LR,2309,0.928005610689636
+guava,original,background only,RF,2309,0.8904474227690903
+guava,original,background only,LR,2309,0.8922131017148729
+guava,cleaned,whole image,RF,2202,0.9677465298854868
+guava,cleaned,whole image,LR,2202,0.9484979429723103
+guava,cleaned,fruit only,RF,2202,0.9554025867627773
+guava,cleaned,fruit only,LR,2202,0.9410617957686502
+guava,cleaned,background only,RF,2202,0.9165959490075334
+guava,cleaned,background only,LR,2202,0.9028494986686864

@@ -131,17 +131,6 @@ def main_model(df):
     print(t.round(3).to_string())
 
 
-if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
-    df = extract(sys.argv[1])
-    print(len(df), 'images,', df['banana'].nunique(), 'bananas')
-    rep = repeats(df)
-    within_banana(df)
-    predict_day(df)
-    main_model(df)
-    clean_subset()
-
-
 def clean_subset():
     """Bananas without repeated photographs only; per-banana MAE of chromatic vs chromatic + 3D (Wilcoxon)"""
     df = pd.read_csv(os.path.join(OUT, 'features.csv'))
@@ -181,3 +170,14 @@ def clean_subset():
     print(w.groupby('group')['abs'].agg(['max', 'median']).round(3))
     print(w.sort_values('abs', ascending=False).head(8).round(3).to_string(index=False))
     print(w[w.group == '3D'].sort_values('abs', ascending=False).head(4).round(3).to_string(index=False))
+
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    df = extract(sys.argv[1])
+    print(len(df), 'images,', df['banana'].nunique(), 'bananas')
+    rep = repeats(df)
+    within_banana(df)
+    predict_day(df)
+    main_model(df)
+    clean_subset()

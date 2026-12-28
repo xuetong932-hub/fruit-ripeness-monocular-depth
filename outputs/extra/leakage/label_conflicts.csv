@@ -1,0 +1,6 @@
+fruit,candidate_pairs_tested,confirmed_pairs,ripe_imgs_in_conflict,unripe_imgs_in_conflict,pct_of_fruit
+banana,43076,0,0,0,0.0
+durian,856,497,477,488,24.100899100899102
+guava,829,130,65,42,4.634040710264184
+mango,4629,8,7,7,0.3015291837174241
+papaya,219,3,1,3,0.09718172983479106

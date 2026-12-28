@@ -17,6 +17,7 @@ outputs/external/
 outputs/annotation/annotate.html
 outputs/**/*.npz
 !outputs/dl/sam/sam_masks.npz
+outputs/**/figures/
 outputs/**/*.png
 outputs/**/*.pt
 outputs/**/*.pkl
