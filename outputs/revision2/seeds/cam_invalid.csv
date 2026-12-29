@@ -1,15 +1,23 @@
 network,seed,target,invalid
-Depth only,42,predicted,91
-Depth only,42,true,373
-RGB,1,predicted,9
-RGB,1,true,10
+Depth only,42,predicted,0
+Depth only,42,true,7
+RGB,1,predicted,0
+RGB,1,true,0
 RGB,2,predicted,0
 RGB,2,true,0
-RGB-D early,1,predicted,52
-RGB-D early,1,true,100
+RGB,42,predicted,0
+RGB,42,true,0
+RGB-D early,1,predicted,23
+RGB-D early,1,true,56
 RGB-D early,2,predicted,0
-RGB-D early,2,true,4
+RGB-D early,2,true,0
+RGB-D early,42,predicted,338
+RGB-D early,42,true,391
 RGB-D late,1,predicted,0
-RGB-D late,1,true,25
+RGB-D late,1,true,28
+RGB-D late,42,predicted,0
+RGB-D late,42,true,39
 RGB-D x-attn,1,predicted,0
-RGB-D x-attn,1,true,85
+RGB-D x-attn,1,true,91
+RGB-D x-attn,42,predicted,0
+RGB-D x-attn,42,true,104

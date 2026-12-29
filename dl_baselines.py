@@ -6,7 +6,7 @@ Self-contained so it can run in a Kaggle notebook (GPU, internet on) as well as 
           (--png also writes lossless PNGs for the YOLO classifier)
   train   fine-tune a timm model (efficientnet_b0, convnext_tiny, ...) on RGB or RGB + depth;
           the best epoch is chosen on an inner, group-aware validation split of the training folds;
-          fold 0 also saves the weights and Grad-CAM maps of its test images
+          every fold saves its weights; fold 0 (or all, --cam-all-folds) the Grad-CAM maps of its test images
   yolo    Ultralytics YOLO classification model (yolo26s-cls) with the same folds and protocol
   sam     zero-shot fruit masks: Grounding DINO (text prompt = fruit name) boxes -> SAM 2 masks
 
@@ -132,7 +132,8 @@ def inner_split(folds, train_idx, frac=0.1, grouped=True):
     n = round(1 / frac)
     if grouped:
         sgkf = StratifiedGroupKFold(n_splits=n, shuffle=True, random_state=SEED)
-        tr, va = next(sgkf.split(train_idx, folds['y'].values[train_idx], folds['group'].values[train_idx]))
+        tr, va = next(sgkf.split(train_idx, (folds['stratum'] if 'stratum' in folds else folds['y']).values[train_idx],
+                                folds['group'].values[train_idx]))
     else:
         tr, va = next(StratifiedKFold(n_splits=n, shuffle=True, random_state=SEED).split(train_idx, folds['y'].values[train_idx]))
     return train_idx[tr], train_idx[va]
@@ -225,7 +226,7 @@ class ArrayDataset:
 
 
 class FusionNet:
-    """RGB-D fusion beyond the 4-channel stem (revision 2).
+    """RGB-D fusion beyond the 4-channel stem (revision 2.
 
     late:  two ImageNet-pretrained backbones (RGB, 3 ch; depth, 1 ch); their last feature maps are
            concatenated channel-wise and classified by global pooling + linear head (feature-level fusion)
@@ -349,6 +350,9 @@ def run_train(args):
         if k in done:
             print(f"fold {k} already done, skipped")
             continue
+        # Seeded per fold: a single fold gives the same run as all five in one call (keep --workers fixed)
+        torch.manual_seed(args.seed)
+        np.random.seed(args.seed)
         test_idx = np.where((fold_of == k) & usable)[0]
         train_idx, val_idx = inner_split(folds, np.where((fold_of != k) & usable)[0], grouped=args.split != 'random')
         if args.limit:
@@ -411,15 +415,15 @@ def run_train(args):
                                  'y': y[test_idx], 'prob': prob}), os.path.join(out, 'oof_predictions.csv'))
         append_csv(pd.DataFrame([row]), per_fold_csv)
 
+        if not args.limit:
+            torch.save(best_state, os.path.join(out, f'fold{k}_weights.pt'))
         if (k == 0 or args.cam_all_folds) and not args.limit:
-            if k == 0:
-                torch.save(best_state, os.path.join(out, 'fold0_weights.pt'))
             cam_dl = torch.utils.data.DataLoader(ArrayDataset(rgb, depth, test_idx, y, False, use_depth),
                                                  batch_size=32, num_workers=args.workers)
             cams = grad_cam(model, cam_dl, device)
             extra = {'cam_true': grad_cam(model, cam_dl, device, target='true')} if args.cam_true else {}
             np.savez_compressed(os.path.join(out, f'fold{k}_gradcam.npz'), cam=cams,
-                                paths=folds['path'].values[test_idx].astype(str), prob=prob, **extra)
+                                paths=np.array(list(folds['path'].values[test_idx]), 'U'), prob=prob, **extra)
         del model, opt, best_state
         torch.cuda.empty_cache()
 
@@ -469,7 +473,7 @@ def run_yolo(args):
         # Colour augmentation off (hue / saturation carry the ripeness signal), geometric only, as for the CNNs
         model.train(data=root, epochs=args.epochs, imgsz=IMG, batch=args.batch, seed=args.seed, deterministic=True,
                     hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, auto_augment=None, erasing=0.0, fliplr=0.5, flipud=0.5,
-                    workers=args.workers, project=os.path.join(out, 'runs'), name=f'fold{k}', exist_ok=True,
+                    workers=args.workers, project=os.path.abspath(os.path.join(out, 'runs')), name=f'fold{k}', exist_ok=True,
                     plots=False, verbose=False, amp=not args.no_amp)
         train_seconds = time.time() - t0
         best = YOLO(os.path.join(out, 'runs', f'fold{k}', 'weights', 'best.pt'))
@@ -560,7 +564,7 @@ def run_sam(args):
             print(f"sam {i + 1}/{n} {time.time() - t0:.0f} s", flush=True)
         if (i + 1) % 5000 == 0 or i == n - 1:
             np.savez_compressed(out_file, masks=np.packbits(masks[:i + 1], axis=-1),
-                                paths=folds['path'].values[:i + 1].astype(str))
+                                paths=np.array(list(folds['path'].values[:i + 1]), 'U'))
             pd.DataFrame(info).to_csv(os.path.join(args.out, 'sam_masks_info.csv'), index=False)
     print(f"Masks for {n} images in {time.time() - t0:.0f} s -> {out_file}")
 

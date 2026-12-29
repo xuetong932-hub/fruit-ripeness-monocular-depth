@@ -350,7 +350,7 @@ def run_background(args):
             delayed(_background_features)(k) for k in folds['path'])
         bg = np.array([f for f, _ in out])
         fallback = np.array([fb for _, fb in out])
-        np.savez(cache, X=bg, fallback=fallback, paths=folds['path'].values)
+        np.savez(cache, X=bg, fallback=fallback, paths=np.array(list(folds['path']), 'U'))
         print(f"Background features: {time.time() - t0:.0f} s")
 
     cols = [BASE_FEATURE_NAMES.index(n) for n in COLOUR_TEXTURE]
@@ -428,7 +428,7 @@ def run_sammask(args):
         X_sam = np.array([f for f, _, _ in out])
         iou = np.array([i for _, i, _ in out])
         depth_fallback = np.array([fb for _, _, fb in out])
-        np.savez(cache, X=X_sam, iou=iou, depth_fallback=depth_fallback, paths=folds['path'].values)
+        np.savez(cache, X=X_sam, iou=iou, depth_fallback=depth_fallback, paths=np.array(list(folds['path']), 'U'))
         print(f"SAM-mask features: {time.time() - t0:.0f} s")
 
     agree = pd.DataFrame({'fruit': folds['fruit'], 'iou': iou, 'depth_fallback': depth_fallback,
@@ -462,10 +462,11 @@ def run_sammask(args):
 # ---------------------------------------------------------------- repeated grouped CV
 
 def grouped_folds(folds, idx, seed):
-    """Stratified grouped 5-fold labels of the rows idx for one shuffling seed (42 = the ablation folds)"""
+    """Grouped 5-fold labels of the rows idx for one shuffling seed, stratified by fruit and class"""
     fold = np.full(len(idx), -1)
+    strata = folds['stratum' if 'stratum' in folds else 'y'].values
     sgkf = StratifiedGroupKFold(N_FOLDS, shuffle=True, random_state=seed)
-    for k, (_, te) in enumerate(sgkf.split(np.zeros(len(idx)), folds['y'].values[idx], folds['group'].values[idx])):
+    for k, (_, te) in enumerate(sgkf.split(np.zeros(len(idx)), strata[idx], folds['group'].values[idx])):
         fold[te] = k
     return fold
 
@@ -759,7 +760,12 @@ DEPTH_MODELS = {'Small': 'depth-anything/Depth-Anything-V2-Small-hf', 'Base': 'd
 
 
 def depth_subset(folds, per_class, seed=42):
-    """per_class images of every fruit x class, at most one per near-duplicate group (rows of folds.csv)"""
+    """per_class images of every fruit x class, at most one per near-duplicate group (rows of folds.csv).
+    The published subset was drawn with the first grouping and is stored, so that the depth maps of the three model
+    sizes need not be computed again; the folds are made from the current groups."""
+    saved = os.path.join('outputs', 'extra', 'depthsize', 'subset_paths.csv')
+    if os.path.isfile(saved):
+        return np.where(folds['path'].isin(set(pd.read_csv(saved)['path'])).values)[0]
     rng = np.random.default_rng(seed)
     rows = []
     for _, g in folds.groupby(['fruit', 'label']):
@@ -821,7 +827,7 @@ def run_depthsize(args):
             np.savez(cache, X_mask=np.array([o[0] for o in out]), X_mask3d=np.array([o[1] for o in out]),
                      iou=np.array([o[2] for o in out]), fallback=np.array([o[3] for o in out]),
                      hf_depth=np.array([o[4] for o in out]), hf_grey=np.array([o[5] for o in out]),
-                     sec_per_image=sec, device=str(est.device), paths=sub['path'].values)
+                     sec_per_image=sec, device=str(est.device), paths=np.array(list(sub['path']), 'U'))
             del est
             torch.cuda.empty_cache()
         meas[name] = np.load(cache, allow_pickle=False)
@@ -1032,7 +1038,7 @@ def run_dinov2(args):
                 if i % 50 == 0:
                     print(f"{(i + 1) * 32}/{len(folds)} images, {time.time() - t0:.0f} s", flush=True)
         X = np.concatenate(feats)
-        np.savez(cache, X=X, paths=folds['path'].values, seconds=time.time() - t0)
+        np.savez(cache, X=X, paths=np.array(list(folds['path']), 'U'), seconds=time.time() - t0)
         print(f"DINOv2 features {X.shape} in {time.time() - t0:.0f} s")
 
     models = make_models(['SVM', 'Random Forest', 'Logistic Regression'])

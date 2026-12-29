@@ -120,7 +120,7 @@ def main():
                           'p_wilcoxon': float(wilcoxon(a, b).pvalue) if len(sub) > 10 else np.nan})
     pd.DataFrame(tests).to_csv(os.path.join(args.out, 'rgbd_vs_rgb.csv'), index=False)
 
-    # Attention vs performance (revision 2)
+    # Attention vs performance (revision 2
     # (a) per (model, fold, fruit) cell: pointing rate and mean energy share vs weighted F1 of that cell
     from sklearn.metrics import f1_score
     import statsmodels.formula.api as smf

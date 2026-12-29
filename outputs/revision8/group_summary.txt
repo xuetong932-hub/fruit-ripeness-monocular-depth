@@ -1,0 +1,28 @@
+cleaned images 20862, groups 3725, largest 771, alone 1010, related picture in another OLD fold 78.4%
+
+        images  groups  largest_group  images_alone  images_in_two_label_groups  pct_related_across_old_folds
+fruit                                                                                                        
+banana    6880     490             20           0.0                         0.0                          98.9
+durian    3039    1166            234         414.0                       111.0                          43.2
+guava     2202     386             31          11.0                         0.0                          47.3
+mango     4629     557            771         197.0                      1881.0                          83.6
+papaya    4112    1126            243         388.0                       318.0                          81.0
+
+stratum   banana_ripe  banana_unripe  durian_ripe  durian_unripe  guava_ripe  guava_unripe  mango_ripe  mango_unripe  papaya_ripe  papaya_unripe    All
+fold_all                                                                                                                                               
+0                 698            678          306            196         237           201         510           501          411            411   4149
+1                 699            678          352            234         234           203         403           499          412            412   4126
+2                 705            678          399            291         230           200         405           500          411            412   4231
+3                 699            668          372            262         240           206         407           502          412            412   4180
+4                 699            678          371            256         242           209         404           498          410            409   4176
+All              3500           3380         1800           1239        1183          1019        2129          2500         2056           2056  20862
+
+ripe share per single-fruit fold
+
+fold_fruit     0     1     2     3     4
+fruit                                   
+banana      0.51  0.51  0.51  0.51  0.51
+durian      0.59  0.59  0.60  0.58  0.60
+guava       0.53  0.55  0.53  0.54  0.54
+mango       0.51  0.44  0.45  0.45  0.45
+papaya      0.50  0.50  0.50  0.50  0.50

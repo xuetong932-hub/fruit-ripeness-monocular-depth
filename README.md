@@ -6,89 +6,83 @@ Code and results for the paper
 
 The study tests whether relative depth maps from a monocular depth estimator (Depth Anything V2) improve ripe/unripe classification of five fruits, either by segmenting the fruit or by adding 13 geometric features. The main results use the **cleaned data**: 20,862 images, i.e. the 21,952 published images without the 1,090 images whose copies carry the opposite label (`outputs/extra/leakage/label_conflict_images.csv`).
 
-## Main findings (current version of the paper)
+## Reproduce the results
 
-Random forest, weighted F1, near-duplicates kept in one fold; one point is 0.01.
+```bash
+git clone https://github.com/xuetong932-hub/fruit-ripeness-monocular-depth && cd fruit-ripeness-monocular-depth
+pip install -r requirements-exact.txt    # the versions used for the paper (Python 3.14); requirements.txt gives minimum versions
+python download_data.py                  # images and depth maps from Kaggle (no account needed, about 10 GB)
+python data_preparation/assemble_from_kaggle.py --rgb "downloads/*-rgb" --depth "downloads/*-depth"
 
-- **Geometric depth features:** adding them to the depth-assisted mask changed the pooled score by −0.34 points (90% CI −0.67 to 0.00), within the ±1-point equivalence margin.
-- **Depth-assisted versus greyscale mask:** −0.24 points (−1.59 to 1.11); neither a difference nor equivalence was shown. The fruits differ: depth helps for papaya, the greyscale mask for banana.
-- **Fine-tuned networks:** adding depth to EfficientNet-B0 gave no consistent gain in five seeds and three fusion strategies.
+python reproduce.py data                                   # checks the download (SHA-256 of 43,904 files)
+python reproduce.py features groups --jobs 24 --parallel 5 # features, label conflicts, groups and folds
+python reproduce.py main --jobs 20 --parallel 6            # all random-forest and classifier experiments
+python reproduce.py networks                               # statistics of the networks from the stored predictions
+python reproduce.py attention                              # statistics of the attention maps
+python reproduce.py compare                                # compares every table with the published one
+```
+
+`python reproduce.py all` runs all steps in this order. Steps can also be run alone: groups, folds and network predictions are stored in `outputs/`; the features are not, and `main` computes them first if they are missing. `compare` writes `reproduce_report.csv` with the largest difference in every table. The published tables are kept in `outputs_published/`, which is created at the first start. `--jobs` is the number of processes per experiment and `--parallel` the number of experiments at the same time; choose them to suit your computer (each process needs about 1 GB of memory). On a server with 25 CPU cores, `features` took about 40 min, `groups` 2 min, `main` about 2 h, and `networks` and `attention` a few minutes each.
+
+**What needs more than this**
+
+- `python reproduce.py attention` starts from the Grad-CAM maps if they are in `outputs/dl/` (see [Networks](#networks)) and otherwise from the stored values per image.
+- **Other computers:** the random-forest tables were identical on Windows and Linux, apart from a few values that differed by less than 0.0003 in F1. The other classifiers depend on the numerical libraries; their F1 scores per fold differed by up to 0.002.
+- **Network training** needs a GPU and is not repeatable bit by bit. The predictions of every trained network are in `outputs/dl/`; `revision8_verify_networks.py` computes them again from the published weights.
+- **DINOv2 features and SAM masks** are stored (`outputs/extra/dinov2/`, `outputs/dl/sam/`). They can be computed again with `python extra_experiments.py dinov2` and `python dl_baselines.py sam`.
+- **Manual masks** are stored in `outputs/annotation/`. The 100 images were drawn with the earlier perceptual-hash groups (`outputs/annotation/subset.csv`), so a new draw would select other images.
+- **External data** (FruitSeg30, durian-ripeness, Fuji apples, oil palm, banana storage series) belong to others and must be downloaded from their sources. The derived tables are stored.
+
+## Main findings
+
+Random forest, weighted F1, related photographs kept in one fold; one point is 0.01.
+
+- **Geometric depth features:** adding them to the depth-assisted mask changed the pooled score by −0.04 points (90% CI −0.30 to 0.22), within the ±1-point equivalence margin.
+- **Depth-assisted mask:** equivalent to the whole image on average (+0.10 points, −0.46 to 0.66). The fruits differ: depth helps for papaya, the greyscale mask for banana.
+- **Fine-tuned networks:** adding depth to EfficientNet-B0 lowered the score by 1.1 points when mixed in the first layer and gave no gain when fused later (five seeds).
 - **Fruit species held out:** 0.564 for whole images, 0.715 for greyscale masks and 0.740 for depth-assisted masks (mean of five fruits). The mix of image sources changes as well, and mango and papaya share one collection, so species and acquisition effects cannot be separated.
-- **Random versus grouped splits:** random splits scored 4.1 points higher for the random forest and 2.2 for EfficientNet-B0. Part of the gap comes from uneven folds: with folds balanced by fruit and class it is 3.0 points for the random forest.
+- **Networks on held-out species** (mean of three seeds): 0.766 for ConvNeXt-Tiny, 0.711 for EfficientNet-B0 and 0.668 with depth in the first layer. The results of single runs differ by up to 16 points for one fruit.
+- **Random versus grouped splits:** random splits scored 4.3 points higher for the random forest and 2.9 for EfficientNet-B0.
 
-The models predict the labels supplied with the images, not physiological ripeness. Results and table numbers of the first version are in [First version](#first-version-published-data); they do not match the current paper.
+The models predict the labels supplied with the images, not physiological ripeness.
 
-## Tables and figures of the current paper
+## Groups
 
-"Colour mask" in the code and in the result files is the **greyscale mask** of the paper; `mask` is the depth-assisted mask and `mask3d` the same mask with the 3D features. All output paths are inside `outputs/`. Figures are written to `outputs/revision2/figures/` and are not stored.
+Related photographs must stay in one fold. Two images of one fruit are linked if they share at least 12 matched SIFT keypoints (and at least 20% of all matches) under one rotation, scale and shift, if their perceptual hashes are equal, if they were made from the same durian source photograph, or if they show the same banana according to the file names of BananaID. Connected images form a group.
 
-| Paper | Command | Result files |
-|---|---|---|
-| Table I (published data) | `python export_folds.py` | `folds.csv` |
-| Label conflicts (III-A) | – (list of removed images) | `extra/leakage/label_conflict_images.csv`, `extra/leakage/label_conflicts.csv` |
-| Fig. 1 | `python revision4_fig1.py` | – |
-| Fig. 2 | `python make_figures.py --pick durian=306.jpg --pick mango=1515.jpg --pick papaya=1768.jpg --out outputs/revision2/figures/fig2_examples.png` | – |
-| Table III, threshold checks (IV-A) | `python revision2_cleaned_robustness.py masksens`, `python revision2_threshold_tuning.py feats`, then `tune` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
-| Table IV | `python export_folds.py` | `folds.csv` (column `group`) |
-| Fig. 3, grouping thresholds (IV-B) | `python revision2_experiments.py leakclean`, `python revision2_cleaned_robustness.py sweep`, `python revision4_capped2.py`, `python revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/`, `revision4/capped_copy_safe.csv` |
-| Tables V–VII, Figs. 4–5 | `python revision2_experiments.py cleaned`, `python revision2_figures.py` | `revision2/cleaned/summary.csv`, `revision2/cleaned/per_fold.csv` |
-| Fig. 6 | `python revision2_experiments.py leakclean`, `python revision2_figures.py` | `revision2/leakclean/anova.csv` |
-| Colour and label checks (IV-E) | `python revision2_label_bias.py`, `python revision2_banana_days.py <folder of the banana series>` | `revision2/labelbias/`, `revision2/banana_days/` |
-| Table VIII | `python revision2_experiments.py cleaned`, `python revision4_audit.py stats` | `revision2/cleaned/repeated_per_fold.csv`, `revision2/cleaned/pairwise.csv` |
-| Fig. 7 | `python revision2_fig7.py`, `python revision5_checks.py groups` | `revision2/leakclean/dl_leakage_like_for_like.csv`, `revision5/groups.csv` |
-| Table IX, Figs. 8–9 | `python revision2_pooled.py`, `python revision2_pooled_dl.py`, `python revision2_dl_figures.py --cache outputs/dl_cache comparison per_fruit`, `python revision2_latency.py` | `revision2/cleaned/pooled_hc.csv`, `revision2/dl_clean/`, `revision2/latency/`, `dl/*_clean/` |
-| Seeds and fusion (IV-H) | `python revision2_seeds_analysis.py`, `python revision4_audit.py fusion`, `python revision5_checks.py fusion` | `revision2/seeds/`, `revision4/fusion_fold_seed.csv`, `revision5/fusion.csv` |
-| Mask validation, background (IV-I) | `python external_mask_validation.py`, `python revision2_experiments.py annotol`, `python revision2_experiments.py bgclean`, `python revision4_audit.py background` | `extra/external_masks/`, `revision2/annotol/`, `revision2/bgclean/`, `revision4/background_*.csv` |
-| Fig. 10, attention (IV-J) | `python cam_mask_analysis.py --cache outputs/dl_cache --suffix _clean`, `python cam_clean_stats.py`, `python revision5_checks.py cam`, `python revision2_dl_figures.py --cache outputs/dl_cache gradcam` | `revision2/cam_clean/`, `revision4/cam_*.csv`, `revision5/cam_*.csv` |
-| Table X and its intervals | `python revision2_experiments.py lofo`, `python revision2_lofo_dl.py`, `python revision5_checks.py lofo` | `revision2/lofo/` (scores), `revision5/lofo.csv` (**confidence intervals used in the paper**) |
-| Table XI | `python revision2_plan_checks.py rescore` | `revision2/plan_checks/rescore_rf.csv`, `dl/` |
-| Folds and counts (Supplementary S7) | `python revision4_audit.py folds`, `python revision5_checks.py cleaned banana` | `revision4/folds_*.csv`, `revision5/cleaned.csv`, `revision5/banana.csv` |
-| SAM boxes and inverted masks (S14) | `python revision5_checks.py boxes`, `python revision4_sam_inverted.py`, `python revision4_sam_fix.py` | `revision5/boxes.csv`, `revision4/sam_*.csv` |
-| Origin of the durian images, external durian test (S15) | `python revision6_durian.py feats <zip>`, `python revision6_durian.py external`, `python revision6_durian.py eye` | `revision6/` |
-| Folds balanced by fruit and class (S7m) | `python revision7_fruit_strata.py` | `revision7/` |
+An earlier version of this repository (up to commit `af32570`) grouped images by perceptual hash alone (dHash distance of at most 6). This left 78% of the cleaned images with a related photograph in another fold, so its folds and scores should not be used. `outputs/revision8/threshold.csv` shows how the groups depend on the matching limit; 3 million comparisons between different fruits gave no match at a limit of 10 or more.
 
-### Order of commands for the cleaned data
+To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D): `python revision8_allpairs.py durian guava mango papaya control --images downloads --folds outputs/folds.csv --out outputs/revision8/allpairs`.
 
-1. Set up the environment and the data ([Data](#data), [Setup](#setup)).
-2. `python export_folds.py` writes the groups and folds. The folds are drawn on the 21,952 published images; the conflicting images are then left out, so the cleaned and the published data share the same folds.
-3. `python extra_experiments.py handcrafted`, `python extra_experiments.py dinov2` and `python extra_experiments.py sammask` write the feature caches that the later scripts need (`outputs/feature_cache/`, `outputs/extra/*/*.npz`; not stored here).
-4. `python revision2_experiments.py colourmask`, then `cleaned`, `leakclean`, `lofo` and `bgclean`.
-5. Networks: the notebooks `kaggle_dl/nb_rev*/` train them with `--exclude label_conflict_images.csv`. The predictions are already in `outputs/dl/*_clean*/`, so this step can be skipped.
-6. The remaining rows of the table above, in any order.
+## Tables and figures
 
-`revision5_checks.py` with `lofo`, `fusion`, `durian`, `groups` and `cleaned`, and `revision4_audit.py fusion`, need only files in this repository, not the images.
+"Colour mask" in the code and in the result files is the **greyscale mask** of the paper; `mask` is the depth-assisted mask and `mask3d` the same mask with the 3D features. Result files are inside `outputs/`. Figures are written to `outputs/revision2/figures/`. The step in the second column is the one of `reproduce.py` that computes the numbers.
+
+| Paper | Step | Scripts | Result files |
+|---|---|---|---|
+| Tables I, IV; label conflicts; groups | `groups` | `revision8_tables.py conflicts`, `revision8_groups.py` | `folds.csv`, `extra/leakage/label_conflict_images.csv`, `revision8/` |
+| Fig. 1, Fig. 2 | – | `revision4_fig1.py`, `make_figures.py --pick durian=306.jpg --pick mango=1515.jpg --pick papaya=1768.jpg --out outputs/revision2/figures/fig2_examples.png` | – |
+| Table III, threshold checks (IV-A) | `main` | `revision2_cleaned_robustness.py masksens`, `revision2_threshold_tuning.py` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
+| Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
+| Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
+| Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`; `revision2_banana_days.py <folder of the banana series>` | `revision2/labelbias/`, `revision2/banana_days/` |
+| Checks of the statistics (IV-F) | `main` | `revision2_plan_checks.py`, `revision2_cleaned_robustness.py tuned depthsize` | `revision2/plan_checks/`, `revision2/cleaned_extra/` |
+| Fig. 7 | `networks` | `revision2_fig7.py`, `revision5_checks.py groups` | `revision2/leakclean/dl_leakage_like_for_like.csv`, `revision5/groups.csv` |
+| Table IX, Figs. 8–9 | `main`, `networks` | `revision2_pooled.py`, `revision2_pooled_dl.py`; figures: `revision2_dl_figures.py --cache <cache> comparison per_fruit`; CPU time: `revision2_latency.py` | `revision2/cleaned/pooled_hc.csv`, `revision2/dl_clean/`, `revision2/latency/` |
+| Seeds and fusion (IV-H) | `networks`, `attention` | `revision2_seeds_analysis.py`, `revision4_audit.py fusion`, `revision5_checks.py fusion`, `revision3_recipe.py` | `revision2/seeds/`, `revision5/fusion.csv`, `revision3/recipe/` |
+| Masks and background (IV-I) | `main` | `external_mask_validation.py`, `revision2_experiments.py annotol bgclean`, `revision4_audit.py background`, `revision4_sam_fix.py` | `extra/external_masks/`, `revision2/annotol/`, `revision2/bgclean/`, `revision4/` |
+| Fig. 10, attention (IV-J) | `attention` | `cam_mask_analysis.py`, `cam_clean_stats.py`, `cam_plan_checks.py`, `revision5_checks.py cam` | `revision2/cam_clean/`, `revision4/cam_*.csv`, `revision5/cam_*.csv` |
+| Table X | `main`, `networks` | `revision2_experiments.py lofo`, `revision2_lofo_dl.py`, `revision5_checks.py lofo`, `revision8_lofo_seeds.py` | `revision2/lofo/`, `revision5/lofo.csv`, `revision8/lofo_seeds.csv` |
+| Held-out collection, external durian test (IV-K) | `main` | `extra_experiments.py loso`; `revision6_durian.py feats <zip>`, then `external` | `extra/loso/`, `revision6/` |
+| Table XI | `main` | `revision2_plan_checks.py rescore` | `revision2/plan_checks/rescore_rf.csv`, `dl/` |
+| Remaining opposite labels (V-F, S7i) | `networks` | `revision8_residual_conflicts.py` | `revision8/residual_conflicts.csv` |
 
 ### Details that are easy to miss
 
-- **Intervals for held-out fruits:** the paper uses `outputs/revision5/lofo.csv` (2,000 resamples, the same for all methods). The older files `outputs/revision2/lofo/bootstrap.csv` and `lofo_dl_diffs.csv` come from separate resampling runs, so their limits can differ slightly; the differences themselves are the same.
+- **Intervals for held-out fruits:** the paper uses `outputs/revision5/lofo.csv` for the random forests and `outputs/revision8/lofo_seed_diffs.csv` for the networks. Other files come from separate resampling runs, so their limits can differ slightly.
 - **SAM masks:** Grounding DINO is prompted with the known fruit name. Up to ten boxes with the highest scores are kept, and their SAM 2.1 masks are merged. 607 of the 20,862 images have no box and use the full frame; 2,571 have several boxes.
 - **SAM masks that select the background:** an automatic screening flags 290 images (246 guava, 40 papaya, 4 mango). The masks are published as generated; `outputs/revision4/sam_fixed_results.csv` shows the effect of correcting them.
 - **YOLO26s-cls:** HSV jitter, automatic augmentation and random erasing are switched off.
-- **Grad-CAM:** maps and network weights are not stored; the per-image measures are in `outputs/revision2/cam_clean/per_image.csv.gz`.
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `app.py` | Feature extraction (29 colour/texture/shape + 13 depth features), classifiers, the main ablation (`--ablation --cv 5 --group-split`) |
-| `depth_utils.py` | Depth-map I/O, Depth Anything V2 wrapper, depth-and-colour foreground mask |
-| `data_preparation/generate_depth.py` | Batch depth estimation for the whole dataset |
-| `data_preparation/assemble_from_kaggle.py` | Puts the downloaded Kaggle datasets into the expected folder layout |
-| `export_folds.py` | Near-duplicate groups and grouped 5-fold assignment → `outputs/folds.csv` |
-| `extra_experiments.py` | Robustness and diagnostic experiments, and the feature caches |
-| `revision2_*.py` | Greyscale mask, cleaned-data analyses, thresholds, background control, held-out fruits, label checks, seeds, figures |
-| `revision3_*.py` | Second training recipe; external checks with sensor depth (Fuji apples, oil palm) |
-| `revision4_*.py`, `revision5_checks.py` | Fold tables, residual fruit in the background, copy-safe grouping, inverted SAM masks; intervals, fold-mean tests and counts |
-| `dl_baselines.py` | Fine-tuned networks (EfficientNet-B0, ConvNeXt-Tiny, YOLO26s-cls, RGB-D) and zero-shot Grounding DINO + SAM 2.1 masks |
-| `make_kaggle_dl.py`, `kaggle_dl/` | The Kaggle notebooks used to train the networks (one T4 GPU) |
-| `aggregate_results.py` | Cross-model statistics: bootstrap CIs, Friedman/Nemenyi, paired tests |
-| `calibration_analysis.py` | ECE, Brier score, confusion matrices |
-| `cam_mask_analysis.py` | Grad-CAM energy and pointing game inside the fruit masks |
-| `external_mask_validation.py` | Both masks against the manual masks of FruitSeg30 |
-| `mask_annotation.py` | Browser annotation tool and scoring against our manual papaya and durian masks |
-| `make_figures.py`, `restyle_original_figures.py`, `make_revision_figures.py` | Fig. 2 of the paper; the other two draw the figures of the first version |
-| `UI.py`, `test.py` | Tkinter GUI with 3D view, and a test script for saved models |
-| `outputs/` | All result tables of the paper (see [Included results](#included-results)) |
 
 ## Data
 
@@ -102,7 +96,9 @@ The images are **not** included in this repository. They are published, with the
 | Mango | [mango-ripeness-rgb](https://www.kaggle.com/datasets/xuetong111/mango-ripeness-rgb) | [mango-ripeness-depth](https://www.kaggle.com/datasets/xuetong111/mango-ripeness-depth) |
 | Papaya | [papaya-ripeness-rgb](https://www.kaggle.com/datasets/xuetong111/papaya-ripeness-rgb) | [papaya-ripeness-depth](https://www.kaggle.com/datasets/xuetong111/papaya-ripeness-depth) |
 
-The folds are in [fruit-ripeness-cv-folds](https://www.kaggle.com/datasets/xuetong111/fruit-ripeness-cv-folds) and in `outputs/folds.csv`.
+The groups and folds are in `outputs/folds.csv`. `outputs/data_manifest.csv.gz` lists the SHA-256 value of all 43,904 files (21,952 images and 21,952 depth maps); `python reproduce.py data` compares the download with it.
+
+Our banana images are 6,880 of the 7,000 augmented images of BananaID. The other 120 are augmented copies of half-ripe bananas; why they are missing is not recorded. Every original photograph of the collection is represented by its other copies (`outputs/revision8/banana_fruit_id.csv`).
 
 The images come from these public collections. Their licences apply, so please cite them:
 
@@ -119,71 +115,34 @@ For the external durian test, download [durian-soure-ripeness](https://www.kaggl
 
 For the external mask validation, download [FruitSeg30](https://doi.org/10.17632/vkht8pfsp3) (Shamrat et al., *Data in Brief* 56, 2024). Place its Banana, Guava and Mango_* classes in `outputs/external/fruitseg30/<class>/{Images,Mask}`.
 
-## Setup
+## Networks
+
+`outputs/dl/<model>/` holds the per-fold scores, training histories and out-of-fold predictions of all networks. Names ending in `_clean` belong to the cleaned data, `_lofo` to the held-out fruits, `_random` to the random split and `_seedN` to further training seeds. The trained weights and Grad-CAM maps are in the Kaggle dataset [fruit-ripeness-networks](https://www.kaggle.com/datasets/xuetong111/fruit-ripeness-networks) (about 10 GB).
 
 ```bash
-pip install -r requirements.txt          # Python 3.10+; the paper used Python 3.14
-pip install kaggle                       # only for downloading the data
-for f in banana durian guava mango papaya; do
-  kaggle datasets download -d xuetong111/$f-ripeness-rgb   --unzip -p downloads/$f-rgb
-  kaggle datasets download -d xuetong111/$f-ripeness-depth --unzip -p downloads/$f-depth
-done
-python data_preparation/assemble_from_kaggle.py --rgb "downloads/*-rgb" --depth "downloads/*-depth"
+python download_data.py networks                                         # weights and attention maps into outputs/dl
+python dl_baselines.py prep --cache outputs/dl_cache --png               # images and depth maps at 256 x 256
+python revision8_verify_networks.py --results outputs/dl --cache outputs/dl_cache   # predictions again from the weights
+python dl_baselines.py train --model efficientnet_b0 --input rgb --exclude outputs/extra/leakage/label_conflict_images.csv --cache outputs/dl_cache
 ```
 
-This gives `data_preparation/dataset/Ripe & Unripe Fruits/<class>/` and `data_preparation/dataset_depth/<class>/`. Alternatively, recompute the depth maps with `python data_preparation/generate_depth.py --input-size 364`; this takes about 3.5 h on a 2 GB laptop GPU.
+Options of the training command: `--model convnext_tiny`, `--input rgbd|depth`, `--fusion early|late|xattn`, `--split random|lofo`, `--seed 1`; `python dl_baselines.py yolo` trains YOLO26s-cls. The networks of the paper were trained on one NVIDIA RTX 5090 D with Python 3.12.3, PyTorch 2.8.0, timm 1.0.30 and Ultralytics 8.4.244.
 
-## Networks on Kaggle
+## Repository layout
 
-1. Run `python make_kaggle_dl.py`. It rebuilds `kaggle_dl/fruit-ripeness-cv-folds/` with `folds.csv` and `dl_baselines.py`.
-2. Upload that dataset.
-3. Push a notebook, e.g. `kaggle kernels push -p kaggle_dl/nb_effnet`. Each notebook needs a GPU and internet access.
-4. Unzip the `results/<model>/` folders from the notebook output into `outputs/dl/`.
-
-`kernel-metadata.json` uses the account `xuetong111`; change the `id` to your own account.
-
-## Included results
-
-- `outputs/folds.csv`: groups and folds of all 21,952 images.
-- `outputs/revision2/` to `outputs/revision7/`: result tables of the current paper.
-- `outputs/extra/`: experiments on the published data, with out-of-fold predictions, and the list of removed images.
-- `outputs/dl/<model>/`: per-fold metrics, training histories and out-of-fold predictions; names with `_clean` belong to the cleaned data. `outputs/dl/sam/` holds the SAM masks (bit-packed, 160 × 160).
-- `outputs/annotation/`: manual papaya and durian masks (polygons in normalised coordinates, 99 images) and their scores.
-- `outputs/ablation*/`: per-fold results of the first version.
-
-Not included, because they are large or belong to others: feature caches, network weights, Grad-CAM maps, figures and the external image collections.
-
-## First version (published data)
-
-These commands and numbers belong to the first version of the paper, on all 21,952 published images. **The table and figure numbers in this section are those of the first version.** Its findings (F1 of 0.55 against 0.73 for held-out fruits, random splits 3.4–4.3 points higher) are replaced by the ones at the top.
-
-All scripts are run from the repository root. The first run extracts and caches the features in `outputs/feature_cache/`.
-
-| Paper | Command |
+| Path | Contents |
 |---|---|
-| Main ablation, Tables V–VII, Figs. 4–5 | `python app.py --ablation --cv 5 --group-split --k 100 --no-plots --out-dir outputs/ablation_cv5_k100` |
-| Single-split results, Table VIII | `python app.py --ablation --group-split --out-dir outputs/ablation` (15 features) and `... --k 100 --out-dir outputs/ablation_k100` |
-| Folds for all other models | `python export_folds.py --check outputs/ablation_cv5_k100` |
-| Full metrics, hand-crafted models | `python extra_experiments.py handcrafted` |
-| Repeated 5 × 5 CV, Table IX | `python extra_experiments.py repeated` |
-| Nested tuning | `python extra_experiments.py tuned` |
-| Near-duplicate threshold | `python extra_experiments.py threshold` |
-| Feature overlap / single-feature AUC | `python extra_experiments.py kde` |
-| Background-only control | `python extra_experiments.py background` |
-| Depth fine-scale detail | `python extra_experiments.py depthfreq` |
-| DINOv2 features | `python extra_experiments.py dinov2` |
-| Zero-shot SAM masks | `python dl_baselines.py sam` (or Kaggle notebook `nb_sam`) |
-| Features inside SAM masks | `python extra_experiments.py sammask` |
-| Cross-source tests, Table XI | `python extra_experiments.py loso` |
-| Depth-model size, Table XII | `python extra_experiments.py depthsize` |
-| CPU latency, Fig. 10 | `python extra_experiments.py efficiency` |
-| Reference networks | Kaggle notebooks in `kaggle_dl/` (see above), or locally `python dl_baselines.py prep` then `python dl_baselines.py train --model efficientnet_b0 [--input rgbd] [--split random\|lofo] [--seed 1]` and `python dl_baselines.py yolo` |
-| Cross-model comparison, Table X, Figs. 8–9 | `python aggregate_results.py` |
-| Calibration, Fig. 13 | `python calibration_analysis.py` |
-| Grad-CAM analysis, Fig. 12 | `python cam_mask_analysis.py --cache outputs/dl_cache` |
-| External mask validation | `python external_mask_validation.py` |
-| Manual papaya/durian masks | `python mask_annotation.py eval outputs/annotation/annotations.json` (`make` rebuilds the annotation page) |
-| Figures | `python make_figures.py`, `python restyle_original_figures.py`, `python make_revision_figures.py --cache outputs/dl_cache` |
+| `reproduce.py` | Runs the analysis and compares the results with the published tables |
+| `app.py`, `depth_utils.py` | Feature extraction (29 colour/texture/shape + 13 depth features), classifiers, foreground masks |
+| `data_preparation/` | `generate_depth.py` (depth maps), `assemble_from_kaggle.py` (folder layout) |
+| `revision8_*.py` | Matching of photographs, groups and folds, verification of the networks, held-out seeds, small tables |
+| `extra_experiments.py`, `revision2_*.py` to `revision6_*.py` | Experiments and figures, see the table above |
+| `dl_baselines.py` | Fine-tuned networks and zero-shot Grounding DINO + SAM 2.1 masks |
+| `mask_annotation.py` | Browser annotation tool and scoring against our manual papaya and durian masks (`outputs/annotation/`) |
+| `UI.py`, `test.py` | Tkinter GUI with 3D view, and a test script for saved models |
+| `outputs/` | All result tables of the paper |
+
+Some results belong to the first version of the paper (Supplementary Sections S1–S6) and are kept as a record: `outputs/ablation*/`, `outputs/revision2/masksens/`, `lofo_bootstrap.csv` and `lofo_cnn.csv` in `outputs/extra/loso/`, the folders `background`, `calibration`, `cam`, `comparison`, `depthsize`, `efficiency`, `sammask` and `tuned` in `outputs/extra/`, the score tables in `outputs/extra/dinov2/`, the tables on random splits and re-scoring in `outputs/extra/leakage/`, and the output of `aggregate_results.py`, `calibration_analysis.py` and `make_revision_figures.py`. Their cross-validated scores are based on the earlier hash groups, and no conclusion of the paper rests on them.
 
 ## Licence
 

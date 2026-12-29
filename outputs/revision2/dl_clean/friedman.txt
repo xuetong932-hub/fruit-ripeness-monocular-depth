@@ -1,13 +1,13 @@
-blocks 25, methods 12, chi2 140.98, p 1.03e-24, CD 3.333
-ConvNeXt-Tiny                   2.68
-EfficientNet-B0                 3.54
-EfficientNet-B0 RGB-D x-attn    3.64
-EfficientNet-B0 RGB-D late      3.76
-EfficientNet-B0 RGB-D early     5.70
-YOLO26s-cls                     5.92
-HC + SAM mask + RF              7.90
-DINOv2 + SVM                    8.70
-HC + greyscale mask + RF        8.76
-HC + depth mask + RF            8.88
-HC + RF                         8.98
-HC + depth mask + 3D + RF       9.54
+blocks 25, methods 12, chi2 131.10, p 1.04e-22, CD 3.333
+EfficientNet-B0 RGB-D x-attn    3.34
+ConvNeXt-Tiny                   3.60
+EfficientNet-B0 RGB-D late      3.78
+EfficientNet-B0                 3.92
+YOLO26s-cls                     4.92
+EfficientNet-B0 RGB-D early     6.28
+DINOv2 + SVM                    7.20
+HC + greyscale mask + RF        8.34
+HC + SAM mask + RF              8.48
+HC + RF                         8.92
+HC + depth mask + RF            9.38
+HC + depth mask + 3D + RF       9.84

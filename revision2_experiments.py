@@ -187,7 +187,7 @@ def run_colourmask(args):
         t0 = time.time()
         out = Parallel(n_jobs=args.jobs, verbose=2, batch_size=32)(delayed(_colourmask_feats)(k) for k in folds['path'])
         np.savez(cache, X=np.array([f for f, _ in out]), fallback=np.array([fb for _, fb in out]),
-                 paths=folds['path'].values)
+                 paths=np.array(list(folds['path']), 'U'))
         print(f"colour-mask features: {time.time() - t0:.0f} s")
     c = np.load(cache)
     print(pd.Series(c['fallback']).groupby(folds['fruit']).mean().rename('fallback').to_string())

@@ -1,4 +1,4 @@
-"""Revision 2: Grad-CAM statistics on the cleaned-data networks (all five folds), from
+"""Revision 2Grad-CAM statistics on the cleaned-data networks (all five folds), from
 outputs/revision2/cam_clean/per_image.csv.gz written by cam_mask_analysis.py --suffix _clean.
   1) pointing rate and CAM energy share inside the mask, per fruit and model
   2) RGB-D variant minus EfficientNet-B0 RGB on the same images, 95% CI from 2,000 group-bootstrap resamples

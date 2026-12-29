@@ -44,7 +44,6 @@ def args_ns(**kw):
 def run_sweep():
     patch()
     ex.run_threshold(args_ns())          # pooled, 0-12 bits, fresh grouped splits on the cleaned rows
-    r2.run_foldcomp(args_ns())           # per subset: 4, 6, 8 bits, capped, random; fold composition
 
 
 def run_masksens():
@@ -142,7 +141,7 @@ def run_tuned():
     pf = pf[pf['data'] == 'cleaned'].drop(columns='data')
     os.makedirs(os.path.join(OUT, 'handcrafted'), exist_ok=True)
     pf.to_csv(os.path.join(OUT, 'handcrafted', 'per_fold.csv'), index=False)
-    ex.run_tuned(args_ns(jobs=7))
+    ex.run_tuned(args_ns(jobs=int(sys.argv[2]) if len(sys.argv) > 2 else 7))
 
 
 if __name__ == '__main__':

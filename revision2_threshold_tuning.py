@@ -199,7 +199,8 @@ def summarise(df, folds, keep, forms):
 
 
 if __name__ == '__main__':
+    jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 7
     if sys.argv[1] == 'feats':
-        run_feats()
+        run_feats(jobs)
     else:
-        run_tune()
+        run_tune(jobs)

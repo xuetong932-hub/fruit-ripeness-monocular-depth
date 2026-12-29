@@ -17,6 +17,13 @@ outputs/external/
 outputs/annotation/annotate.html
 outputs/**/*.npz
 !outputs/dl/sam/sam_masks.npz
+!outputs/extra/dinov2/dinov2_small_features.npz
+!outputs/extra/depthsize/measures_*.npz
+!outputs/revision6/external_features.npz
+!outputs/revision8/allpairs/*.npz
+outputs_published/
+reproduce_logs/
+reproduce_report.csv
 outputs/**/figures/
 outputs/**/*.png
 outputs/**/*.pt

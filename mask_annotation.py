@@ -111,7 +111,7 @@ def evaluate(args):
 
 
 TEMPLATE = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fruit Mask Annotation</title>
 <style>
 :root{--bg:#f6f6f4;--fg:#1d1d1b;--muted:#6b6b66;--accent:#0072B2;--line:#d5d5d0}
@@ -129,19 +129,19 @@ canvas{max-width:100%;height:auto;cursor:crosshair;border:1px solid var(--line);
 kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:12px}
 ul{margin:6px 0 0 18px;padding:0}
 </style></head><body><main>
-<h1>Manual fruit-mask annotation (__N__ images)</h1>
-<div class="muted">Click along the edge of every fruit to outline it as a polygon (one polygon per fruit). Outline the fruit only, without stalks, leaves or hands; cut flesh counts as fruit; for occluded fruit outline the visible part only.</div>
+<h1>果实掩膜人工标注（__N__ 张）</h1>
+<div class="muted">沿每个果实的边缘依次点击，勾出多边形（一张图有几个果实就画几个）。只描果实本身，不含果柄、叶子和手；切开的果肉算果实；被遮挡的果实只描看得见的部分。</div>
 <ul class="muted">
-<li>Click: add a vertex · double-click or <kbd>Enter</kbd>: close the polygon · <kbd>Z</kbd>: undo the last vertex / polygon</li>
-<li><kbd>→</kbd> / <kbd>N</kbd>: next image · <kbd>←</kbd>: previous image · progress is saved in this browser, so the work can be split over several sessions</li>
-<li>When finished, click “Download annotations” and put <code>annotations.json</code> into <code>outputs/annotation/</code></li>
+<li>单击：加一个顶点 · 双击或 <kbd>Enter</kbd>：闭合当前多边形 · <kbd>Z</kbd>：撤销上一个顶点 / 多边形</li>
+<li><kbd>→</kbd> / <kbd>N</kbd>：下一张 · <kbd>←</kbd>：上一张 · 进度自动保存在本浏览器里，可以分几次完成</li>
+<li>全部画完后点“下载标注”，把 <code>annotations.json</code> 放进项目的 <code>outputs/annotation/</code> 文件夹</li>
 </ul>
 <div id="prog"><div></div></div>
 <div id="bar">
-<button id="prev">← Previous</button><button id="next">Next →</button>
-<button id="undo">Undo (Z)</button><button id="clear">Clear image</button><button id="skip">Cannot annotate, skip</button>
+<button id="prev">← 上一张</button><button id="next">下一张 →</button>
+<button id="undo">撤销 (Z)</button><button id="clear">清空本图</button><button id="skip">无法标注，跳过</button>
 <span id="info" class="muted"></span>
-<button id="dl" class="primary" style="margin-left:auto">Download annotations</button>
+<button id="dl" class="primary" style="margin-left:auto">下载标注</button>
 </div>
 <div id="wrap"><canvas id="c"></canvas></div>
 </main>
@@ -176,7 +176,7 @@ function draw() {
   }
   const it = ITEMS[idx], n = polys().length;
   document.getElementById('info').textContent =
-    `${idx + 1} / ${ITEMS.length} · ${it.fruit} · ${it.key} · ${n} polygon(s)${skipped(it.key) ? ' (skipped)' : ''} · ${done()} done`;
+    `${idx + 1} / ${ITEMS.length} · ${it.fruit} · ${it.key} · 已画 ${n} 个多边形${skipped(it.key) ? '（已跳过）' : ''} · 完成 ${done()} 张`;
   document.querySelector('#prog div').style.width = (100 * done() / ITEMS.length) + '%';
 }
 function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height] }

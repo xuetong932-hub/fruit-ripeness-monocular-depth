@@ -4,16 +4,16 @@ ConvNeXt-Tiny,durian,0,2788,0.0
 ConvNeXt-Tiny,guava,0,2202,0.0
 ConvNeXt-Tiny,mango,0,4565,0.0
 ConvNeXt-Tiny,papaya,0,3818,0.0
-EfficientNet-B0,banana,4,6880,0.0005813953488372093
+EfficientNet-B0,banana,0,6880,0.0
 EfficientNet-B0,durian,0,2788,0.0
 EfficientNet-B0,guava,0,2202,0.0
 EfficientNet-B0,mango,0,4565,0.0
-EfficientNet-B0,papaya,1,3818,0.00026191723415400735
-EfficientNet-B0 RGB-D,banana,35,6880,0.005087209302325582
-EfficientNet-B0 RGB-D,durian,21,2788,0.007532281205164993
-EfficientNet-B0 RGB-D,guava,15,2202,0.006811989100817439
-EfficientNet-B0 RGB-D,mango,13,4565,0.0028477546549835705
-EfficientNet-B0 RGB-D,papaya,166,3818,0.043478260869565216
+EfficientNet-B0,papaya,0,3818,0.0
+EfficientNet-B0 RGB-D,banana,111,6880,0.01613372093023256
+EfficientNet-B0 RGB-D,durian,27,2788,0.009684361549497847
+EfficientNet-B0 RGB-D,guava,8,2202,0.0036330608537693005
+EfficientNet-B0 RGB-D,mango,94,4565,0.02059145673603505
+EfficientNet-B0 RGB-D,papaya,98,3818,0.02566788894709272
 EfficientNet-B0 RGB-D late,banana,0,6880,0.0
 EfficientNet-B0 RGB-D late,durian,0,2788,0.0
 EfficientNet-B0 RGB-D late,guava,0,2202,0.0

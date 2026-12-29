@@ -2,7 +2,7 @@
 """
 Network leakage test on the cleaned data (Fig. 7). EfficientNet-B0 (RGB, seed 42) under the random stratified split of
 the cleaned images (dl_baselines.py train --split random --exclude label_conflict_images.csv) against the grouped run.
-Each random-split test image is flagged by whether a member of its 6-bit near-duplicate group lies in the other four
+Each random-split test image is flagged by whether a member of its group lies in the other four
 folds (including the internal validation subset); both predictions (random and grouped split) of the same images are scored. Group bootstrap (1,000) for the gap.
 Output: outputs/revision2/leakclean/dl_leakage_like_for_like.csv, outputs/revision2/figures/fig7_leakage.png
 """
