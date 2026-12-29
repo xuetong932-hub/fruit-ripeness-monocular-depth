@@ -155,6 +155,16 @@ def fold_column(folds, split, usable=None):
     return col
 
 
+def drop_listed(args, folds, k, *parts):
+    """--drop: leave the listed images out of the training and validation data of test fold k (test data unchanged)"""
+    if not args.drop:
+        return parts
+    d = pd.read_csv(find_folds_csv(args.drop))
+    listed = folds['path'].isin(set(d.path[d.fold == k])).values
+    print(f"fold {k}: {sum(int(listed[p].sum()) for p in parts)} images of {args.drop} left out", flush=True)
+    return tuple(p[~listed[p]] for p in parts)
+
+
 def metrics(y, pred, prob):
     return {
         'accuracy': accuracy_score(y, pred),
@@ -355,6 +365,7 @@ def run_train(args):
         np.random.seed(args.seed)
         test_idx = np.where((fold_of == k) & usable)[0]
         train_idx, val_idx = inner_split(folds, np.where((fold_of != k) & usable)[0], grouped=args.split != 'random')
+        train_idx, val_idx = drop_listed(args, folds, k, train_idx, val_idx)
         if args.limit:
             rs = np.random.RandomState(SEED)
             train_idx, val_idx, test_idx = (rs.permutation(a)[:args.limit] for a in (train_idx, val_idx, test_idx))
@@ -417,7 +428,7 @@ def run_train(args):
 
         if not args.limit:
             torch.save(best_state, os.path.join(out, f'fold{k}_weights.pt'))
-        if (k == 0 or args.cam_all_folds) and not args.limit:
+        if (k == 0 or args.cam_all_folds) and not args.limit and not args.drop:
             cam_dl = torch.utils.data.DataLoader(ArrayDataset(rgb, depth, test_idx, y, False, use_depth),
                                                  batch_size=32, num_workers=args.workers)
             cams = grad_cam(model, cam_dl, device)
@@ -440,7 +451,8 @@ def run_yolo(args):
     usable = np.ones(len(folds), bool)
     if args.exclude:
         usable = ~folds['path'].isin(set(pd.read_csv(find_folds_csv(args.exclude))['path'])).values
-    out = os.path.join(args.out, name + ('' if args.seed == SEED else f"_seed{args.seed}") + ('_clean' if args.exclude else ''))
+    tag = f"_{args.tag}" if args.tag else ''
+    out = os.path.join(args.out, name + ('' if args.seed == SEED else f"_seed{args.seed}") + ('_clean' if args.exclude else '') + tag)
     os.makedirs(out, exist_ok=True)
     per_fold_csv = os.path.join(out, 'per_fold.csv')
     done = done_folds(per_fold_csv)
@@ -452,10 +464,11 @@ def run_yolo(args):
             continue
         test_idx = np.where((folds['fold_all'].values == k) & usable)[0]
         train_idx, val_idx = inner_split(folds, np.where((folds['fold_all'].values != k) & usable)[0])
+        train_idx, val_idx = drop_listed(args, folds, k, train_idx, val_idx)
         if args.limit:
             rs = np.random.RandomState(SEED)
             train_idx, val_idx, test_idx = (rs.permutation(a)[:args.limit] for a in (train_idx, val_idx, test_idx))
-        root = os.path.join(args.cache, f'yolo_fold{k}' + ('_clean' if args.exclude else ''))
+        root = os.path.join(args.cache, f'yolo_fold{k}' + ('_clean' if args.exclude else '') + (tag and f"{tag}_seed{args.seed}"))
         for split, idx in (('train', train_idx), ('val', val_idx)):
             for c in classes:
                 os.makedirs(os.path.join(root, split, c), exist_ok=True)
@@ -592,7 +605,9 @@ def main():
                         help="train: training seed (folds unchanged); other seeds write to <name>_seed<n>")
     parser.add_argument('--no-pretrained', action='store_true')
     parser.add_argument('--label-smoothing', type=float, default=0.1, help="train: label smoothing of the loss")
-    parser.add_argument('--tag', default='', help="train: suffix of the output name (e.g. a second training recipe)")
+    parser.add_argument('--tag', default='', help="suffix of the output name (e.g. a second training recipe)")
+    parser.add_argument('--drop', default='', help="CSV with columns fold, path: images left out of training and validation of that "
+                        "test fold (revision8_residual.py droplists); give it a --tag")
     parser.add_argument('--fusion', choices=['early', 'late', 'xattn'], default='early',
                         help="train, rgbd only: 4-channel stem (early), two-backbone feature fusion (late) "
                              "or RGB-to-depth cross-attention (xattn)")

@@ -52,7 +52,7 @@ Related photographs should stay in one fold. Two images of one fruit are linked 
 
 An earlier version of this repository (up to commit `af32570`) grouped images by perceptual hash alone (dHash distance of at most 6). This left 78% of the cleaned images with a related photograph in another fold, so its folds and scores should not be used. `outputs/revision8/threshold.csv` shows how the groups depend on the matching limit; 3 million comparisons between different fruits gave no match at a limit of 10 or more.
 
-**The groups are not complete.** A second matching with more sensitive settings (`revision8_residual.py match`, CPU, about one hour) compared every durian, guava, mango and papaya image with its five most similar images in other folds. It found a photograph of the same fruit or scene for 3,760 of the 20,862 cleaned images (18%; half of the mangoes). The pairs are listed in `outputs/revision8/residual/`; pairs with 12 or more agreeing matches count. After the related training images had been removed, the pooled scores of the random forests differed by less than 0.3 points from a control in which as many random images were removed (models for single fruits: by at most 1.2 points). The networks were not trained again; on the 17,102 images without such a match, their mean scores differed by less than 0.3 points from those on all images. If you build your own split, keep these pairs together as well.
+**The groups are not complete.** A second matching with more sensitive settings (`revision8_residual.py match`, CPU, about one hour) compared every durian, guava, mango and papaya image with its five most similar images in other folds. It found a photograph of the same fruit or scene for 3,760 of the 20,862 cleaned images (18%; half of the mangoes). The pairs are listed in `outputs/revision8/residual/`; pairs with 12 or more agreeing matches count. After the related training images had been removed, the pooled scores of the random forests differed by less than 0.3 points from a control in which as many random images were removed (models for single fruits: by at most 1.2 points). The six networks were trained again in the same way with two seeds each, and their mean scores differed from the control by less than 0.2 points (`networks_retrained_summary.csv`). If you build your own split, keep these pairs together as well.
 
 To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D): `python revision8_allpairs.py durian guava mango papaya control --images downloads --folds outputs/folds.csv --out outputs/revision8/allpairs`.
 
@@ -65,7 +65,7 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Tables I, IV; label conflicts; groups | `groups` | `revision8_tables.py conflicts`, `revision8_groups.py` | `folds.csv`, `extra/leakage/label_conflict_images.csv`, `revision8/` |
 | Fig. 1, Fig. 2 | – | `revision4_fig1.py`, `make_figures.py --pick durian=306.jpg --pick mango=1515.jpg --pick papaya=1768.jpg --out outputs/revision2/figures/fig2_examples.png` | – |
 | Table III, threshold checks (IV-A) | `main` | `revision2_cleaned_robustness.py masksens`, `revision2_threshold_tuning.py` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
-| Related images that the groups miss (IV-B, S7m–S7p) | `main`, `networks` | `revision8_residual.py match` (optional), `related`, `purge`, `networks` | `revision8/residual/` |
+| Related images that the groups miss (IV-B, S7m–S7r) | `main`, `networks` | `revision8_residual.py match` (optional), `related`, `purge`, `networks`, `droplists`, `retrained` | `revision8/residual/` |
 | Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
 | Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
 | Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
@@ -141,6 +141,15 @@ python dl_baselines.py train --model efficientnet_b0 --input rgb --exclude outpu
 ```
 
 Options of the training command: `--model convnext_tiny`, `--input rgbd|depth`, `--fusion early|late|xattn`, `--split random|lofo`, `--seed 1`; `python dl_baselines.py yolo` trains YOLO26s-cls. The networks of the paper were trained on one NVIDIA RTX 5090 D with Python 3.12.3, PyTorch 2.8.0, timm 1.0.30 and Ultralytics 8.4.244.
+
+The runs without the related images (Tables S7q and S7r) used an RTX 4090 D and the same options plus a list of images to leave out of training and validation. The control lists are `drop_random0.csv` for seed 42 and `drop_random1.csv` for seed 1:
+
+```bash
+python dl_baselines.py train --model efficientnet_b0 --input rgb --seed 42 --exclude outputs/extra/leakage/label_conflict_images.csv --cache outputs/dl_cache --drop outputs/revision8/residual/drop_related.csv --tag norelated
+python dl_baselines.py train --model efficientnet_b0 --input rgb --seed 42 --exclude outputs/extra/leakage/label_conflict_images.csv --cache outputs/dl_cache --drop outputs/revision8/residual/drop_random0.csv --tag norandom
+```
+
+Their predictions are in `outputs/revision8/residual/networks_retrained_predictions.csv.gz`; the weights are not published. `python revision8_residual.py retrained` computes the tables from these predictions. To evaluate your own runs, move their folders into `outputs/revision8/residual/networks_retrained/` first.
 
 ## Repository layout
 

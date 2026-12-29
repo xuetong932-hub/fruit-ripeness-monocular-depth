@@ -9,12 +9,19 @@ related   Share of images with a related image in another fold, for several limi
 purge     For every test fold the related training images are removed (or all images of their groups) and the models are
           trained again; the control removes as many random images of the same fruit and class. Test images and folds are
           those of the paper.                                                                    -> purge_*.csv
+droplists The same removals as lists for dl_baselines.py --drop (training of the networks, GPU)     -> drop_*.csv
+retrained Networks trained again without the related images, against a random removal             -> networks_retrained_*.csv
 networks  Stored predictions of all networks, scored on images with and without a related image.  -> networks.csv
 
   python revision8_residual.py match control durian guava mango papaya     (CPU, about one hour)
   python revision8_residual.py related
   python revision8_residual.py purge [processes]                           (from the stored matches and the features)
   python revision8_residual.py networks
+  python revision8_residual.py droplists
+  python dl_baselines.py train --model efficientnet_b0 --input rgb --exclude outputs/extra/leakage/label_conflict_images.csv
+         --drop outputs/revision8/residual/drop_related.csv --tag norelated --out outputs/revision8/residual/networks_retrained
+         (GPU; control: --drop .../drop_random0.csv --tag norandom, with --seed 1 drop_random1.csv)
+  python revision8_residual.py retrained                                   (from the stored predictions)
 """
 import os
 import sys
@@ -159,6 +166,108 @@ def removal_sets(folds, keep, k, n_random=5):
     return sets, np.flatnonzero(keep & (fold == k))
 
 
+def droplists():
+    """The same removals as lists for the training of the networks (dl_baselines.py --drop): the related images of every
+    test fold, and two random draws of as many images of the same fruit and class"""
+    f = ex.load_folds()
+    keep, rows = r2.conflict_keep(f), {'related': [], 'random0': [], 'random1': []}
+    for k in range(5):
+        sets, _ = removal_sets(f, keep, k, 2)
+        for name, key in (('related', ('related images', 0)), ('random0', ('random for images', 0)), ('random1', ('random for images', 1))):
+            rows[name].append(pd.DataFrame({'fold': k, 'path': f.path.values[np.setdiff1d(sets['all', 0], sets[key])]}))
+    for name, d in rows.items():
+        pd.concat(d).to_csv(os.path.join(OUT, f'drop_{name}.csv'), index=False, lineterminator='\n')
+        print(name, [len(x) for x in d])
+
+
+def retrained(n_boot=10000):
+    """Networks trained again without the related images (norelated) and, as control, without as many random images of the
+    same fruit and class (norandom); same folds, same test images, same seeds. Only folds finished in both runs are paired.
+    Intervals: bootstrap over the photograph groups, scores averaged over the seeds."""
+    folder, store, f = os.path.join(OUT, 'networks_retrained'), os.path.join(OUT, 'networks_retrained_predictions.csv.gz'), ex.load_folds()
+    runs = sorted(glob.glob(os.path.join(folder, '*', 'oof_predictions.csv')))
+    if runs:                                # after a new training: collect the predictions of all runs in one table
+        w, scores = f[['path', 'fold_all']].set_index('path'), []
+        for p in runs:
+            q, name = pd.read_csv(p), os.path.basename(os.path.dirname(p))
+            assert q.path.is_unique and (w.fold_all[q.path].values == q.fold.values).all()
+            w[name] = q.set_index('path').prob.round(6)
+            scores.append(pd.read_csv(os.path.join(os.path.dirname(p), 'per_fold.csv')).assign(run=name))
+        w = w.dropna(how='all', subset=list(w.columns[1:]))
+        w.to_csv(store, lineterminator='\n', compression={'method': 'gzip', 'mtime': 0})
+        pd.concat(scores).to_csv(os.path.join(OUT, 'networks_retrained_scores.csv'), index=False, lineterminator='\n')
+    w = pd.read_csv(store, index_col='path').rename_axis('path')
+    group = pd.Series(pd.factorize(f.group)[0], index=f.path)
+    rows, P = [], {}
+    for run in [c[:-len('_norelated')] for c in w.columns if c.endswith('_norelated') and c.replace('_norelated', '_norandom') in w]:
+        c = pd.read_csv(os.path.join('outputs', 'dl', run, 'oof_predictions.csv')).set_index('path')
+        x = w[[run + '_norelated', run + '_norandom']].dropna()
+        x.columns = ['related', 'random']
+        x['all'] = c.prob[x.index]
+        q = (x >= .5).assign(fold=w.fold_all[x.index], y=c.y[x.index]).rename_axis('path').reset_index().sort_values(['fold', 'path']).reset_index(drop=True)
+        seed = int(run.split('_seed')[1].split('_')[0]) if '_seed' in run else 42
+        model = run.replace(f'_seed{seed}', '').replace('_clean', '')
+        P[model, seed] = q
+        for k, g in q.groupby('fold'):
+            rows.append(dict(model=model, seed=seed, fold=k, n_test=len(g),
+                             **{'f1_' + m: ex.f1_score(g.y, g[m], average='weighted') for m in ('all', 'random', 'related')}))
+    d = pd.DataFrame(rows)
+    d.to_csv(os.path.join(OUT, 'networks_retrained_per_fold.csv'), index=False, lineterminator='\n')
+
+    def counts(q, m):                       # per group: images in the four cells of the confusion matrix
+        cell = 2 * q.y.values + q[m].values.astype(int)
+        return np.bincount(4 * group[q.path].values + cell, minlength=4 * (group.max() + 1)).reshape(-1, 4).astype(float)
+
+    def f1w(c):                             # weighted F1 from the cells (tn, fp, fn, tp)
+        tn, fp, fn, tp = np.moveaxis(c, -1, 0)
+        return ((tn + fp) * 2 * tn / (2 * tn + fp + fn) + (tp + fn) * 2 * tp / (2 * tp + fp + fn)) / (tn + fp + fn + tp)
+
+    n = group.max() + 1
+    W = np.random.default_rng(42).multinomial(n, np.full(n, 1 / n), n_boot).astype(float)
+    S = {(model, seed, m): (f1w(counts(q, m).sum(0)), f1w(W @ counts(q, m))) for (model, seed), q in P.items() for m in ('all', 'random', 'related')}
+
+    def line(name, terms, seeds, folds):    # terms: (sign, model, training)
+        point = np.mean([sum(sg * S[mo, s, tr][0] for sg, mo, tr in terms) for s in seeds])
+        boot = np.mean([sum(sg * S[mo, s, tr][1] for sg, mo, tr in terms) for s in seeds], 0)
+        lo, hi = np.percentile(boot, [2.5, 97.5])
+        return dict(comparison=name, seeds=len(seeds), folds=folds, points=100 * point, low=100 * lo, high=100 * hi)
+
+    out, models = [], sorted({m for m, _ in P})
+    for m in models:
+        s = [x for y, x in P if y == m]
+        n_folds = sum(P[m, x].fold.nunique() for x in s)
+        for a, b in (('related', 'random'), ('related', 'all'), ('random', 'all')):
+            out.append(line(f'{m}: without {a} - {"all images" if b == "all" else "without " + b}', [(1, m, a), (-1, m, b)], s, n_folds))
+    rgb = 'efficientnet_b0_rgb'
+    for m in models:
+        s = [x for y, x in P if y == m and (rgb, x) in P and list(P[m, x].path) == list(P[rgb, x].path)]
+        if m != rgb and s:
+            for tr in ('all', 'random', 'related'):
+                out.append(line(f'{m} - {rgb}: {"all images" if tr == "all" else "without " + tr}', [(1, m, tr), (-1, rgb, tr)], s, sum(P[m, x].fold.nunique() for x in s)))
+    s = pd.DataFrame(out).round(3)
+    s.to_csv(os.path.join(OUT, 'networks_retrained_summary.csv'), index=False, lineterminator='\n')
+
+    # the same change on parts of the test images: those with a related image in another fold, and single fruits
+    k, parts = load_links(), []
+    hit, fruit_of = set(k.a) | set(k.b), f.set_index('path').fruit
+    for model in models:
+        qs = [q for (m, _), q in P.items() if m == model]
+        seeds, same = [s for m, s in P if m == model], all(list(q.path) == list(qs[0].path) for q in qs)
+        for seed, use in [(s, [q]) for s, q in zip(seeds, qs)] + ([('mean', qs)] if same and len(qs) > 1 else []):
+            h, fr = use[0].path.isin(hit).values, fruit_of[use[0].path].values
+            for name, m in [('all test images', h | ~h), ('with related image', h), ('without related image', ~h)] + [(x, fr == x) for x in sorted(set(fr))]:
+                r = {t: np.mean([f1w(counts(q[m], t).sum(0)) for q in use]) for t in ('all', 'random', 'related')}
+                boot = np.mean([f1w(W @ counts(q[m], 'related')) - f1w(W @ counts(q[m], 'random')) for q in use], 0)
+                low, high = np.percentile(100 * boot, [2.5, 97.5])
+                parts.append(dict(model=model, seed=seed, images=name, n=int(m.sum()), **{'f1_' + t: v for t, v in r.items()},
+                                  related_minus_random=100 * (r['related'] - r['random']), low=low, high=high))
+    e = pd.DataFrame(parts)
+    e.round(5).to_csv(os.path.join(OUT, 'networks_retrained_parts.csv'), index=False, lineterminator='\n')
+    print(e.pivot_table(index='images', columns=['model', 'seed'], values='related_minus_random').round(2).to_string())
+    print((100 * d.groupby(['model', 'seed'])[['f1_all', 'f1_random', 'f1_related']].mean()).round(2).to_string())
+    print(s.to_string())
+
+
 def purge(jobs=6):
     """Retrain without the training images that are related to the test fold (pooled data, published folds, seed 42)"""
     f = ex.load_folds()
@@ -234,7 +343,7 @@ def networks():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    if len(sys.argv) < 2 or sys.argv[1] not in ('match', 'related', 'purge', 'networks'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('match', 'related', 'purge', 'networks', 'droplists', 'retrained'):
         sys.exit(__doc__)
     if sys.argv[1] == 'match':
         for x in sys.argv[2:] or ('control',) + FRUITS:
@@ -244,4 +353,4 @@ if __name__ == '__main__':
         purge(jobs)
         purge_single(jobs)
     else:
-        {'related': related, 'networks': networks}[sys.argv[1]]()
+        {'related': related, 'networks': networks, 'droplists': droplists, 'retrained': retrained}[sys.argv[1]]()

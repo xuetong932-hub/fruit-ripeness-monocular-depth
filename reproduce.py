@@ -134,7 +134,7 @@ def networks(a):
          ['fig7', 'revision2_fig7.py'], ['fusion', 'revision4_audit.py', 'fusion'], ['fusion_lofo_groups', 'revision5_checks.py', 'fusion', 'lofo', 'groups']], a)
     run([['lofo_tables', 'revision8_tables.py', 'lofo'], ['lofo_drop_one', 'revision2_plan_checks.py', 'lofo'],
          ['lofo_seeds', 'revision8_lofo_seeds.py'], ['residual', 'revision8_residual_conflicts.py'], ['seeds_scores', 'revision2_seeds_analysis.py', '--no-cam'],
-         ['related_networks', 'revision8_residual.py', 'networks']], a)
+         ['related_networks', 'revision8_residual.py', 'networks'], ['retrained_networks', 'revision8_residual.py', 'retrained']], a)
 
 
 def attention(a):
