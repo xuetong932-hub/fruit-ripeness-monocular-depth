@@ -11,7 +11,7 @@ hand-crafted features inside the depth-assisted mask and the 13 3D features (pip
      leave-bananas-out (GroupKFold, 6 folds): Spearman rho and MAE (days)
   3  photographs repeated across days (dHash distance <= 6 within a banana)
   4  P(unripe) from the random forest trained on the cleaned banana data (mask + 3D features)
-Usage: python revision2_banana_days.py <folder with Banana_ID_xxx/Day_k.jpg>
+Usage: python revision2_banana_days.py [<folder with Banana_ID_xxx/Day_k.jpg>]   (without a folder: from the stored features)
 Output: outputs/revision2/banana_days/
 """
 import glob
@@ -41,7 +41,9 @@ D3 = list(DEPTH_FEATURE_NAMES)
 
 
 def extract(root):
-    files = sorted(glob.glob(os.path.join(root, '**', 'Banana_ID_*', 'Day_*.jpg'), recursive=True))
+    if root is None and not os.path.exists(os.path.join(OUT, 'features.csv')):
+        sys.exit(__doc__)
+    files = [] if root is None else sorted(glob.glob(os.path.join(root, '**', 'Banana_ID_*', 'Day_*.jpg'), recursive=True))
     cache = os.path.join(OUT, 'features.csv')
     if os.path.exists(cache):
         return pd.read_csv(cache)
@@ -174,7 +176,7 @@ def clean_subset():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    df = extract(sys.argv[1])
+    df = extract(sys.argv[1] if len(sys.argv) > 1 else None)
     print(len(df), 'images,', df['banana'].nunique(), 'bananas')
     rep = repeats(df)
     within_banana(df)

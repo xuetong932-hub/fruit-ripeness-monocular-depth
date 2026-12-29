@@ -1,0 +1,1771 @@
+training,draw,fold,features,fruit,n_train,n_test,f1
+all,0,0,baseline,all,16713,4149,0.9139642012882928
+all,0,0,baseline,banana,16713,1376,0.9251426201587
+all,0,0,baseline,durian,16713,502,0.8783138684836801
+all,0,0,baseline,guava,16713,438,0.9288864024963124
+all,0,0,baseline,mango,16713,1011,0.8998705520754955
+all,0,0,baseline,papaya,16713,822,0.922140658299787
+all,0,0,mask,all,16713,4149,0.9230895855945516
+all,0,0,mask,banana,16713,1376,0.920758548560363
+all,0,0,mask,durian,16713,502,0.9017315350734266
+all,0,0,mask,guava,16713,438,0.938106974007978
+all,0,0,mask,mango,16713,1011,0.9178394168267816
+all,0,0,mask,papaya,16713,822,0.95012099012099
+all,0,0,mask3d,all,16713,4149,0.9170632250051612
+all,0,0,mask3d,banana,16713,1376,0.9163966338022176
+all,0,0,mask3d,durian,16713,502,0.8954014347499232
+all,0,0,mask3d,guava,16713,438,0.9312536318617588
+all,0,0,mask3d,mango,16713,1011,0.912851771645512
+all,0,0,mask3d,papaya,16713,822,0.9343030690537084
+all,0,0,colourmask,all,16713,4149,0.916799476693515
+all,0,0,colourmask,banana,16713,1376,0.9324006119533864
+all,0,0,colourmask,durian,16713,502,0.8837488104263109
+all,0,0,colourmask,guava,16713,438,0.938188105412308
+all,0,0,colourmask,mango,16713,1011,0.9277905896101396
+all,0,0,colourmask,papaya,16713,822,0.8880672567419556
+all,0,0,dinov2,all,16713,4149,0.9437739837675636
+all,0,0,dinov2,banana,16713,1376,0.9271999908983828
+all,0,0,dinov2,durian,16713,502,0.9224800117726945
+all,0,0,dinov2,guava,16713,438,0.8768285501766566
+all,0,0,dinov2,mango,16713,1011,0.9732715343883728
+all,0,0,dinov2,papaya,16713,822,0.9805351645749468
+related images,0,0,baseline,all,15827,4149,0.9103217073595328
+related images,0,0,baseline,banana,15827,1376,0.9185841756440634
+related images,0,0,baseline,durian,15827,502,0.8641466129044866
+related images,0,0,baseline,guava,15827,438,0.9289376368239748
+related images,0,0,baseline,mango,15827,1011,0.9098326077860192
+related images,0,0,baseline,papaya,15827,822,0.914823696598277
+related images,0,0,mask,all,15827,4149,0.924289918471775
+related images,0,0,mask,banana,15827,1376,0.9222167961962524
+related images,0,0,mask,durian,15827,502,0.8910986117767824
+related images,0,0,mask,guava,15827,438,0.9358367230709748
+related images,0,0,mask,mango,15827,1011,0.911918375273358
+related images,0,0,mask,papaya,15827,822,0.951337047188856
+related images,0,0,mask3d,all,15827,4149,0.9204364364914392
+related images,0,0,mask3d,banana,15827,1376,0.9200338030841904
+related images,0,0,mask3d,durian,15827,502,0.8869133801136717
+related images,0,0,mask3d,guava,15827,438,0.938188105412308
+related images,0,0,mask3d,mango,15827,1011,0.9238079713474378
+related images,0,0,mask3d,papaya,15827,822,0.9330875486006996
+related images,0,0,colourmask,all,15827,4149,0.915127551917404
+related images,0,0,colourmask,banana,15827,1376,0.9360363735619492
+related images,0,0,colourmask,durian,15827,502,0.8818110771652
+related images,0,0,colourmask,guava,15827,438,0.9428319490743629
+related images,0,0,colourmask,mango,15827,1011,0.9149057402323472
+related images,0,0,colourmask,papaya,15827,822,0.8795105086652996
+related images,0,0,dinov2,all,15827,4149,0.943771759262458
+related images,0,0,dinov2,banana,15827,1376,0.9271999908983828
+related images,0,0,dinov2,durian,15827,502,0.9224800117726945
+related images,0,0,dinov2,guava,15827,438,0.8837096935467744
+related images,0,0,dinov2,mango,15827,1011,0.9752541841389416
+related images,0,0,dinov2,papaya,15827,822,0.9829683698296836
+random for images,0,0,baseline,all,15827,4149,0.9139542886021949
+random for images,0,0,baseline,banana,15827,1376,0.923684240323393
+random for images,0,0,baseline,durian,15827,502,0.8823035777137235
+random for images,0,0,baseline,guava,15827,438,0.938106974007978
+random for images,0,0,baseline,mango,15827,1011,0.9038711206733157
+random for images,0,0,baseline,papaya,15827,822,0.9233548283971648
+random for images,0,0,mask,all,15827,4149,0.919006052236005
+random for images,0,0,mask,banana,15827,1376,0.9222167961962524
+random for images,0,0,mask,durian,15827,502,0.8872125490145041
+random for images,0,0,mask,guava,15827,438,0.9450389623905606
+random for images,0,0,mask,mango,15827,1011,0.9088340773536948
+random for images,0,0,mask,papaya,15827,822,0.9403892061810049
+random for images,0,0,mask3d,all,15827,4149,0.920924857366512
+random for images,0,0,mask3d,banana,15827,1376,0.9185841756440634
+random for images,0,0,mask3d,durian,15827,502,0.8813943505258246
+random for images,0,0,mask3d,guava,15827,438,0.9427304515421888
+random for images,0,0,mask3d,mango,15827,1011,0.915828503040247
+random for images,0,0,mask3d,papaya,15827,822,0.94282229980627
+random for images,0,0,colourmask,all,15827,4149,0.9182538451301356
+random for images,0,0,colourmask,banana,15827,1376,0.9360450250383454
+random for images,0,0,colourmask,durian,15827,502,0.8731950932519883
+random for images,0,0,colourmask,guava,15827,438,0.9451328352013284
+random for images,0,0,colourmask,mango,15827,1011,0.9386757796174888
+random for images,0,0,colourmask,papaya,15827,822,0.885644091877812
+random for images,0,0,dinov2,all,15827,4149,0.942323821732736
+random for images,0,0,dinov2,banana,15827,1376,0.9272087803371896
+random for images,0,0,dinov2,durian,15827,502,0.9224800117726945
+random for images,0,0,dinov2,guava,15827,438,0.8745626816877795
+random for images,0,0,dinov2,mango,15827,1011,0.9772338494078264
+random for images,0,0,dinov2,papaya,15827,822,0.9817517978105118
+random for images,1,0,baseline,all,15827,4149,0.913232104121475
+random for images,1,0,baseline,banana,15827,1376,0.9215076470935148
+random for images,1,0,baseline,durian,15827,502,0.8764940239043825
+random for images,1,0,baseline,guava,15827,438,0.935744166945094
+random for images,1,0,baseline,mango,15827,1011,0.9019513309896948
+random for images,1,0,baseline,papaya,15827,822,0.9233484753620098
+random for images,1,0,mask,all,15827,4149,0.9199738996555086
+random for images,1,0,mask,banana,15827,1376,0.920758548560363
+random for images,1,0,mask,durian,15827,502,0.8898238854929829
+random for images,1,0,mask,guava,15827,438,0.9358367230709748
+random for images,1,0,mask,mango,15827,1011,0.9098326077860192
+random for images,1,0,mask,papaya,15827,822,0.9440389294403893
+random for images,1,0,mask3d,all,15827,4149,0.9238253378027098
+random for images,1,0,mask3d,banana,15827,1376,0.9229529045178024
+random for images,1,0,mask3d,durian,15827,502,0.8994244564903108
+random for images,1,0,mask3d,guava,15827,438,0.9358367230709748
+random for images,1,0,mask3d,mango,15827,1011,0.9128947585688276
+random for images,1,0,mask3d,papaya,15827,822,0.9489002693821972
+random for images,1,0,colourmask,all,15827,4149,0.915865294395253
+random for images,1,0,colourmask,banana,15827,1376,0.934587632286103
+random for images,1,0,colourmask,durian,15827,502,0.8816767463129013
+random for images,1,0,colourmask,guava,15827,438,0.947431975985418
+random for images,1,0,colourmask,mango,15827,1011,0.9188747263467804
+random for images,1,0,colourmask,papaya,15827,822,0.8868477493439195
+random for images,1,0,dinov2,all,15827,4149,0.9442476311957284
+random for images,1,0,dinov2,banana,15827,1376,0.9264764687131308
+random for images,1,0,dinov2,durian,15827,502,0.9204590463240075
+random for images,1,0,dinov2,guava,15827,438,0.8791240387173149
+random for images,1,0,dinov2,mango,15827,1011,0.9702962926407568
+random for images,1,0,dinov2,papaya,15827,822,0.9817515817515816
+random for images,2,0,baseline,all,15827,4149,0.9149266535478678
+random for images,2,0,baseline,banana,15827,1376,0.9229529045178024
+random for images,2,0,baseline,durian,15827,502,0.8823035777137235
+random for images,2,0,baseline,guava,15827,438,0.9313407860596974
+random for images,2,0,baseline,mango,15827,1011,0.9048703415864644
+random for images,2,0,baseline,papaya,15827,822,0.9209244571788842
+random for images,2,0,mask,all,15827,4149,0.924552863382772
+random for images,2,0,mask,banana,15827,1376,0.920758548560363
+random for images,2,0,mask,durian,15827,502,0.891766133845186
+random for images,2,0,mask,guava,15827,438,0.9427667642706552
+random for images,2,0,mask,mango,15827,1011,0.9178299265427972
+random for images,2,0,mask,papaya,15827,822,0.950119808956885
+random for images,2,0,mask3d,all,15827,4149,0.9175475765010698
+random for images,2,0,mask3d,banana,15827,1376,0.9207739591433932
+random for images,2,0,mask3d,durian,15827,502,0.8670719327670942
+random for images,2,0,mask3d,guava,15827,438,0.9266192615168006
+random for images,2,0,mask3d,mango,15827,1011,0.9148744231468088
+random for images,2,0,mask3d,papaya,15827,822,0.9440385981529718
+random for images,2,0,colourmask,all,15827,4149,0.9201805859964984
+random for images,2,0,colourmask,banana,15827,1376,0.9367618627951032
+random for images,2,0,colourmask,durian,15827,502,0.8752863260479853
+random for images,2,0,colourmask,guava,15827,438,0.9428319490743629
+random for images,2,0,colourmask,mango,15827,1011,0.9317507418397626
+random for images,2,0,colourmask,papaya,15827,822,0.889294240050438
+random for images,3,0,baseline,all,15827,4149,0.9112963707024916
+random for images,3,0,baseline,banana,15827,1376,0.9215051587433234
+random for images,3,0,baseline,durian,15827,502,0.8563000641696169
+random for images,3,0,baseline,guava,15827,438,0.9311544645840292
+random for images,3,0,baseline,mango,15827,1011,0.9088637190385432
+random for images,3,0,baseline,papaya,15827,822,0.9136241536241536
+random for images,3,0,mask,all,15827,4149,0.9223752413165848
+random for images,3,0,mask,banana,15827,1376,0.9236706878561354
+random for images,3,0,mask,durian,15827,502,0.897836693820766
+random for images,3,0,mask,guava,15827,438,0.9288320401352692
+random for images,3,0,mask,mango,15827,1011,0.9158395446913016
+random for images,3,0,mask,papaya,15827,822,0.94282229980627
+random for images,3,0,mask3d,all,15827,4149,0.922369355653054
+random for images,3,0,mask3d,banana,15827,1376,0.919309012876486
+random for images,3,0,mask3d,durian,15827,502,0.8994244564903108
+random for images,3,0,mask3d,guava,15827,438,0.9404953479184044
+random for images,3,0,mask3d,mango,15827,1011,0.9178482619630276
+random for images,3,0,mask3d,papaya,15827,822,0.9428216228216229
+random for images,3,0,colourmask,all,15827,4149,0.9165595994982824
+random for images,3,0,colourmask,banana,15827,1376,0.936043268002123
+random for images,3,0,colourmask,durian,15827,502,0.8834757190238909
+random for images,3,0,colourmask,guava,15827,438,0.9312987029882006
+random for images,3,0,colourmask,mango,15827,1011,0.924821755696806
+random for images,3,0,colourmask,papaya,15827,822,0.8929383347541915
+random for images,4,0,baseline,all,15827,4149,0.91323722366584
+random for images,4,0,baseline,banana,15827,1376,0.9185841756440634
+random for images,4,0,baseline,durian,15827,502,0.8703344500235936
+random for images,4,0,baseline,guava,15827,438,0.9312536318617588
+random for images,4,0,baseline,mango,15827,1011,0.9078351981713234
+random for images,4,0,baseline,papaya,15827,822,0.922140658299787
+random for images,4,0,mask,all,15827,4149,0.9243000158935512
+random for images,4,0,mask,banana,15827,1376,0.9222125201464112
+random for images,4,0,mask,durian,15827,502,0.9057424928255317
+random for images,4,0,mask,guava,15827,438,0.938106974007978
+random for images,4,0,mask,mango,15827,1011,0.918824695096055
+random for images,4,0,mask,papaya,15827,822,0.9464717025811036
+random for images,4,0,mask3d,all,15827,4149,0.92310124730247
+random for images,4,0,mask3d,banana,15827,1376,0.9302214984312172
+random for images,4,0,mask3d,durian,15827,502,0.8895691838259137
+random for images,4,0,mask3d,guava,15827,438,0.9404588759231072
+random for images,4,0,mask3d,mango,15827,1011,0.9138699230026912
+random for images,4,0,mask3d,papaya,15827,822,0.9416058394160584
+random for images,4,0,colourmask,all,15827,4149,0.9148988689286994
+random for images,4,0,colourmask,banana,15827,1376,0.9331361438204014
+random for images,4,0,colourmask,durian,15827,502,0.870931688031742
+random for images,4,0,colourmask,guava,15827,438,0.947431975985418
+random for images,4,0,colourmask,mango,15827,1011,0.9069453821832824
+random for images,4,0,colourmask,papaya,15827,822,0.890505115089514
+related groups,0,0,baseline,all,14085,4149,0.8582556396410929
+related groups,0,0,baseline,banana,14085,1376,0.9229529045178024
+related groups,0,0,baseline,durian,14085,502,0.8564395387630135
+related groups,0,0,baseline,guava,14085,438,0.9312536318617588
+related groups,0,0,baseline,mango,14085,1011,0.6859762281130626
+related groups,0,0,baseline,papaya,14085,822,0.9075338207868328
+related groups,0,0,mask,all,14085,4149,0.9221441429537156
+related groups,0,0,mask,banana,14085,1376,0.9294960920817352
+related groups,0,0,mask,durian,14085,502,0.8891548177316665
+related groups,0,0,mask,guava,14085,438,0.9497050989345508
+related groups,0,0,mask,mango,14085,1011,0.8989071101812485
+related groups,0,0,mask,papaya,14085,822,0.951338199513382
+related groups,0,0,mask3d,all,14085,4149,0.924309227387219
+related groups,0,0,mask3d,banana,14085,1376,0.9244066233004854
+related groups,0,0,mask3d,durian,14085,502,0.8830318422787663
+related groups,0,0,mask3d,guava,14085,438,0.9543196730747092
+related groups,0,0,mask3d,mango,14085,1011,0.9079299176925316
+related groups,0,0,mask3d,papaya,14085,822,0.9513379114373668
+related groups,0,0,colourmask,all,14085,4149,0.9028691445346432
+related groups,0,0,colourmask,banana,14085,1376,0.9309547427785468
+related groups,0,0,colourmask,durian,14085,502,0.883614518378975
+related groups,0,0,colourmask,guava,14085,438,0.9451328352013284
+related groups,0,0,colourmask,mango,14085,1011,0.8470368950188927
+related groups,0,0,colourmask,papaya,14085,822,0.8904694504817685
+related groups,0,0,dinov2,all,14085,4149,0.9423168132284808
+related groups,0,0,dinov2,banana,14085,1376,0.9264764687131308
+related groups,0,0,dinov2,durian,14085,502,0.9224800117726945
+related groups,0,0,dinov2,guava,14085,438,0.8837096935467744
+related groups,0,0,dinov2,mango,14085,1011,0.9653478476890854
+related groups,0,0,dinov2,papaya,14085,822,0.98540137343121
+random for groups,0,0,baseline,all,14085,4149,0.9141532099230284
+random for groups,0,0,baseline,banana,14085,1376,0.9200454669524364
+random for groups,0,0,baseline,durian,14085,502,0.8717228252979984
+random for groups,0,0,baseline,guava,14085,438,0.9242984284638164
+random for groups,0,0,baseline,mango,14085,1011,0.9277659988099084
+random for groups,0,0,baseline,papaya,14085,822,0.9172626942023492
+random for groups,0,0,mask,all,14085,4149,0.9209075365381404
+random for groups,0,0,mask,banana,14085,1376,0.9192946792457632
+random for groups,0,0,mask,durian,14085,502,0.880773374533639
+random for groups,0,0,mask,guava,14085,438,0.9542994965657656
+random for groups,0,0,mask,mango,14085,1011,0.91489141677687
+random for groups,0,0,mask,papaya,14085,822,0.9403870887533504
+random for groups,0,0,mask3d,all,14085,4149,0.921145171059985
+random for groups,0,0,mask3d,banana,14085,1376,0.9222243599893798
+random for groups,0,0,mask3d,durian,14085,502,0.8844871156803402
+random for groups,0,0,mask3d,guava,14085,438,0.938188105412308
+random for groups,0,0,mask3d,mango,14085,1011,0.9138977376267656
+random for groups,0,0,mask3d,papaya,14085,822,0.942820268804234
+random for groups,0,0,colourmask,all,14085,4149,0.9136519742450308
+random for groups,0,0,colourmask,banana,14085,1376,0.9324060414292912
+random for groups,0,0,colourmask,durian,14085,502,0.8765589004199293
+random for groups,0,0,colourmask,guava,14085,438,0.9336094465539604
+random for groups,0,0,colourmask,mango,14085,1011,0.9218450182129824
+random for groups,0,0,colourmask,papaya,14085,822,0.8832006157307362
+random for groups,0,0,dinov2,all,14085,4149,0.9427823566478464
+random for groups,0,0,dinov2,banana,14085,1376,0.9271999908983828
+random for groups,0,0,dinov2,durian,14085,502,0.9141363592989826
+random for groups,0,0,dinov2,guava,14085,438,0.8882700977214107
+random for groups,0,0,dinov2,mango,14085,1011,0.97227653979804
+random for groups,0,0,dinov2,papaya,14085,822,0.9817511496183726
+random for groups,1,0,baseline,all,14085,4149,0.908845341102702
+random for groups,1,0,baseline,banana,14085,1376,0.9229559987228538
+random for groups,1,0,baseline,durian,14085,502,0.8605654719122219
+random for groups,1,0,baseline,guava,14085,438,0.919822632159064
+random for groups,1,0,baseline,mango,14085,1011,0.910858387230626
+random for groups,1,0,baseline,papaya,14085,822,0.9087287311294986
+random for groups,1,0,mask,all,14085,4149,0.9192253760788331
+random for groups,1,0,mask,banana,14085,1376,0.9265887144356214
+random for groups,1,0,mask,durian,14085,502,0.8672437311757396
+random for groups,1,0,mask,guava,14085,438,0.938188105412308
+random for groups,1,0,mask,mango,14085,1011,0.905938314654984
+random for groups,1,0,mask,papaya,14085,822,0.9452553934315352
+random for groups,1,0,mask3d,all,14085,4149,0.9182413153245348
+random for groups,1,0,mask3d,banana,14085,1376,0.9229559987228538
+random for groups,1,0,mask3d,durian,14085,502,0.8721387975495132
+random for groups,1,0,mask3d,guava,14085,438,0.9358367230709748
+random for groups,1,0,mask3d,mango,14085,1011,0.9138891420576314
+random for groups,1,0,mask3d,papaya,14085,822,0.9342968453959832
+random for groups,1,0,colourmask,all,14085,4149,0.9141426834226488
+random for groups,1,0,colourmask,banana,14085,1376,0.9389411006871036
+random for groups,1,0,colourmask,durian,14085,502,0.8609396804269998
+random for groups,1,0,colourmask,guava,14085,438,0.9543196730747092
+random for groups,1,0,colourmask,mango,14085,1011,0.9178828227358906
+random for groups,1,0,colourmask,papaya,14085,822,0.8819446398033743
+random for groups,1,0,dinov2,all,14085,4149,0.94278488928387
+random for groups,1,0,dinov2,banana,14085,1376,0.927932380223762
+random for groups,1,0,dinov2,durian,14085,502,0.920086242884992
+random for groups,1,0,dinov2,guava,14085,438,0.8905394418163124
+random for groups,1,0,dinov2,mango,14085,1011,0.9732745188700572
+random for groups,1,0,dinov2,papaya,14085,822,0.9793172348975407
+random for groups,2,0,baseline,all,14085,4149,0.9175475765010698
+random for groups,2,0,baseline,banana,14085,1376,0.9215076470935148
+random for groups,2,0,baseline,durian,14085,502,0.8918870066106845
+random for groups,2,0,baseline,guava,14085,438,0.9267186165207474
+random for groups,2,0,baseline,mango,14085,1011,0.9238015591365686
+random for groups,2,0,baseline,papaya,14085,822,0.9148171396086976
+random for groups,2,0,mask,all,14085,4149,0.9242670618674362
+random for groups,2,0,mask,banana,14085,1376,0.926565428863262
+random for groups,2,0,mask,durian,14085,502,0.8810933499303333
+random for groups,2,0,mask,guava,14085,438,0.9335223054159764
+random for groups,2,0,mask,mango,14085,1011,0.9208533915578344
+random for groups,2,0,mask,papaya,14085,822,0.9403885003885004
+random for groups,2,0,mask3d,all,14085,4149,0.9225800025345878
+random for groups,2,0,mask3d,banana,14085,1376,0.9207669248780678
+random for groups,2,0,mask3d,durian,14085,502,0.8865959239963224
+random for groups,2,0,mask3d,guava,14085,438,0.9428005929513096
+random for groups,2,0,mask3d,mango,14085,1011,0.9218402770618718
+random for groups,2,0,mask3d,papaya,14085,822,0.9440336283709776
+random for groups,2,0,colourmask,all,14085,4149,0.9126813480333164
+random for groups,2,0,colourmask,banana,14085,1376,0.9338619115036608
+random for groups,2,0,colourmask,durian,14085,502,0.8809357580666812
+random for groups,2,0,colourmask,guava,14085,438,0.9382246403874144
+random for groups,2,0,colourmask,mango,14085,1011,0.9238276498477824
+random for groups,2,0,colourmask,papaya,14085,822,0.8648576993431139
+random for groups,3,0,baseline,all,14085,4149,0.9134232235738317
+random for groups,3,0,baseline,banana,14085,1376,0.9164093588670904
+random for groups,3,0,baseline,durian,14085,502,0.8801293643274881
+random for groups,3,0,baseline,guava,14085,438,0.9267186165207474
+random for groups,3,0,baseline,mango,14085,1011,0.9258061524491386
+random for groups,3,0,baseline,papaya,14085,822,0.905053281286096
+random for groups,3,0,mask,all,14085,4149,0.9225966129053949
+random for groups,3,0,mask,banana,14085,1376,0.9207434654646748
+random for groups,3,0,mask,durian,14085,502,0.8851240838309997
+random for groups,3,0,mask,guava,14085,438,0.9473765455152048
+random for groups,3,0,mask,mango,14085,1011,0.9168348783709104
+random for groups,3,0,mask,papaya,14085,822,0.942820268804234
+random for groups,3,0,mask3d,all,14085,4149,0.9221120707287132
+random for groups,3,0,mask3d,banana,14085,1376,0.9200454669524364
+random for groups,3,0,mask3d,durian,14085,502,0.8786681732907008
+random for groups,3,0,mask3d,guava,14085,438,0.9428005929513096
+random for groups,3,0,mask3d,mango,14085,1011,0.9188694873983873
+random for groups,3,0,mask3d,papaya,14085,822,0.9416027280477408
+random for groups,3,0,colourmask,all,14085,4149,0.9177278359738724
+random for groups,3,0,colourmask,banana,14085,1376,0.9309524079116414
+random for groups,3,0,colourmask,durian,14085,502,0.8663451961385228
+random for groups,3,0,colourmask,guava,14085,438,0.956612578143682
+random for groups,3,0,colourmask,mango,14085,1011,0.9366931191760376
+random for groups,3,0,colourmask,papaya,14085,822,0.8795105086652996
+random for groups,4,0,baseline,all,14085,4149,0.9093528852738064
+random for groups,4,0,baseline,banana,14085,1376,0.9185979424004836
+random for groups,4,0,baseline,durian,14085,502,0.8798744517896494
+random for groups,4,0,baseline,guava,14085,438,0.9312055576720004
+random for groups,4,0,baseline,mango,14085,1011,0.9049420497975196
+random for groups,4,0,baseline,papaya,14085,822,0.909962343690792
+random for groups,4,0,mask,all,14085,4149,0.9213965395598684
+random for groups,4,0,mask,banana,14085,1376,0.9171049078885634
+random for groups,4,0,mask,durian,14085,502,0.8815378517405256
+random for groups,4,0,mask,guava,14085,438,0.9497050989345508
+random for groups,4,0,mask,mango,14085,1011,0.9168780071810512
+random for groups,4,0,mask,papaya,14085,822,0.94282229980627
+random for groups,4,0,mask3d,all,14085,4149,0.922100132300368
+random for groups,4,0,mask3d,banana,14085,1376,0.9251318605505244
+random for groups,4,0,mask3d,durian,14085,502,0.8680797117574344
+random for groups,4,0,mask3d,guava,14085,438,0.9496785898637006
+random for groups,4,0,mask3d,mango,14085,1011,0.9188694873983873
+random for groups,4,0,mask3d,papaya,14085,822,0.9416027280477408
+random for groups,4,0,colourmask,all,14085,4149,0.9100524428298912
+random for groups,4,0,colourmask,banana,14085,1376,0.9374948486289428
+random for groups,4,0,colourmask,durian,14085,502,0.8730318821289998
+random for groups,4,0,colourmask,guava,14085,438,0.9497294462223422
+random for groups,4,0,colourmask,mango,14085,1011,0.899081557495555
+random for groups,4,0,colourmask,papaya,14085,822,0.8794833859810469
+all,0,1,baseline,all,16736,4126,0.9146940844779304
+all,0,1,baseline,banana,16736,1377,0.9055721382327556
+all,0,1,baseline,durian,16736,586,0.8762073497017198
+all,0,1,baseline,guava,16736,437,0.9428170294743125
+all,0,1,baseline,mango,16736,902,0.9186028272886816
+all,0,1,baseline,papaya,16736,824,0.931878306878307
+all,0,1,mask,all,16736,4126,0.9161383087561604
+all,0,1,mask,banana,16736,1377,0.8807469459275176
+all,0,1,mask,durian,16736,586,0.8763236582198194
+all,0,1,mask,guava,16736,437,0.954277628538896
+all,0,1,mask,mango,16736,902,0.9343421471057468
+all,0,1,mask,papaya,16736,824,0.9526190311199312
+all,0,1,mask3d,all,16736,4126,0.9178316537787248
+all,0,1,mask3d,banana,16736,1377,0.8858869537724615
+all,0,1,mask3d,durian,16736,586,0.8836019080615769
+all,0,1,mask3d,guava,16736,437,0.954233409610984
+all,0,1,mask3d,mango,16736,902,0.9422741722196312
+all,0,1,mask3d,papaya,16736,824,0.9550557159936376
+all,0,1,colourmask,all,16736,4126,0.910795870952311
+all,0,1,colourmask,banana,16736,1377,0.9010964541405942
+all,0,1,colourmask,durian,16736,586,0.8780974663350091
+all,0,1,colourmask,guava,16736,437,0.9656804749685448
+all,0,1,colourmask,mango,16736,902,0.9310407200574244
+all,0,1,colourmask,papaya,16736,824,0.9052454666076956
+all,0,1,dinov2,all,16736,4126,0.9326277144456384
+all,0,1,dinov2,banana,16736,1377,0.9113510797137834
+all,0,1,dinov2,durian,16736,586,0.9302822109508392
+all,0,1,dinov2,guava,16736,437,0.9177109364010426
+all,0,1,dinov2,mango,16736,902,0.9263609891468124
+all,0,1,dinov2,papaya,16736,824,0.9769360068473072
+related images,0,1,baseline,all,15749,4126,0.9146942045743676
+related images,0,1,baseline,banana,15749,1377,0.9077533847536192
+related images,0,1,baseline,durian,15749,586,0.8734337142932057
+related images,0,1,baseline,guava,15749,437,0.945096845271142
+related images,0,1,baseline,mango,15749,902,0.9230947168331906
+related images,0,1,baseline,papaya,15749,824,0.925787138543766
+related images,0,1,mask,all,15749,4126,0.9163773467659588
+related images,0,1,mask,banana,15749,1377,0.8822012514649868
+related images,0,1,mask,durian,15749,586,0.8727686649712119
+related images,0,1,mask,guava,15749,437,0.9748455714583272
+related images,0,1,mask,mango,15749,902,0.9288162271560508
+related images,0,1,mask,papaya,15749,824,0.9574966656104698
+related images,0,1,mask3d,all,15749,4126,0.9115390349576716
+related images,0,1,mask3d,banana,15749,1377,0.8858967182988849
+related images,0,1,mask3d,durian,15749,586,0.8699080148923505
+related images,0,1,mask3d,guava,15749,437,0.9222825510454292
+related images,0,1,mask3d,mango,15749,902,0.9355546030113204
+related images,0,1,mask3d,papaya,15749,824,0.94775081657782
+related images,0,1,colourmask,all,15749,4126,0.9093386846076568
+related images,0,1,colourmask,banana,15749,1377,0.8959880147568037
+related images,0,1,colourmask,durian,15749,586,0.8776250464250435
+related images,0,1,colourmask,guava,15749,437,0.954269475830872
+related images,0,1,colourmask,mango,15749,902,0.9254393873912716
+related images,0,1,colourmask,papaya,15749,824,0.9100903578927502
+related images,0,1,dinov2,all,15749,4126,0.9323852128869844
+related images,0,1,dinov2,banana,15749,1377,0.91281050996181
+related images,0,1,dinov2,durian,15749,586,0.9269225167735018
+related images,0,1,dinov2,guava,15749,437,0.910867457625984
+related images,0,1,dinov2,mango,15749,902,0.9295633631109842
+related images,0,1,dinov2,papaya,15749,824,0.974506114908118
+random for images,0,1,baseline,all,15749,4126,0.92026546910094
+random for images,0,1,baseline,banana,15749,1377,0.91356419516284
+random for images,0,1,baseline,durian,15749,586,0.8889560225741515
+random for images,0,1,baseline,guava,15749,437,0.9428170294743125
+random for images,0,1,baseline,mango,15749,902,0.9307305929784088
+random for images,0,1,baseline,papaya,15749,824,0.929445389266818
+random for images,0,1,mask,all,15749,4126,0.9146840597750534
+random for images,0,1,mask,banana,15749,1377,0.8865760384461727
+random for images,0,1,mask,durian,15749,586,0.8746635921472627
+random for images,0,1,mask,guava,15749,437,0.9359886799544546
+random for images,0,1,mask,mango,15749,902,0.934388888021126
+random for images,0,1,mask,papaya,15749,824,0.9514001934555404
+random for images,0,1,mask3d,all,15749,4126,0.9209858053598508
+random for images,0,1,mask3d,banana,15749,1377,0.8880905125043644
+random for images,0,1,mask3d,durian,15749,586,0.8918329630859938
+random for images,0,1,mask3d,guava,15749,437,0.9496392518652031
+random for images,0,1,mask3d,mango,15749,902,0.9433233524814464
+random for images,0,1,mask3d,papaya,15749,824,0.9452896417710928
+random for images,0,1,colourmask,all,15749,4126,0.9091133321714012
+random for images,0,1,colourmask,banana,15749,1377,0.896053304464887
+random for images,0,1,colourmask,durian,15749,586,0.8762073497017198
+random for images,0,1,colourmask,guava,15749,437,0.9474231290487024
+random for images,0,1,colourmask,mango,15749,902,0.930990882529564
+random for images,0,1,colourmask,papaya,15749,824,0.9051968280940244
+random for images,0,1,dinov2,all,15749,4126,0.9328700962665498
+random for images,0,1,dinov2,banana,15749,1377,0.9120808671026566
+random for images,0,1,dinov2,durian,15749,586,0.9319628423273048
+random for images,0,1,dinov2,guava,15749,437,0.9177109364010426
+random for images,0,1,dinov2,mango,15749,902,0.9229969572943052
+random for images,0,1,dinov2,papaya,15749,824,0.9757211467633106
+random for images,1,1,baseline,all,15749,4126,0.9166328549990866
+random for images,1,1,baseline,banana,15749,1377,0.911378687166056
+random for images,1,1,baseline,durian,15749,586,0.883194566096496
+random for images,1,1,baseline,guava,15749,437,0.9428170294743125
+random for images,1,1,baseline,mango,15749,902,0.9218980187920736
+random for images,1,1,baseline,papaya,15749,824,0.9245612895223356
+random for images,1,1,mask,all,15749,4126,0.9137136274355055
+random for images,1,1,mask,banana,15749,1377,0.8836428872242285
+random for images,1,1,mask,durian,15749,586,0.881741217535573
+random for images,1,1,mask,guava,15749,437,0.9382928552795272
+random for images,1,1,mask,mango,15749,902,0.938878125225089
+random for images,1,1,mask,papaya,15749,824,0.9550488243958324
+random for images,1,1,mask3d,all,15749,4126,0.9149259796517772
+random for images,1,1,mask3d,banana,15749,1377,0.8888214248441448
+random for images,1,1,mask3d,durian,15749,586,0.8712297179595166
+random for images,1,1,mask3d,guava,15749,437,0.9359045023738948
+random for images,1,1,mask3d,mango,15749,902,0.938916619306778
+random for images,1,1,mask3d,papaya,15749,824,0.946521287642783
+random for images,1,1,colourmask,all,15749,4126,0.90934874495776
+random for images,1,1,colourmask,banana,15749,1377,0.8953215377040699
+random for images,1,1,colourmask,durian,15749,586,0.8654907955249252
+random for images,1,1,colourmask,guava,15749,437,0.9565514416098378
+random for images,1,1,colourmask,mango,15749,902,0.9332652129587976
+random for images,1,1,colourmask,papaya,15749,824,0.9028003869110812
+random for images,1,1,dinov2,all,15749,4126,0.9323854038208208
+random for images,1,1,dinov2,banana,15749,1377,0.9120808671026566
+random for images,1,1,dinov2,durian,15749,586,0.9302822109508392
+random for images,1,1,dinov2,guava,15749,437,0.9131474932390264
+random for images,1,1,dinov2,mango,15749,902,0.9206937064015897
+random for images,1,1,dinov2,papaya,15749,824,0.9769360068473072
+random for images,2,1,baseline,all,15749,4126,0.9173600155650404
+random for images,2,1,baseline,banana,15749,1377,0.9120978537352422
+random for images,2,1,baseline,durian,15749,586,0.8888706896391289
+random for images,2,1,baseline,guava,15749,437,0.945096845271142
+random for images,2,1,baseline,mango,15749,902,0.9254116796506978
+random for images,2,1,baseline,papaya,15749,824,0.9245421245421246
+random for images,2,1,mask,all,15749,4126,0.9161354699341844
+random for images,2,1,mask,banana,15749,1377,0.8851098625399255
+random for images,2,1,mask,durian,15749,586,0.8693299802407042
+random for images,2,1,mask,guava,15749,437,0.963422102831117
+random for images,2,1,mask,mango,15749,902,0.9344328979687316
+random for images,2,1,mask,papaya,15749,824,0.9489702031283176
+random for images,2,1,mask3d,all,15749,4126,0.91782846632968
+random for images,2,1,mask3d,banana,15749,1377,0.8844332843937669
+random for images,2,1,mask3d,durian,15749,586,0.8883990888982478
+random for images,2,1,mask3d,guava,15749,437,0.9565144143556428
+random for images,2,1,mask3d,mango,15749,902,0.9400362878334892
+random for images,2,1,mask3d,papaya,15749,824,0.9465402128010948
+random for images,2,1,colourmask,all,15749,4126,0.9083823141902564
+random for images,2,1,colourmask,banana,15749,1377,0.8960626394233248
+random for images,2,1,colourmask,durian,15749,586,0.8707306828433559
+random for images,2,1,colourmask,guava,15749,437,0.9588334523367328
+random for images,2,1,colourmask,mango,15749,902,0.9287647819660017
+random for images,2,1,colourmask,papaya,15749,824,0.906384498141648
+random for images,3,1,baseline,all,15749,4126,0.9217222250339028
+random for images,3,1,baseline,banana,15749,1377,0.91064992503918
+random for images,3,1,baseline,durian,15749,586,0.8935981393992297
+random for images,3,1,baseline,guava,15749,437,0.9496567505720824
+random for images,3,1,baseline,mango,15749,902,0.9363315671111352
+random for images,3,1,baseline,papaya,15749,824,0.9221079995273544
+random for images,3,1,mask,all,15749,4126,0.9122562687590792
+random for images,3,1,mask,banana,15749,1377,0.8807469459275176
+random for images,3,1,mask,durian,15749,586,0.8730042308958549
+random for images,3,1,mask,guava,15749,437,0.9337074235831468
+random for images,3,1,mask,mango,15749,902,0.9377768580798956
+random for images,3,1,mask,papaya,15749,824,0.9538375350140056
+random for images,3,1,mask3d,all,15749,4126,0.9171018449477872
+random for images,3,1,mask3d,banana,15749,1377,0.8895438824718402
+random for images,3,1,mask3d,durian,15749,586,0.8851690083316435
+random for images,3,1,mask3d,guava,15749,437,0.9290236647580437
+random for images,3,1,mask3d,mango,15749,902,0.9411554692175448
+random for images,3,1,mask3d,papaya,15749,824,0.9513918793763532
+random for images,3,1,colourmask,all,15749,4126,0.9095894542193826
+random for images,3,1,colourmask,banana,15749,1377,0.8938241345921084
+random for images,3,1,colourmask,durian,15749,586,0.8814215189040521
+random for images,3,1,colourmask,guava,15749,437,0.9588334523367328
+random for images,3,1,colourmask,mango,15749,902,0.9332414466362988
+random for images,3,1,colourmask,papaya,15749,824,0.906467300851624
+random for images,4,1,baseline,all,15749,4126,0.9166323852744253
+random for images,4,1,baseline,banana,15749,1377,0.9084628277598692
+random for images,4,1,baseline,durian,15749,586,0.8849652147105015
+random for images,4,1,baseline,guava,15749,437,0.947376728285102
+random for images,4,1,baseline,mango,15749,902,0.918636439548158
+random for images,4,1,baseline,papaya,15749,824,0.9269762495568948
+random for images,4,1,mask,all,15749,4126,0.913227893441991
+random for images,4,1,mask,banana,15749,1377,0.882958098054602
+random for images,4,1,mask,durian,15749,586,0.8744277378108439
+random for images,4,1,mask,guava,15749,437,0.9359886799544546
+random for images,4,1,mask,mango,15749,902,0.942183179482084
+random for images,4,1,mask,papaya,15749,824,0.9501892378440302
+random for images,4,1,mask3d,all,15749,4126,0.912501251679195
+random for images,4,1,mask3d,banana,15749,1377,0.8808042741145394
+random for images,4,1,mask3d,durian,15749,586,0.8783134267395026
+random for images,4,1,mask3d,guava,15749,437,0.9358517510065754
+random for images,4,1,mask3d,mango,15749,902,0.9388579294705476
+random for images,4,1,mask3d,papaya,15749,824,0.944100661282806
+random for images,4,1,colourmask,all,15749,4126,0.9146840597750534
+random for images,4,1,colourmask,banana,15749,1377,0.9011370078316214
+random for images,4,1,colourmask,durian,15749,586,0.8883990888982478
+random for images,4,1,colourmask,guava,15749,437,0.9656804749685448
+random for images,4,1,colourmask,mango,15749,902,0.9332414466362988
+random for images,4,1,colourmask,papaya,15749,824,0.9101046734483266
+related groups,0,1,baseline,all,13764,4126,0.9074237807106084
+related groups,0,1,baseline,banana,13764,1377,0.9011918179000092
+related groups,0,1,baseline,durian,13764,586,0.8592749585602717
+related groups,0,1,baseline,guava,13764,437,0.9222898623717604
+related groups,0,1,baseline,mango,13764,902,0.9229969572943052
+related groups,0,1,baseline,papaya,13764,824,0.9185423555258496
+related groups,0,1,mask,all,13764,4126,0.9069390886569646
+related groups,0,1,mask,banana,13764,1377,0.8880624907282096
+related groups,0,1,mask,durian,13764,586,0.8762073497017198
+related groups,0,1,mask,guava,13764,437,0.9153575232525208
+related groups,0,1,mask,mango,13764,902,0.9006772347709154
+related groups,0,1,mask,papaya,13764,824,0.9514001934555404
+related groups,0,1,mask3d,all,13764,4126,0.9096028199791968
+related groups,0,1,mask3d,banana,13764,1377,0.8888128522962787
+related groups,0,1,mask3d,durian,13764,586,0.8797591121581577
+related groups,0,1,mask3d,guava,13764,437,0.917692627436654
+related groups,0,1,mask3d,mango,13764,902,0.918847797297272
+related groups,0,1,mask3d,papaya,13764,824,0.9440904370810914
+related groups,0,1,colourmask,all,13764,4126,0.9023312594531032
+related groups,0,1,colourmask,banana,13764,1377,0.9026083703130992
+related groups,0,1,colourmask,durian,13764,586,0.8711103466348392
+related groups,0,1,colourmask,guava,13764,437,0.9405609171005648
+related groups,0,1,colourmask,mango,13764,902,0.9009199923718224
+related groups,0,1,colourmask,papaya,13764,824,0.9051162131519276
+related groups,0,1,dinov2,all,13764,4126,0.9328699067014148
+related groups,0,1,dinov2,banana,13764,1377,0.9113632484103026
+related groups,0,1,dinov2,durian,13764,586,0.9269225167735018
+related groups,0,1,dinov2,guava,13764,437,0.906290588768928
+related groups,0,1,dinov2,mango,13764,902,0.9318318931982148
+related groups,0,1,dinov2,papaya,13764,824,0.97207549282659
+random for groups,0,1,baseline,all,13764,4126,0.9171159114233904
+random for groups,0,1,baseline,banana,13764,1377,0.9106545464118896
+random for groups,0,1,baseline,durian,13764,586,0.8907849829351536
+random for groups,0,1,baseline,guava,13764,437,0.9451112697823104
+random for groups,0,1,baseline,mango,13764,902,0.916372767762344
+random for groups,0,1,baseline,papaya,13764,824,0.9306535556884372
+random for groups,0,1,mask,all,13764,4126,0.9115407188595104
+random for groups,0,1,mask,banana,13764,1377,0.888041433836823
+random for groups,0,1,mask,durian,13764,586,0.874776327770173
+random for groups,0,1,mask,guava,13764,437,0.9428512272268508
+random for groups,0,1,mask,mango,13764,902,0.9152753468458564
+random for groups,0,1,mask,papaya,13764,824,0.950181011155596
+random for groups,0,1,mask3d,all,13764,4126,0.915417889055298
+random for groups,0,1,mask3d,banana,13764,1377,0.8873594255289097
+random for groups,0,1,mask3d,durian,13764,586,0.8852662088822051
+random for groups,0,1,mask3d,guava,13764,437,0.9451112697823104
+random for groups,0,1,mask3d,mango,13764,902,0.9276912015622806
+random for groups,0,1,mask3d,papaya,13764,824,0.9514001934555404
+random for groups,0,1,colourmask,all,13764,4126,0.9052264788197818
+random for groups,0,1,colourmask,banana,13764,1377,0.8982092652722062
+random for groups,0,1,colourmask,durian,13764,586,0.8794098100025647
+random for groups,0,1,colourmask,guava,13764,437,0.9497053913927858
+random for groups,0,1,colourmask,mango,13764,902,0.9133038602413828
+random for groups,0,1,colourmask,papaya,13764,824,0.8979229466903416
+random for groups,0,1,dinov2,all,13764,4126,0.9306890412166736
+random for groups,0,1,dinov2,banana,13764,1377,0.9106337924917984
+random for groups,0,1,dinov2,durian,13764,586,0.9319628423273048
+random for groups,0,1,dinov2,guava,13764,437,0.9108581763444228
+random for groups,0,1,dinov2,mango,13764,902,0.911631720532512
+random for groups,0,1,dinov2,papaya,13764,824,0.9757211467633106
+random for groups,1,1,baseline,all,13764,4126,0.9185717024051424
+random for groups,1,1,baseline,banana,13764,1377,0.913567935296708
+random for groups,1,1,baseline,durian,13764,586,0.8837866671453999
+random for groups,1,1,baseline,guava,13764,437,0.945096845271142
+random for groups,1,1,baseline,mango,13764,902,0.932187885412789
+random for groups,1,1,baseline,papaya,13764,824,0.9245612895223356
+random for groups,1,1,mask,all,13764,4126,0.9096001644909903
+random for groups,1,1,mask,banana,13764,1377,0.8865983325127423
+random for groups,1,1,mask,durian,13764,586,0.8732258481585401
+random for groups,1,1,mask,guava,13764,437,0.94742918092107
+random for groups,1,1,mask,mango,13764,902,0.9209284550439228
+random for groups,1,1,mask,papaya,13764,824,0.9489702031283176
+random for groups,1,1,mask3d,all,13764,4126,0.9163862111243742
+random for groups,1,1,mask3d,banana,13764,1377,0.8909972524393159
+random for groups,1,1,mask3d,durian,13764,586,0.8921159874564016
+random for groups,1,1,mask3d,guava,13764,437,0.9451233709970462
+random for groups,1,1,mask3d,mango,13764,902,0.9288408362856418
+random for groups,1,1,mask3d,papaya,13764,824,0.9489614733451708
+random for groups,1,1,colourmask,all,13764,4126,0.9069324404104132
+random for groups,1,1,colourmask,banana,13764,1377,0.9011630126552648
+random for groups,1,1,colourmask,durian,13764,586,0.8743045670283945
+random for groups,1,1,colourmask,guava,13764,437,0.9451406242673616
+random for groups,1,1,colourmask,mango,13764,902,0.9231851626253456
+random for groups,1,1,colourmask,papaya,13764,824,0.9039721959559632
+random for groups,1,1,dinov2,all,13764,4126,0.9333544599638912
+random for groups,1,1,dinov2,banana,13764,1377,0.909915798747808
+random for groups,1,1,dinov2,durian,13764,586,0.9286021128844524
+random for groups,1,1,dinov2,guava,13764,437,0.9200009274885844
+random for groups,1,1,dinov2,mango,13764,902,0.919558107974926
+random for groups,1,1,dinov2,papaya,13764,824,0.9757211467633106
+random for groups,2,1,baseline,all,13764,4126,0.9149363755406208
+random for groups,2,1,baseline,banana,13764,1377,0.9121073180149484
+random for groups,2,1,baseline,durian,13764,586,0.8784164303080083
+random for groups,2,1,baseline,guava,13764,437,0.9542175016956392
+random for groups,2,1,baseline,mango,13764,902,0.9141063445462294
+random for groups,2,1,baseline,papaya,13764,824,0.925787138543766
+random for groups,2,1,mask,all,13764,4126,0.911782280078401
+random for groups,2,1,mask,banana,13764,1377,0.891681718075377
+random for groups,2,1,mask,durian,13764,586,0.8663731913022449
+random for groups,2,1,mask,guava,13764,437,0.9405503185801336
+random for groups,2,1,mask,mango,13764,902,0.920832886815019
+random for groups,2,1,mask,papaya,13764,824,0.950181011155596
+random for groups,2,1,mask3d,all,13764,4126,0.9192926389682043
+random for groups,2,1,mask3d,banana,13764,1377,0.8917503470499462
+random for groups,2,1,mask3d,durian,13764,586,0.893500927911511
+random for groups,2,1,mask3d,guava,13764,437,0.9359267734553776
+random for groups,2,1,mask3d,mango,13764,902,0.9343421471057468
+random for groups,2,1,mask3d,papaya,13764,824,0.9550488243958324
+random for groups,2,1,colourmask,all,13764,4126,0.9076556726755152
+random for groups,2,1,colourmask,banana,13764,1377,0.9077275743614504
+random for groups,2,1,colourmask,durian,13764,586,0.88119198801314
+random for groups,2,1,colourmask,guava,13764,437,0.9497053913927858
+random for groups,2,1,colourmask,mango,13764,902,0.9068736141906872
+random for groups,2,1,colourmask,papaya,13764,824,0.9039325154551237
+random for groups,3,1,baseline,all,13764,4126,0.9214791182420272
+random for groups,3,1,baseline,banana,13764,1377,0.9077442315445192
+random for groups,3,1,baseline,durian,13764,586,0.8922044685260206
+random for groups,3,1,baseline,guava,13764,437,0.9474043766855932
+random for groups,3,1,baseline,mango,13764,902,0.9333106617241406
+random for groups,3,1,baseline,papaya,13764,824,0.9306699337963408
+random for groups,3,1,mask,all,13764,4126,0.913470766896046
+random for groups,3,1,mask,banana,13764,1377,0.8850973511339256
+random for groups,3,1,mask,durian,13764,586,0.8696874940416038
+random for groups,3,1,mask,guava,13764,437,0.9496964234139592
+random for groups,3,1,mask,mango,13764,902,0.9287908764120524
+random for groups,3,1,mask,papaya,13764,824,0.9526190311199312
+random for groups,3,1,mask3d,all,13764,4126,0.9149268795514588
+random for groups,3,1,mask3d,banana,13764,1377,0.8902747395520645
+random for groups,3,1,mask3d,durian,13764,586,0.8783134267395026
+random for groups,3,1,mask3d,guava,13764,437,0.9382046940843348
+random for groups,3,1,mask3d,mango,13764,902,0.9355546030113204
+random for groups,3,1,mask3d,papaya,13764,824,0.947741569139326
+random for groups,3,1,colourmask,all,13764,4126,0.9095988047257364
+random for groups,3,1,colourmask,banana,13764,1377,0.898951401426023
+random for groups,3,1,colourmask,durian,13764,586,0.8778680737612317
+random for groups,3,1,colourmask,guava,13764,437,0.9519874830503848
+random for groups,3,1,colourmask,mango,13764,902,0.9332882840177892
+random for groups,3,1,colourmask,papaya,13764,824,0.9002503779289494
+random for groups,4,1,baseline,all,13764,4126,0.9154192596794208
+random for groups,4,1,baseline,banana,13764,1377,0.907749003205772
+random for groups,4,1,baseline,durian,13764,586,0.8716719863405008
+random for groups,4,1,baseline,guava,13764,437,0.945096845271142
+random for groups,4,1,baseline,mango,13764,902,0.9216402885031986
+random for groups,4,1,baseline,papaya,13764,824,0.9233539299714304
+random for groups,4,1,mask,all,13764,4126,0.9142026175472612
+random for groups,4,1,mask,banana,13764,1377,0.8887942925298511
+random for groups,4,1,mask,durian,13764,586,0.8763236582198194
+random for groups,4,1,mask,guava,13764,437,0.9428170294743125
+random for groups,4,1,mask,mango,13764,902,0.9264825519108414
+random for groups,4,1,mask,papaya,13764,824,0.9513918793763532
+random for groups,4,1,mask3d,all,13764,4126,0.918563703310445
+random for groups,4,1,mask3d,banana,13764,1377,0.8895599792849594
+random for groups,4,1,mask3d,durian,13764,586,0.8870253813538835
+random for groups,4,1,mask3d,guava,13764,437,0.9473401383688712
+random for groups,4,1,mask3d,mango,13764,902,0.9321647825303168
+random for groups,4,1,mask3d,papaya,13764,824,0.9501892378440302
+random for groups,4,1,colourmask,all,13764,4126,0.9098392334997392
+random for groups,4,1,colourmask,banana,13764,1377,0.8967754052359579
+random for groups,4,1,colourmask,durian,13764,586,0.8776250464250435
+random for groups,4,1,colourmask,guava,13764,437,0.954269475830872
+random for groups,4,1,colourmask,mango,13764,902,0.91856835262175
+random for groups,4,1,colourmask,papaya,13764,824,0.9076603675655271
+all,0,2,baseline,all,16631,4231,0.9174804673648538
+all,0,2,baseline,banana,16631,1383,0.953678026702349
+all,0,2,baseline,durian,16631,690,0.9001910791144738
+all,0,2,baseline,guava,16631,430,0.9649875216582684
+all,0,2,baseline,mango,16631,905,0.9398751571230528
+all,0,2,baseline,papaya,16631,823,0.8242879775395298
+all,0,2,mask,all,16631,4231,0.9236264741228056
+all,0,2,mask,banana,16631,1383,0.9420300915356408
+all,0,2,mask,durian,16631,690,0.9246376811594202
+all,0,2,mask,guava,16631,430,0.9112097516591464
+all,0,2,mask,mango,16631,905,0.9263354245636948
+all,0,2,mask,papaya,16631,823,0.8940809019836201
+all,0,2,mask3d,all,16631,4231,0.922440057555104
+all,0,2,mask3d,banana,16631,1383,0.9413014016196868
+all,0,2,mask3d,durian,16631,690,0.924564847847284
+all,0,2,mask3d,guava,16631,430,0.918304217202626
+all,0,2,mask3d,mango,16631,905,0.9241792326119166
+all,0,2,mask3d,papaya,16631,823,0.8892343240313234
+all,0,2,colourmask,all,16631,4231,0.9020090723130384
+all,0,2,colourmask,banana,16631,1383,0.9579599027423764
+all,0,2,colourmask,durian,16631,690,0.9218734550339076
+all,0,2,colourmask,guava,16631,430,0.9766934368616704
+all,0,2,colourmask,mango,16631,905,0.9307999442871072
+all,0,2,colourmask,papaya,16631,823,0.7160612390694652
+all,0,2,dinov2,all,16631,4231,0.9420764186238108
+all,0,2,dinov2,banana,16631,1383,0.9441670422684416
+all,0,2,dinov2,durian,16631,690,0.936260965338904
+all,0,2,dinov2,guava,16631,430,0.9347758184967488
+all,0,2,dinov2,mango,16631,905,0.9230830006737684
+all,0,2,dinov2,papaya,16631,823,0.9635350747003816
+related images,0,2,baseline,all,15564,4231,0.9172396713877532
+related images,0,2,baseline,banana,15564,1383,0.9507829033712458
+related images,0,2,baseline,durian,15564,690,0.8956997614636615
+related images,0,2,baseline,guava,15564,430,0.9790297055393092
+related images,0,2,baseline,mango,15564,905,0.9287078057499424
+related images,0,2,baseline,papaya,15564,823,0.8293222017719328
+related images,0,2,mask,all,15564,4231,0.9295384706325912
+related images,0,2,mask,banana,15564,1383,0.9442152039912168
+related images,0,2,mask,durian,15564,690,0.9333333333333332
+related images,0,2,mask,guava,15564,430,0.9184488548750922
+related images,0,2,mask,mango,15564,905,0.9343525323161828
+related images,0,2,mask,papaya,15564,823,0.8977846911237346
+related images,0,2,mask3d,all,15564,4231,0.9198267206888264
+related images,0,2,mask3d,banana,15564,1383,0.9398520535115308
+related images,0,2,mask3d,durian,15564,690,0.9111862278318466
+related images,0,2,mask3d,guava,15564,430,0.9045998082206028
+related images,0,2,mask3d,mango,15564,905,0.9309677729931344
+related images,0,2,mask3d,papaya,15564,823,0.8892962094313321
+related images,0,2,colourmask,all,15564,4231,0.9022095526357848
+related images,0,2,colourmask,banana,15564,1383,0.9557886178016995
+related images,0,2,colourmask,durian,15564,690,0.921774821097746
+related images,0,2,colourmask,guava,15564,430,0.9532682903469192
+related images,0,2,colourmask,mango,15564,905,0.9298381416062684
+related images,0,2,colourmask,papaya,15564,823,0.7375902350759503
+related images,0,2,dinov2,all,15564,4231,0.9423078480047904
+related images,0,2,dinov2,banana,15564,1383,0.9448878036909154
+related images,0,2,dinov2,durian,15564,690,0.936260965338904
+related images,0,2,dinov2,guava,15564,430,0.9511162600776776
+related images,0,2,dinov2,mango,15564,905,0.9131126382577424
+related images,0,2,dinov2,papaya,15564,823,0.9635350747003816
+random for images,0,2,baseline,all,15564,4231,0.9226773683671536
+random for images,0,2,baseline,banana,15564,1383,0.9543950692514545
+random for images,0,2,baseline,durian,15564,690,0.9204720971226376
+random for images,0,2,baseline,guava,15564,430,0.9649875216582684
+random for images,0,2,baseline,mango,15564,905,0.9432283961495468
+random for images,0,2,baseline,papaya,15564,823,0.8254227939845652
+random for images,0,2,mask,all,15564,4231,0.9195931899195438
+random for images,0,2,mask,banana,15564,1383,0.9413014016196868
+random for images,0,2,mask,durian,15564,690,0.9274661998531578
+random for images,0,2,mask,guava,15564,430,0.8858283968251291
+random for images,0,2,mask,mango,15564,905,0.9220241625389995
+random for images,0,2,mask,papaya,15564,823,0.8990107971178004
+random for images,0,2,mask3d,all,15564,4231,0.926678598196875
+random for images,0,2,mask3d,banana,15564,1383,0.940572548266431
+random for images,0,2,mask3d,durian,15564,690,0.9420808160924996
+random for images,0,2,mask3d,guava,15564,430,0.9271545280223322
+random for images,0,2,mask3d,mango,15564,905,0.9253124789151084
+random for images,0,2,mask3d,papaya,15564,823,0.8940326248650512
+random for images,0,2,colourmask,all,15564,4231,0.9007764259094204
+random for images,0,2,colourmask,banana,15564,1383,0.9572319302198768
+random for images,0,2,colourmask,durian,15564,690,0.9232060939987404
+random for images,0,2,colourmask,guava,15564,430,0.9673322442895108
+random for images,0,2,colourmask,mango,15564,905,0.9120192569348444
+random for images,0,2,colourmask,papaya,15564,823,0.7282679513163353
+random for images,0,2,dinov2,all,15564,4231,0.941844502336092
+random for images,0,2,dinov2,banana,15564,1383,0.9441670422684416
+random for images,0,2,dinov2,durian,15564,690,0.9348267810942136
+random for images,0,2,dinov2,guava,15564,430,0.9324629651945244
+random for images,0,2,dinov2,mango,15564,905,0.918543259488787
+random for images,0,2,dinov2,papaya,15564,823,0.9647549445967404
+random for images,1,2,baseline,all,15564,4231,0.920555069383646
+random for images,1,2,baseline,banana,15564,1383,0.953668802042804
+random for images,1,2,baseline,durian,15564,690,0.9044735285418516
+random for images,1,2,baseline,guava,15564,430,0.9743556351485332
+random for images,1,2,baseline,mango,15564,905,0.9353914489608852
+random for images,1,2,baseline,papaya,15564,823,0.8294141725849637
+random for images,1,2,mask,all,15564,4231,0.9250497290986824
+random for images,1,2,mask,banana,15564,1383,0.9420300915356408
+random for images,1,2,mask,durian,15564,690,0.9406199561080612
+random for images,1,2,mask,guava,15564,430,0.9067207392447448
+random for images,1,2,mask,mango,15564,905,0.9309677729931344
+random for images,1,2,mask,papaya,15564,823,0.8893308877744852
+random for images,1,2,mask3d,all,15564,4231,0.923619810733337
+random for images,1,2,mask3d,banana,15564,1383,0.9420455405059484
+random for images,1,2,mask3d,durian,15564,690,0.9289345178180348
+random for images,1,2,mask3d,guava,15564,430,0.9067207392447448
+random for images,1,2,mask3d,mango,15564,905,0.9287078057499424
+random for images,1,2,mask3d,papaya,15564,823,0.8953308760800015
+random for images,1,2,colourmask,all,15564,4231,0.893676605186962
+random for images,1,2,colourmask,banana,15564,1383,0.9579536781007164
+random for images,1,2,colourmask,durian,15564,690,0.8880253999672305
+random for images,1,2,colourmask,guava,15564,430,0.955771854355994
+random for images,1,2,colourmask,mango,15564,905,0.9163535167759322
+random for images,1,2,colourmask,papaya,15564,823,0.724446747075432
+random for images,1,2,dinov2,all,15564,4231,0.9420794691310582
+random for images,1,2,dinov2,banana,15564,1383,0.9441670422684416
+random for images,1,2,dinov2,durian,15564,690,0.936260965338904
+random for images,1,2,dinov2,guava,15564,430,0.9347758184967488
+random for images,1,2,dinov2,mango,15564,905,0.9219492100416788
+random for images,1,2,dinov2,papaya,15564,823,0.9647521338981672
+random for images,2,2,baseline,all,15564,4231,0.916066777882414
+random for images,2,2,baseline,banana,15564,1383,0.9558514509491648
+random for images,2,2,baseline,durian,15564,690,0.8986414281618744
+random for images,2,2,baseline,guava,15564,430,0.9720162217734234
+random for images,2,2,baseline,mango,15564,905,0.9275419571564484
+random for images,2,2,baseline,papaya,15564,823,0.8206554930949217
+random for images,2,2,mask,all,15564,4231,0.923614453325696
+random for images,2,2,mask,banana,15564,1383,0.9442000978359985
+random for images,2,2,mask,durian,15564,690,0.9289345178180348
+random for images,2,2,mask,guava,15564,430,0.8994125036341395
+random for images,2,2,mask,mango,15564,905,0.9208535224324282
+random for images,2,2,mask,papaya,15564,823,0.9014259107159937
+random for images,2,2,mask3d,all,15564,4231,0.9221973806581544
+random for images,2,2,mask3d,banana,15564,1383,0.939123098224149
+random for images,2,2,mask3d,durian,15564,690,0.917290568776402
+random for images,2,2,mask3d,guava,15564,430,0.9112720669663212
+random for images,2,2,mask3d,mango,15564,905,0.9253124789151084
+random for images,2,2,mask3d,papaya,15564,823,0.896558054455055
+random for images,2,2,colourmask,all,15564,4231,0.8969786142906814
+random for images,2,2,colourmask,banana,15564,1383,0.9565038049317754
+random for images,2,2,colourmask,durian,15564,690,0.8846767942153295
+random for images,2,2,colourmask,guava,15564,430,0.9673879092483744
+random for images,2,2,colourmask,mango,15564,905,0.9341313901319632
+random for images,2,2,colourmask,papaya,15564,823,0.7336053134678379
+random for images,3,2,baseline,all,15564,4231,0.9196155173378924
+random for images,3,2,baseline,banana,15564,1383,0.9536735120335909
+random for images,3,2,baseline,durian,15564,690,0.9203438435595942
+random for images,3,2,baseline,guava,15564,430,0.9720162217734234
+random for images,3,2,baseline,mango,15564,905,0.9195546289800705
+random for images,3,2,baseline,papaya,15564,823,0.8304675040425659
+random for images,3,2,mask,all,15564,4231,0.9224450280788252
+random for images,3,2,mask,banana,15564,1383,0.939123098224149
+random for images,3,2,mask,durian,15564,690,0.9334477579918472
+random for images,3,2,mask,guava,15564,430,0.8948911448267014
+random for images,3,2,mask,mango,15564,905,0.9241792326119166
+random for images,3,2,mask,papaya,15564,823,0.8953509932933474
+random for images,3,2,mask3d,all,15564,4231,0.9238667989224054
+random for images,3,2,mask3d,banana,15564,1383,0.9427426361694142
+random for images,3,2,mask3d,durian,15564,690,0.9406454502973158
+random for images,3,2,mask3d,guava,15564,430,0.8881871174229978
+random for images,3,2,mask3d,mango,15564,905,0.9309677729931344
+random for images,3,2,mask3d,papaya,15564,823,0.890554794343476
+random for images,3,2,colourmask,all,15564,4231,0.9034108928453916
+random for images,3,2,colourmask,banana,15564,1383,0.9594153988160992
+random for images,3,2,colourmask,durian,15564,690,0.9218734550339076
+random for images,3,2,colourmask,guava,15564,430,0.960319191212704
+random for images,3,2,colourmask,mango,15564,905,0.9308349948233346
+random for images,3,2,colourmask,papaya,15564,823,0.7292148778417493
+random for images,4,2,baseline,all,15564,4231,0.917018554553512
+random for images,4,2,baseline,banana,15564,1383,0.9551255883679008
+random for images,4,2,baseline,durian,15564,690,0.9016563075987044
+random for images,4,2,baseline,guava,15564,430,0.9696751178633276
+random for images,4,2,baseline,mango,15564,905,0.9308349948233346
+random for images,4,2,baseline,papaya,15564,823,0.8230955544133581
+random for images,4,2,mask,all,15564,4231,0.9222093804098478
+random for images,4,2,mask,banana,15564,1383,0.9442077692002776
+random for images,4,2,mask,durian,15564,690,0.9319301935872896
+random for images,4,2,mask,guava,15564,430,0.8856985211771583
+random for images,4,2,mask,mango,15564,905,0.9219492100416788
+random for images,4,2,mask,papaya,15564,823,0.9026135000131336
+random for images,4,2,mask3d,all,15564,4231,0.9267040610743656
+random for images,4,2,mask3d,banana,15564,1383,0.942013658955002
+random for images,4,2,mask3d,durian,15564,690,0.9405657580843824
+random for images,4,2,mask3d,guava,15564,430,0.918304217202626
+random for images,4,2,mask3d,mango,15564,905,0.9253124789151084
+random for images,4,2,mask3d,papaya,15564,823,0.8893462571729259
+random for images,4,2,colourmask,all,15564,4231,0.9005621716057352
+random for images,4,2,colourmask,banana,15564,1383,0.957965948773817
+random for images,4,2,colourmask,durian,15564,690,0.9276606065128774
+random for images,4,2,colourmask,guava,15564,430,0.9720162217734234
+random for images,4,2,colourmask,mango,15564,905,0.9198699510079428
+random for images,4,2,colourmask,papaya,15564,823,0.7235006825872957
+related groups,0,2,baseline,all,13625,4231,0.9222154698291108
+related groups,0,2,baseline,banana,13625,1383,0.9551255883679008
+related groups,0,2,baseline,durian,13625,690,0.8958312733785434
+related groups,0,2,baseline,guava,13625,430,0.9790297055393092
+related groups,0,2,baseline,mango,13625,905,0.9376193300311996
+related groups,0,2,baseline,papaya,13625,823,0.8341987102927347
+related groups,0,2,mask,all,13625,4231,0.9226607845587724
+related groups,0,2,mask,banana,13625,1383,0.9427342794469534
+related groups,0,2,mask,durian,13625,690,0.9347672954584684
+related groups,0,2,mask,guava,13625,430,0.8946482547124087
+related groups,0,2,mask,mango,13625,905,0.9152591423309656
+related groups,0,2,mask,papaya,13625,823,0.8953095125141186
+related groups,0,2,mask3d,all,13625,4231,0.9191313360417472
+related groups,0,2,mask3d,banana,13625,1383,0.9405888873331096
+related groups,0,2,mask3d,durian,13625,690,0.9273908795682134
+related groups,0,2,mask3d,guava,13625,430,0.8855481354779636
+related groups,0,2,mask3d,mango,13625,905,0.9230452354338576
+related groups,0,2,mask3d,papaya,13625,823,0.8856905629809639
+related groups,0,2,colourmask,all,13625,4231,0.8970551212682143
+related groups,0,2,colourmask,banana,13625,1383,0.9586877248310964
+related groups,0,2,colourmask,durian,13625,690,0.9247050609202496
+related groups,0,2,colourmask,guava,13625,430,0.923066905445599
+related groups,0,2,colourmask,mango,13625,905,0.9137522536669832
+related groups,0,2,colourmask,papaya,13625,823,0.7259804970932394
+related groups,0,2,dinov2,all,13625,4231,0.9333256443018718
+related groups,0,2,dinov2,banana,13625,1383,0.9463546927491896
+related groups,0,2,dinov2,durian,13625,690,0.936260965338904
+related groups,0,2,dinov2,guava,13625,430,0.9370547408191264
+related groups,0,2,dinov2,mango,13625,905,0.899333891845308
+related groups,0,2,dinov2,papaya,13625,823,0.9574511776248298
+random for groups,0,2,baseline,all,13625,4231,0.9158209228972574
+random for groups,0,2,baseline,banana,13625,1383,0.9522391727963448
+random for groups,0,2,baseline,durian,13625,690,0.910144927536232
+random for groups,0,2,baseline,guava,13625,430,0.9696751178633276
+random for groups,0,2,baseline,mango,13625,905,0.9185015505022592
+random for groups,0,2,baseline,papaya,13625,823,0.8225864523692693
+random for groups,0,2,mask,all,13625,4231,0.9210195201110036
+random for groups,0,2,mask,banana,13625,1383,0.9420219983087132
+random for groups,0,2,mask,durian,13625,690,0.9174472560526704
+random for groups,0,2,mask,guava,13625,430,0.9065365806938382
+random for groups,0,2,mask,mango,13625,905,0.9276107810223404
+random for groups,0,2,mask,papaya,13625,823,0.8892768980448172
+random for groups,0,2,mask3d,all,13625,4231,0.9207907064963496
+random for groups,0,2,mask3d,banana,13625,1383,0.9405888873331096
+random for groups,0,2,mask3d,durian,13625,690,0.9362888977017496
+random for groups,0,2,mask3d,guava,13625,430,0.897190238763222
+random for groups,0,2,mask3d,mango,13625,905,0.9241792326119166
+random for groups,0,2,mask3d,papaya,13625,823,0.8857057614525301
+random for groups,0,2,colourmask,all,13625,4231,0.8875337465088696
+random for groups,0,2,colourmask,banana,13625,1383,0.957238171316398
+random for groups,0,2,colourmask,durian,13625,690,0.907156735812042
+random for groups,0,2,colourmask,guava,13625,430,0.920712628358033
+random for groups,0,2,colourmask,mango,13625,905,0.9095702135710002
+random for groups,0,2,colourmask,papaya,13625,823,0.7145169001231954
+random for groups,0,2,dinov2,all,13625,4231,0.9364077116316342
+random for groups,0,2,dinov2,banana,13625,1383,0.9449048195802487
+random for groups,0,2,dinov2,durian,13625,690,0.9362888977017496
+random for groups,0,2,dinov2,guava,13625,430,0.9370891166179284
+random for groups,0,2,dinov2,mango,13625,905,0.9060449657222872
+random for groups,0,2,dinov2,papaya,13625,823,0.9611040796804068
+random for groups,1,2,baseline,all,13625,4231,0.919585093153944
+random for groups,1,2,baseline,banana,13625,1383,0.9536638965946136
+random for groups,1,2,baseline,durian,13625,690,0.9145873553058936
+random for groups,1,2,baseline,guava,13625,430,0.9743556351485332
+random for groups,1,2,baseline,mango,13625,905,0.9344368248359632
+random for groups,1,2,baseline,papaya,13625,823,0.8228581950882187
+random for groups,1,2,mask,all,13625,4231,0.9209999899081702
+random for groups,1,2,mask,banana,13625,1383,0.939123098224149
+random for groups,1,2,mask,durian,13625,690,0.927536231884058
+random for groups,1,2,mask,guava,13625,430,0.9041647504408116
+random for groups,1,2,mask,mango,13625,905,0.9220957857021664
+random for groups,1,2,mask,papaya,13625,823,0.8976987834430331
+random for groups,1,2,mask3d,all,13625,4231,0.9236215279792483
+random for groups,1,2,mask3d,banana,13625,1383,0.943486990390031
+random for groups,1,2,mask3d,durian,13625,690,0.9288989100007669
+random for groups,1,2,mask3d,guava,13625,430,0.8858283968251291
+random for groups,1,2,mask3d,mango,13625,905,0.9275767561911576
+random for groups,1,2,mask3d,papaya,13625,823,0.896558054455055
+random for groups,1,2,colourmask,all,13625,4231,0.8920075043025781
+random for groups,1,2,colourmask,banana,13625,1383,0.9601429270257132
+random for groups,1,2,colourmask,durian,13625,690,0.908674213641856
+random for groups,1,2,colourmask,guava,13625,430,0.9462776962447584
+random for groups,1,2,colourmask,mango,13625,905,0.9187013386866286
+random for groups,1,2,colourmask,papaya,13625,823,0.7074841035233483
+random for groups,1,2,dinov2,all,13625,4231,0.940894840065472
+random for groups,1,2,dinov2,banana,13625,1383,0.944896428885686
+random for groups,1,2,dinov2,durian,13625,690,0.9333929385063744
+random for groups,1,2,dinov2,guava,13625,430,0.9370891166179284
+random for groups,1,2,dinov2,mango,13625,905,0.9163535167759322
+random for groups,1,2,dinov2,papaya,13625,823,0.9659714973234468
+random for groups,2,2,baseline,all,13625,4231,0.9226822717143472
+random for groups,2,2,baseline,banana,13625,1383,0.952234919497584
+random for groups,2,2,baseline,durian,13625,690,0.9290932714750548
+random for groups,2,2,baseline,guava,13625,430,0.9743556351485332
+random for groups,2,2,baseline,mango,13625,905,0.9377312815774452
+random for groups,2,2,baseline,papaya,13625,823,0.8205395154946229
+random for groups,2,2,mask,all,13625,4231,0.924087428846899
+random for groups,2,2,mask,banana,13625,1383,0.9427586203483368
+random for groups,2,2,mask,durian,13625,690,0.921702023988006
+random for groups,2,2,mask,guava,13625,430,0.9017900856793144
+random for groups,2,2,mask,mango,13625,905,0.9276107810223404
+random for groups,2,2,mask,papaya,13625,823,0.9014063763355736
+random for groups,2,2,mask3d,all,13625,4231,0.9266914021217416
+random for groups,2,2,mask3d,banana,13625,1383,0.941309471496396
+random for groups,2,2,mask3d,durian,13625,690,0.9348267810942136
+random for groups,2,2,mask3d,guava,13625,430,0.8975048576377479
+random for groups,2,2,mask3d,mango,13625,905,0.9388562382625694
+random for groups,2,2,mask3d,papaya,13625,823,0.8929172954629601
+random for groups,2,2,colourmask,all,13625,4231,0.8983951686495133
+random for groups,2,2,colourmask,banana,13625,1383,0.9601429270257132
+random for groups,2,2,colourmask,durian,13625,690,0.9189472363385408
+random for groups,2,2,colourmask,guava,13625,430,0.932352186002808
+random for groups,2,2,colourmask,mango,13625,905,0.919719187471441
+random for groups,2,2,colourmask,papaya,13625,823,0.7236233248727046
+random for groups,3,2,baseline,all,13625,4231,0.9191347548870678
+random for groups,3,2,baseline,banana,13625,1383,0.9515089707146565
+random for groups,3,2,baseline,durian,13625,690,0.9132261537635628
+random for groups,3,2,baseline,guava,13625,430,0.9743556351485332
+random for groups,3,2,baseline,mango,13625,905,0.9309991244790616
+random for groups,3,2,baseline,papaya,13625,823,0.824231172691719
+random for groups,3,2,mask,all,13625,4231,0.9231468683849366
+random for groups,3,2,mask,banana,13625,1383,0.9405808438240316
+random for groups,3,2,mask,durian,13625,690,0.930526202575892
+random for groups,3,2,mask,guava,13625,430,0.9112720669663212
+random for groups,3,2,mask,mango,13625,905,0.9253124789151084
+random for groups,3,2,mask,papaya,13625,823,0.8952115631593349
+random for groups,3,2,mask3d,all,13625,4231,0.9214888564658652
+random for groups,3,2,mask3d,banana,13625,1383,0.9391315961124228
+random for groups,3,2,mask3d,durian,13625,690,0.936260965338904
+random for groups,3,2,mask3d,guava,13625,430,0.9089056588498078
+random for groups,3,2,mask3d,mango,13625,905,0.9253483486893468
+random for groups,3,2,mask3d,papaya,13625,823,0.8844099485083259
+random for groups,3,2,colourmask,all,13625,4231,0.8891797194262425
+random for groups,3,2,colourmask,banana,13625,1383,0.957965948773817
+random for groups,3,2,colourmask,durian,13625,690,0.9160171833341244
+random for groups,3,2,colourmask,guava,13625,430,0.9485567115463076
+random for groups,3,2,colourmask,mango,13625,905,0.8993891379130615
+random for groups,3,2,colourmask,papaya,13625,823,0.7079910996898185
+random for groups,4,2,baseline,all,13625,4231,0.9172396713877532
+random for groups,4,2,baseline,banana,13625,1383,0.9515043466081584
+random for groups,4,2,baseline,durian,13625,690,0.9174826991938292
+random for groups,4,2,baseline,guava,13625,430,0.9673322442895108
+random for groups,4,2,baseline,mango,13625,905,0.933254590713154
+random for groups,4,2,baseline,papaya,13625,823,0.8158316051109888
+random for groups,4,2,mask,all,13625,4231,0.9247884106557476
+random for groups,4,2,mask,banana,13625,1383,0.9398347492923688
+random for groups,4,2,mask,durian,13625,690,0.9202711388936838
+random for groups,4,2,mask,guava,13625,430,0.9089056588498078
+random for groups,4,2,mask,mango,13625,905,0.9400294690127816
+random for groups,4,2,mask,papaya,13625,823,0.8941795152298645
+random for groups,4,2,mask3d,all,13625,4231,0.9271554377262304
+random for groups,4,2,mask3d,banana,13625,1383,0.941293082654716
+random for groups,4,2,mask3d,durian,13625,690,0.926103977244071
+random for groups,4,2,mask3d,guava,13625,430,0.9042341541754388
+random for groups,4,2,mask3d,mango,13625,905,0.9467137593404826
+random for groups,4,2,mask3d,papaya,13625,823,0.8917468604075626
+random for groups,4,2,colourmask,all,13625,4231,0.901706613838536
+random for groups,4,2,colourmask,banana,13625,1383,0.961592275133869
+random for groups,4,2,colourmask,durian,13625,690,0.9159021739130436
+random for groups,4,2,colourmask,guava,13625,430,0.9463482854505028
+random for groups,4,2,colourmask,mango,13625,905,0.9353914489608852
+random for groups,4,2,colourmask,papaya,13625,823,0.7165839997974278
+all,0,3,baseline,all,16682,4180,0.9188389000532816
+all,0,3,baseline,banana,16682,1367,0.9107175175663662
+all,0,3,baseline,durian,16682,634,0.919281923585295
+all,0,3,baseline,guava,16682,446,0.9506346770261304
+all,0,3,baseline,mango,16682,909,0.9263885006388108
+all,0,3,baseline,papaya,16682,824,0.9125884016973124
+all,0,3,mask,all,16682,4180,0.9087501412972006
+all,0,3,mask,banana,16682,1367,0.8924386412102279
+all,0,3,mask,durian,16682,634,0.8832115027221655
+all,0,3,mask,guava,16682,446,0.925572707417388
+all,0,3,mask,mango,16682,909,0.9284490487121384
+all,0,3,mask,papaya,16682,824,0.922240309528865
+all,0,3,mask3d,all,16682,4180,0.910174862693424
+all,0,3,mask3d,banana,16682,1367,0.8894744935846135
+all,0,3,mask3d,durian,16682,634,0.8750262703824914
+all,0,3,mask3d,guava,16682,446,0.9212311523818228
+all,0,3,mask3d,mango,16682,909,0.9362478621737236
+all,0,3,mask3d,papaya,16682,824,0.93443473238125
+all,0,3,colourmask,all,16682,4180,0.897447266307532
+all,0,3,colourmask,banana,16682,1367,0.903369866113725
+all,0,3,colourmask,durian,16682,634,0.8606762279532126
+all,0,3,colourmask,guava,16682,446,0.925572707417388
+all,0,3,colourmask,mango,16682,909,0.9373148917242862
+all,0,3,colourmask,papaya,16682,824,0.8615126050420168
+all,0,3,dinov2,all,16682,4180,0.9413638894601944
+all,0,3,dinov2,banana,16682,1367,0.9334244538501004
+all,0,3,dinov2,durian,16682,634,0.9511697655956406
+all,0,3,dinov2,guava,16682,446,0.9301363598498588
+all,0,3,dinov2,mango,16682,909,0.9252960078616558
+all,0,3,dinov2,papaya,16682,824,0.9733003416990692
+related images,0,3,baseline,all,15599,4180,0.9207563869764696
+related images,0,3,baseline,banana,15599,1367,0.9129100015723256
+related images,0,3,baseline,durian,15599,634,0.9049377922681354
+related images,0,3,baseline,guava,15599,446,0.9528462837290564
+related images,0,3,baseline,mango,15599,909,0.9329301980567106
+related images,0,3,baseline,papaya,15599,824,0.9198349056603774
+related images,0,3,mask,all,15599,4180,0.9082711394142462
+related images,0,3,mask,banana,15599,1367,0.8953764658459625
+related images,0,3,mask,durian,15599,634,0.8631575597452306
+related images,0,3,mask,guava,15599,446,0.9164142402351612
+related images,0,3,mask,mango,15599,909,0.9471115097057649
+related images,0,3,mask,papaya,15599,824,0.9234732461513288
+related images,0,3,mask3d,all,15599,4180,0.9087619481789324
+related images,0,3,mask3d,banana,15599,1367,0.892418237236402
+related images,0,3,mask3d,durian,15599,634,0.8711348302917302
+related images,0,3,mask3d,guava,15599,446,0.923346755742656
+related images,0,3,mask3d,mango,15599,909,0.9393523759868826
+related images,0,3,mask3d,papaya,15599,824,0.9295851013672796
+related images,0,3,colourmask,all,15599,4180,0.897447266307532
+related images,0,3,colourmask,banana,15599,1367,0.9026497195149246
+related images,0,3,colourmask,durian,15599,634,0.8468858128222257
+related images,0,3,colourmask,guava,15599,446,0.9211780874267572
+related images,0,3,colourmask,mango,15599,909,0.9416584551037438
+related images,0,3,colourmask,papaya,15599,824,0.8650748576090115
+related images,0,3,dinov2,all,15599,4180,0.9365745060460992
+related images,0,3,dinov2,banana,15599,1367,0.9305009592806636
+related images,0,3,dinov2,durian,15599,634,0.9479923127354968
+related images,0,3,dinov2,guava,15599,446,0.925572707417388
+related images,0,3,dinov2,mango,15599,909,0.901142711705442
+related images,0,3,dinov2,papaya,15599,824,0.9745136246945656
+random for images,0,3,baseline,all,15599,4180,0.9171771425532128
+random for images,0,3,baseline,banana,15599,1367,0.9107175175663662
+random for images,0,3,baseline,durian,15599,634,0.9082340899842036
+random for images,0,3,baseline,guava,15599,446,0.9438908146318808
+random for images,0,3,baseline,mango,15599,909,0.9285466628631056
+random for images,0,3,baseline,papaya,15599,824,0.9077403577005804
+random for images,0,3,mask,all,15599,4180,0.9070689488762476
+random for images,0,3,mask,banana,15599,1367,0.8953654809051875
+random for images,0,3,mask,durian,15599,634,0.8672130784375307
+random for images,0,3,mask,guava,15599,446,0.9278557701107352
+random for images,0,3,mask,mango,15599,909,0.9296242895683212
+random for images,0,3,mask,papaya,15599,824,0.9246933962264152
+random for images,0,3,mask3d,all,15599,4180,0.905139609723412
+random for images,0,3,mask3d,banana,15599,1367,0.8865466656000999
+random for images,0,3,mask3d,durian,15599,634,0.8734876092908481
+random for images,0,3,mask3d,guava,15599,446,0.9234031571415524
+random for images,0,3,mask3d,mango,15599,909,0.9263331683573708
+random for images,0,3,mask3d,papaya,15599,824,0.9283599684651828
+random for images,0,3,colourmask,all,15599,4180,0.8950077808362761
+random for images,0,3,colourmask,banana,15599,1367,0.9041278168569298
+random for images,0,3,colourmask,durian,15599,634,0.8400670034370901
+random for images,0,3,colourmask,guava,15599,446,0.9187745740047742
+random for images,0,3,colourmask,mango,15599,909,0.9417492793687314
+random for images,0,3,colourmask,papaya,15599,824,0.8626697049475307
+random for images,0,3,dinov2,all,15599,4180,0.939681081825609
+random for images,0,3,dinov2,banana,15599,1367,0.9326969632541866
+random for images,0,3,dinov2,durian,15599,634,0.9574704410026548
+random for images,0,3,dinov2,guava,15599,446,0.9278557701107352
+random for images,0,3,dinov2,mango,15599,909,0.9176251390075968
+random for images,0,3,dinov2,papaya,15599,824,0.9745142252863542
+random for images,1,3,baseline,all,15599,4180,0.9169367370022816
+random for images,1,3,baseline,banana,15599,1367,0.9099996793799866
+random for images,1,3,baseline,durian,15599,634,0.9097856793012118
+random for images,1,3,baseline,guava,15599,446,0.9461469203921424
+random for images,1,3,baseline,mango,15599,909,0.9252701529651703
+random for images,1,3,baseline,papaya,15599,824,0.91133868968394
+random for images,1,3,mask,all,15599,4180,0.9082858697076196
+random for images,1,3,mask,banana,15599,1367,0.8939225167968023
+random for images,1,3,mask,durian,15599,634,0.8784709266014535
+random for images,1,3,mask,guava,15599,446,0.9278557701107352
+random for images,1,3,mask,mango,15599,909,0.9274250486173312
+random for images,1,3,mask,papaya,15599,824,0.9283515220290774
+random for images,1,3,mask3d,all,15599,4180,0.9061044328852376
+random for images,1,3,mask3d,banana,15599,1367,0.8858275603835891
+random for images,1,3,mask3d,durian,15599,634,0.8733597086032293
+random for images,1,3,mask3d,guava,15599,446,0.9234031571415524
+random for images,1,3,mask3d,mango,15599,909,0.9285321782571508
+random for images,1,3,mask3d,papaya,15599,824,0.9259393505400868
+random for images,1,3,colourmask,all,15599,4180,0.9012810133614562
+random for images,1,3,colourmask,banana,15599,1367,0.9041278168569298
+random for images,1,3,colourmask,durian,15599,634,0.8734876092908481
+random for images,1,3,colourmask,guava,15599,446,0.9301363598498588
+random for images,1,3,colourmask,mango,15599,909,0.9350858832463996
+random for images,1,3,colourmask,papaya,15599,824,0.8651671479809125
+random for images,1,3,dinov2,all,15599,4180,0.9404012648594584
+random for images,1,3,dinov2,banana,15599,1367,0.9334272346793724
+random for images,1,3,dinov2,durian,15599,634,0.9542962748281638
+random for images,1,3,dinov2,guava,15599,446,0.9301363598498588
+random for images,1,3,dinov2,mango,15599,909,0.9187044791435665
+random for images,1,3,dinov2,papaya,15599,824,0.9733009708737864
+random for images,2,3,baseline,all,15599,4180,0.9198051599051086
+random for images,2,3,baseline,banana,15599,1367,0.9114630992274664
+random for images,2,3,baseline,durian,15599,634,0.9035825366490012
+random for images,2,3,baseline,guava,15599,446,0.9438052644957798
+random for images,2,3,baseline,mango,15599,909,0.9373644554787806
+random for images,2,3,baseline,papaya,15599,824,0.9113700424496124
+random for images,2,3,mask,all,15599,4180,0.9089881230040622
+random for images,2,3,mask,banana,15599,1367,0.8946367060797544
+random for images,2,3,mask,durian,15599,634,0.8751510377743096
+random for images,2,3,mask,guava,15599,446,0.9392354604088348
+random for images,2,3,mask,mango,15599,909,0.9285321782571508
+random for images,2,3,mask,papaya,15599,824,0.9246933962264152
+random for images,2,3,mask3d,all,15599,4180,0.9070458045917744
+random for images,2,3,mask3d,banana,15599,1367,0.8916660672134966
+random for images,2,3,mask3d,durian,15599,634,0.8792566703634387
+random for images,2,3,mask3d,guava,15599,446,0.9256290282272688
+random for images,2,3,mask3d,mango,15599,909,0.9240834905762978
+random for images,2,3,mask3d,papaya,15599,824,0.9295518867924528
+random for images,2,3,colourmask,all,15599,4180,0.9019979227249852
+random for images,2,3,colourmask,banana,15599,1367,0.9026571288769706
+random for images,2,3,colourmask,durian,15599,634,0.8683454365428857
+random for images,2,3,colourmask,guava,15599,446,0.9347343834020816
+random for images,2,3,colourmask,mango,15599,909,0.938421253372281
+random for images,2,3,colourmask,papaya,15599,824,0.866327668284971
+random for images,3,3,baseline,all,15599,4180,0.915001036208371
+random for images,3,3,baseline,banana,15599,1367,0.9107112972230632
+random for images,3,3,baseline,durian,15599,634,0.9082340899842036
+random for images,3,3,baseline,guava,15599,446,0.9438908146318808
+random for images,3,3,baseline,mango,15599,909,0.9198539355650952
+random for images,3,3,baseline,papaya,15599,824,0.9101301120720658
+random for images,3,3,mask,all,15599,4180,0.9085322825587407
+random for images,3,3,mask,banana,15599,1367,0.8961055392003843
+random for images,3,3,mask,durian,15599,634,0.8752727930909655
+random for images,3,3,mask,guava,15599,446,0.925572707417388
+random for images,3,3,mask,mango,15599,909,0.9207920792079208
+random for images,3,3,mask,papaya,15599,824,0.928367568555166
+random for images,3,3,mask3d,all,15599,4180,0.9109011571700106
+random for images,3,3,mask3d,banana,15599,1367,0.8880347050510956
+random for images,3,3,mask3d,durian,15599,634,0.8782307249880685
+random for images,3,3,mask3d,guava,15599,446,0.9211780874267572
+random for images,3,3,mask3d,mango,15599,909,0.940607573437865
+random for images,3,3,mask3d,papaya,15599,824,0.9344470962609388
+random for images,3,3,colourmask,all,15599,4180,0.896488829544051
+random for images,3,3,colourmask,banana,15599,1367,0.9034055961494932
+random for images,3,3,colourmask,durian,15599,634,0.8536597970212594
+random for images,3,3,colourmask,guava,15599,446,0.943658354717628
+random for images,3,3,colourmask,mango,15599,909,0.9251369691424588
+random for images,3,3,colourmask,papaya,15599,824,0.8700060597392985
+random for images,4,3,baseline,all,15599,4180,0.9190794314099688
+random for images,4,3,baseline,banana,15599,1367,0.9099943752954128
+random for images,4,3,baseline,durian,15599,634,0.9160582296022108
+random for images,4,3,baseline,guava,15599,446,0.957315443535502
+random for images,4,3,baseline,mango,15599,909,0.9264117908467864
+random for images,4,3,baseline,papaya,15599,824,0.9101603017444602
+random for images,4,3,mask,all,15599,4180,0.9087501412972006
+random for images,4,3,mask,banana,15599,1367,0.8924445182243866
+random for images,4,3,mask,durian,15599,634,0.8672130784375307
+random for images,4,3,mask,guava,15599,446,0.9210619624123813
+random for images,4,3,mask,mango,15599,909,0.9317931793179318
+random for images,4,3,mask,papaya,15599,824,0.93443473238125
+random for images,4,3,mask3d,all,15599,4180,0.9077762662616392
+random for images,4,3,mask3d,banana,15599,1367,0.8923845531710292
+random for images,4,3,mask3d,durian,15599,634,0.8576140238667499
+random for images,4,3,mask3d,guava,15599,446,0.9278557701107352
+random for images,4,3,mask3d,mango,15599,909,0.9307311881569308
+random for images,4,3,mask3d,papaya,15599,824,0.9332303009498328
+random for images,4,3,colourmask,all,15599,4180,0.8974512453521758
+random for images,4,3,colourmask,banana,15599,1367,0.9055699545115315
+random for images,4,3,colourmask,durian,15599,634,0.8637414586237276
+random for images,4,3,colourmask,guava,15599,446,0.9391049424324084
+random for images,4,3,colourmask,mango,15599,909,0.9317769807908524
+random for images,4,3,colourmask,papaya,15599,824,0.8529194393755892
+related groups,0,3,baseline,all,13432,4180,0.8999518701870187
+related groups,0,3,baseline,banana,13432,1367,0.9085123391700852
+related groups,0,3,baseline,durian,13432,634,0.8984504189130321
+related groups,0,3,baseline,guava,13432,446,0.9527964221764548
+related groups,0,3,baseline,mango,13432,909,0.8856405286724469
+related groups,0,3,baseline,papaya,13432,824,0.8868277295101216
+related groups,0,3,mask,all,13432,4180,0.9077981880364911
+related groups,0,3,mask,banana,13432,1367,0.895371198000594
+related groups,0,3,mask,durian,13432,634,0.8758969219716989
+related groups,0,3,mask,guava,13432,446,0.9141917133919354
+related groups,0,3,mask,mango,13432,909,0.9382594193371866
+related groups,0,3,mask,papaya,13432,824,0.9222641509433964
+related groups,0,3,mask3d,all,13432,4180,0.908050631076715
+related groups,0,3,mask3d,banana,13432,1367,0.8909384075768702
+related groups,0,3,mask3d,durian,13432,634,0.878352293215994
+related groups,0,3,mask3d,guava,13432,446,0.914117694705978
+related groups,0,3,mask3d,mango,13432,909,0.9337612724972444
+related groups,0,3,mask3d,papaya,13432,824,0.9259131516537032
+related groups,0,3,colourmask,all,13432,4180,0.8912380279848479
+related groups,0,3,colourmask,banana,13432,1367,0.9033992813013144
+related groups,0,3,colourmask,durian,13432,634,0.8446326068907287
+related groups,0,3,colourmask,guava,13432,446,0.9325055224744848
+related groups,0,3,colourmask,mango,13432,909,0.9061451205295604
+related groups,0,3,colourmask,papaya,13432,824,0.8674793545122029
+related groups,0,3,dinov2,all,13432,4180,0.935375609929414
+related groups,0,3,dinov2,banana,13432,1367,0.931233853759712
+related groups,0,3,dinov2,durian,13432,634,0.9495815861746462
+related groups,0,3,dinov2,guava,13432,446,0.9209988664506212
+related groups,0,3,dinov2,mango,13432,909,0.9077468862114796
+related groups,0,3,dinov2,papaya,13432,824,0.9757275833627902
+random for groups,0,3,baseline,all,13432,4180,0.9133020964513076
+random for groups,0,3,baseline,banana,13432,1367,0.9121869055904483
+random for groups,0,3,baseline,durian,13432,634,0.8903008168142552
+random for groups,0,3,baseline,guava,13432,446,0.9506546740290172
+random for groups,0,3,baseline,mango,13432,909,0.9209470309234804
+random for groups,0,3,baseline,papaya,13432,824,0.9076445708150708
+random for groups,0,3,mask,all,13432,4180,0.9005828366496211
+random for groups,0,3,mask,banana,13432,1367,0.8953654809051875
+random for groups,0,3,mask,durian,13432,634,0.8643794532307008
+random for groups,0,3,mask,guava,13432,446,0.9077862066184298
+random for groups,0,3,mask,mango,13432,909,0.919682533508257
+random for groups,0,3,mask,papaya,13432,824,0.9161276141893856
+random for groups,0,3,mask3d,all,13432,4180,0.9029955747924564
+random for groups,0,3,mask3d,banana,13432,1367,0.8887700804145678
+random for groups,0,3,mask3d,durian,13432,634,0.8810627143906622
+random for groups,0,3,mask3d,guava,13432,446,0.9008016839022605
+random for groups,0,3,mask3d,mango,13432,909,0.919682533508257
+random for groups,0,3,mask3d,papaya,13432,824,0.9283422286486638
+random for groups,0,3,colourmask,all,13432,4180,0.892605986031328
+random for groups,0,3,colourmask,banana,13432,1367,0.899001303416252
+random for groups,0,3,colourmask,durian,13432,634,0.8325627699561828
+random for groups,0,3,colourmask,guava,13432,446,0.930277375735886
+random for groups,0,3,colourmask,mango,13432,909,0.9328854047123792
+random for groups,0,3,colourmask,papaya,13432,824,0.8649888184455056
+random for groups,0,3,dinov2,all,13432,4180,0.9363151818241638
+random for groups,0,3,dinov2,banana,13432,1367,0.931964096980018
+random for groups,0,3,dinov2,durian,13432,634,0.946309368864574
+random for groups,0,3,dinov2,guava,13432,446,0.9278557701107352
+random for groups,0,3,dinov2,mango,13432,909,0.9165825016752678
+random for groups,0,3,dinov2,papaya,13432,824,0.9720870086469592
+random for groups,1,3,baseline,all,13432,4180,0.9130399269971384
+random for groups,1,3,baseline,banana,13432,1367,0.9114522830796248
+random for groups,1,3,baseline,durian,13432,634,0.8821029325465264
+random for groups,1,3,baseline,guava,13432,446,0.9573371138500988
+random for groups,1,3,baseline,mango,13432,909,0.9209564286027746
+random for groups,1,3,baseline,papaya,13432,824,0.9100585292174076
+random for groups,1,3,mask,all,13432,4180,0.912117269406518
+random for groups,1,3,mask,banana,13432,1367,0.8931733269975287
+random for groups,1,3,mask,durian,13432,634,0.8775780887771437
+random for groups,1,3,mask,guava,13432,446,0.9324145504190168
+random for groups,1,3,mask,mango,13432,909,0.9415388850713028
+random for groups,1,3,mask,papaya,13432,824,0.9259131516537032
+random for groups,1,3,mask3d,all,13432,4180,0.9063488141823468
+random for groups,1,3,mask3d,banana,13432,1367,0.890202095148814
+random for groups,1,3,mask3d,durian,13432,634,0.863003095683044
+random for groups,1,3,mask3d,guava,13432,446,0.9278557701107352
+random for groups,1,3,mask3d,mango,13432,909,0.92616559392176
+random for groups,1,3,mask3d,papaya,13432,824,0.9356378079244252
+random for groups,1,3,colourmask,all,13432,4180,0.8890126457245099
+random for groups,1,3,colourmask,banana,13432,1367,0.8997295237304134
+random for groups,1,3,colourmask,durian,13432,634,0.8253557200051966
+random for groups,1,3,colourmask,guava,13432,446,0.9099486109467304
+random for groups,1,3,colourmask,mango,13432,909,0.926187183803744
+random for groups,1,3,colourmask,papaya,13432,824,0.8672866732568224
+random for groups,1,3,dinov2,all,13432,4180,0.9382449171071712
+random for groups,1,3,dinov2,banana,13432,1367,0.931233853759712
+random for groups,1,3,dinov2,durian,13432,634,0.9479346985707202
+random for groups,1,3,dinov2,guava,13432,446,0.9278557701107352
+random for groups,1,3,dinov2,mango,13432,909,0.9132318130880018
+random for groups,1,3,dinov2,papaya,13432,824,0.972087337530837
+random for groups,2,3,baseline,all,13432,4180,0.9145065204175812
+random for groups,2,3,baseline,banana,13432,1367,0.9099943752954128
+random for groups,2,3,baseline,durian,13432,634,0.8900206557888334
+random for groups,2,3,baseline,guava,13432,446,0.943914692174861
+random for groups,2,3,baseline,mango,13432,909,0.9264223462583674
+random for groups,2,3,baseline,papaya,13432,824,0.913755563122926
+random for groups,2,3,mask,all,13432,4180,0.9049084384052116
+random for groups,2,3,mask,banana,13432,1367,0.8961105472213161
+random for groups,2,3,mask,durian,13432,634,0.8575798896498347
+random for groups,2,3,mask,guava,13432,446,0.9280058906394504
+random for groups,2,3,mask,mango,13432,909,0.927375495680585
+random for groups,2,3,mask,papaya,13432,824,0.9246933962264152
+random for groups,2,3,mask3d,all,13432,4180,0.9082553505927474
+random for groups,2,3,mask3d,banana,13432,1367,0.8953381160105776
+random for groups,2,3,mask3d,durian,13432,634,0.8763074247016549
+random for groups,2,3,mask3d,guava,13432,446,0.9145069951343472
+random for groups,2,3,mask3d,mango,13432,909,0.92733882299121
+random for groups,2,3,mask3d,papaya,13432,824,0.9319811320754716
+random for groups,2,3,colourmask,all,13432,4180,0.8907117104968741
+random for groups,2,3,colourmask,banana,13432,1367,0.8997434940653601
+random for groups,2,3,colourmask,durian,13432,634,0.8362355841362031
+random for groups,2,3,colourmask,guava,13432,446,0.9077279213615638
+random for groups,2,3,colourmask,mango,13432,909,0.924118026824136
+random for groups,2,3,colourmask,papaya,13432,824,0.8687085066831902
+random for groups,3,3,baseline,all,13432,4180,0.9104221311332904
+random for groups,3,3,baseline,banana,13432,1367,0.9099886844528416
+random for groups,3,3,baseline,durian,13432,634,0.8823032334384857
+random for groups,3,3,baseline,guava,13432,446,0.9438908146318808
+random for groups,3,3,baseline,mango,13432,909,0.9176761146078352
+random for groups,3,3,baseline,papaya,13432,824,0.9186144046371276
+random for groups,3,3,mask,all,13432,4180,0.9099461427619142
+random for groups,3,3,mask,banana,13432,1367,0.8968162968117941
+random for groups,3,3,mask,durian,13432,634,0.8694500088273714
+random for groups,3,3,mask,guava,13432,446,0.9256290282272688
+random for groups,3,3,mask,mango,13432,909,0.9349416396950196
+random for groups,3,3,mask,papaya,13432,824,0.9295415008108506
+random for groups,3,3,mask3d,all,13432,4180,0.9054033357776988
+random for groups,3,3,mask3d,banana,13432,1367,0.8917037983686864
+random for groups,3,3,mask3d,durian,13432,634,0.8828569216417492
+random for groups,3,3,mask3d,guava,13432,446,0.9078406337730788
+random for groups,3,3,mask3d,mango,13432,909,0.9306506164440728
+random for groups,3,3,mask3d,papaya,13432,824,0.9234840746587428
+random for groups,3,3,colourmask,all,13432,4180,0.8853937798933164
+random for groups,3,3,colourmask,banana,13432,1367,0.8997138276595338
+random for groups,3,3,colourmask,durian,13432,634,0.8150398497401652
+random for groups,3,3,colourmask,guava,13432,446,0.9053106982703396
+random for groups,3,3,colourmask,mango,13432,909,0.9262281255905512
+random for groups,3,3,colourmask,papaya,13432,824,0.8562668889953229
+random for groups,4,3,baseline,all,13432,4180,0.9125934674155128
+random for groups,4,3,baseline,banana,13432,1367,0.9107288067633764
+random for groups,4,3,baseline,durian,13432,634,0.885388117260718
+random for groups,4,3,baseline,guava,13432,446,0.9416331291492366
+random for groups,4,3,baseline,mango,13432,909,0.9176369547668292
+random for groups,4,3,baseline,papaya,13432,824,0.913755563122926
+random for groups,4,3,mask,all,13432,4180,0.9056048366298796
+random for groups,4,3,mask,banana,13432,1367,0.8902465688330774
+random for groups,4,3,mask,durian,13432,634,0.8461563969076819
+random for groups,4,3,mask,guava,13432,446,0.9189537498520576
+random for groups,4,3,mask,mango,13432,909,0.9395143692076444
+random for groups,4,3,mask,papaya,13432,824,0.9319987739029968
+random for groups,4,3,mask3d,all,13432,4180,0.9065735218451536
+random for groups,4,3,mask3d,banana,13432,1367,0.8953301495536405
+random for groups,4,3,mask3d,durian,13432,634,0.8758969219716989
+random for groups,4,3,mask3d,guava,13432,446,0.9078406337730788
+random for groups,4,3,mask3d,mango,13432,909,0.9284490487121384
+random for groups,4,3,mask3d,papaya,13432,824,0.92100469753619
+random for groups,4,3,colourmask,all,13432,4180,0.8889876520470661
+random for groups,4,3,colourmask,banana,13432,1367,0.9012133387388676
+random for groups,4,3,colourmask,durian,13432,634,0.8097163278820015
+random for groups,4,3,colourmask,guava,13432,446,0.9191449469140106
+random for groups,4,3,colourmask,mango,13432,909,0.9262080271046365
+random for groups,4,3,colourmask,papaya,13432,824,0.8672866732568224
+all,0,4,baseline,all,16686,4176,0.9087119613935456
+all,0,4,baseline,banana,16686,1377,0.9454920628816328
+all,0,4,baseline,durian,16686,627,0.9201022202099064
+all,0,4,baseline,guava,16686,451,0.908765421662183
+all,0,4,baseline,mango,16686,902,0.9446253589535948
+all,0,4,baseline,papaya,16686,819,0.8021812870272418
+all,0,4,mask,all,16686,4176,0.915877386979672
+all,0,4,mask,banana,16686,1377,0.9287464856905444
+all,0,4,mask,durian,16686,627,0.8987555374288665
+all,0,4,mask,guava,16686,451,0.8816315323128636
+all,0,4,mask,mango,16686,902,0.9589439465112528
+all,0,4,mask,papaya,16686,819,0.8827828342641568
+all,0,4,mask3d,all,16686,4176,0.9124915422464102
+all,0,4,mask3d,banana,16686,1377,0.9345819751009016
+all,0,4,mask3d,durian,16686,627,0.9037727327704974
+all,0,4,mask3d,guava,16686,451,0.8747693871169481
+all,0,4,mask3d,mango,16686,902,0.954540087537593
+all,0,4,mask3d,papaya,16686,819,0.8692932395562173
+all,0,4,colourmask,all,16686,4176,0.9089029746434608
+all,0,4,colourmask,banana,16686,1377,0.9382190514054728
+all,0,4,colourmask,durian,16686,627,0.9032781051049864
+all,0,4,colourmask,guava,16686,451,0.9109027305412496
+all,0,4,colourmask,mango,16686,902,0.9666974894046356
+all,0,4,colourmask,papaya,16686,819,0.7849941572614604
+all,0,4,dinov2,all,16686,4176,0.9332845133556884
+all,0,4,dinov2,banana,16686,1377,0.952784922900592
+all,0,4,dinov2,durian,16686,627,0.9488992131303828
+all,0,4,dinov2,guava,16686,451,0.9088725088725088
+all,0,4,dinov2,mango,16686,902,0.9701269734741944
+all,0,4,dinov2,papaya,16686,819,0.8742428303403913
+related images,0,4,baseline,all,15731,4176,0.9029566743991708
+related images,0,4,baseline,banana,15731,1377,0.9455006984530124
+related images,0,4,baseline,durian,15731,627,0.9138755980861244
+related images,0,4,baseline,guava,15731,451,0.897538140122437
+related images,0,4,baseline,mango,15731,902,0.9402161034342508
+related images,0,4,baseline,papaya,15731,819,0.7997390806942448
+related images,0,4,mask,all,15731,4176,0.911009956591866
+related images,0,4,mask,banana,15731,1377,0.929469909401618
+related images,0,4,mask,durian,15731,627,0.8918411855703339
+related images,0,4,mask,guava,15731,451,0.8817275646353946
+related images,0,4,mask,mango,15731,902,0.9423995295399056
+related images,0,4,mask,papaya,15731,819,0.8863825178706265
+related images,0,4,mask3d,all,15731,4176,0.9100781313415444
+related images,0,4,mask3d,banana,15731,1377,0.9302207734409618
+related images,0,4,mask3d,durian,15731,627,0.8952660510002916
+related images,0,4,mask3d,guava,15731,451,0.8770599917649768
+related images,0,4,mask3d,mango,15731,902,0.9478995899303896
+related images,0,4,mask3d,papaya,15731,819,0.880266906582696
+related images,0,4,colourmask,all,15731,4176,0.9064795415036234
+related images,0,4,colourmask,banana,15731,1377,0.9403734729637588
+related images,0,4,colourmask,durian,15731,627,0.9115364295899538
+related images,0,4,colourmask,guava,15731,451,0.9021774096654044
+related images,0,4,colourmask,mango,15731,902,0.9511830909071706
+related images,0,4,colourmask,papaya,15731,819,0.7969104790459095
+related images,0,4,dinov2,all,15731,4176,0.9337552851577046
+related images,0,4,dinov2,banana,15731,1377,0.9535101309723572
+related images,0,4,dinov2,durian,15731,627,0.9456695097427362
+related images,0,4,dinov2,guava,15731,451,0.9177629958117762
+related images,0,4,dinov2,mango,15731,902,0.9679177911331136
+related images,0,4,dinov2,papaya,15731,819,0.8792886228027738
+random for images,0,4,baseline,all,15731,4176,0.9111163841194372
+random for images,0,4,baseline,banana,15731,1377,0.9476745361116108
+random for images,0,4,baseline,durian,15731,627,0.9089468867040692
+random for images,0,4,baseline,guava,15731,451,0.9042529259345188
+random for images,0,4,baseline,mango,15731,902,0.9424103733117384
+random for images,0,4,baseline,papaya,15731,819,0.8216987341525097
+random for images,0,4,mask,all,15731,4176,0.9117517872087144
+random for images,0,4,mask,banana,15731,1377,0.92873126842484
+random for images,0,4,mask,durian,15731,627,0.8937029591726229
+random for images,0,4,mask,guava,15731,451,0.8725894460109761
+random for images,0,4,mask,mango,15731,902,0.9589439465112528
+random for images,0,4,mask,papaya,15731,819,0.8803140442408433
+random for images,0,4,mask3d,all,15731,4176,0.9098088091505844
+random for images,0,4,mask3d,banana,15731,1377,0.9323636380770474
+random for images,0,4,mask3d,durian,15731,627,0.8839337261259835
+random for images,0,4,mask3d,guava,15731,451,0.8792419090056286
+random for images,0,4,mask3d,mango,15731,902,0.951219512195122
+random for images,0,4,mask3d,papaya,15731,819,0.8656057114703731
+random for images,0,4,colourmask,all,15731,4176,0.9034203257774828
+random for images,0,4,colourmask,banana,15731,1377,0.9462017279475644
+random for images,0,4,colourmask,durian,15731,627,0.9017997202021808
+random for images,0,4,colourmask,guava,15731,451,0.8933967876264128
+random for images,0,4,colourmask,mango,15731,902,0.9622232154768549
+random for images,0,4,colourmask,papaya,15731,819,0.7776644126226464
+random for images,0,4,dinov2,all,15731,4176,0.9323214779104504
+random for images,0,4,dinov2,banana,15731,1377,0.9513344628227756
+random for images,0,4,dinov2,durian,15731,627,0.9488992131303828
+random for images,0,4,dinov2,guava,15731,451,0.9156057902042436
+random for images,0,4,dinov2,mango,15731,902,0.9690223582500004
+random for images,0,4,dinov2,papaya,15731,819,0.8730405021517835
+random for images,1,4,baseline,all,15731,4176,0.9072852151417308
+random for images,1,4,baseline,banana,15731,1377,0.9411450432670676
+random for images,1,4,baseline,durian,15731,627,0.9008590162274372
+random for images,1,4,baseline,guava,15731,451,0.906510374954496
+random for images,1,4,baseline,mango,15731,902,0.9402060461846304
+random for images,1,4,baseline,papaya,15731,819,0.8192271397468435
+random for images,1,4,mask,all,15731,4176,0.915859250330697
+random for images,1,4,mask,banana,15731,1377,0.9309312199354328
+random for images,1,4,mask,durian,15731,627,0.8971915183492716
+random for images,1,4,mask,guava,15731,451,0.8725894460109761
+random for images,1,4,mask,mango,15731,902,0.9556541019955654
+random for images,1,4,mask,papaya,15731,819,0.8815529926284857
+random for images,1,4,mask3d,all,15731,4176,0.9076901490649094
+random for images,1,4,mask3d,banana,15731,1377,0.931686199923492
+random for images,1,4,mask3d,durian,15731,627,0.8971915183492716
+random for images,1,4,mask3d,guava,15731,451,0.8770599917649768
+random for images,1,4,mask3d,mango,15731,902,0.9435016996299136
+random for images,1,4,mask3d,papaya,15731,819,0.8570776544680133
+random for images,1,4,colourmask,all,15731,4176,0.906517718152418
+random for images,1,4,colourmask,banana,15731,1377,0.9381886821331724
+random for images,1,4,colourmask,durian,15731,627,0.901885858272494
+random for images,1,4,colourmask,guava,15731,451,0.9044272654028752
+random for images,1,4,colourmask,mango,15731,902,0.9633284765898154
+random for images,1,4,colourmask,papaya,15731,819,0.7897677578528643
+random for images,1,4,dinov2,all,15731,4176,0.9325780762708332
+random for images,1,4,dinov2,banana,15731,1377,0.952784922900592
+random for images,1,4,dinov2,durian,15731,627,0.9457400833461954
+random for images,1,4,dinov2,guava,15731,451,0.908964772226104
+random for images,1,4,dinov2,mango,15731,902,0.9668057442644548
+random for images,1,4,dinov2,papaya,15731,819,0.8768251253089528
+random for images,2,4,baseline,all,15731,4176,0.9113569652179856
+random for images,2,4,baseline,banana,15731,1377,0.9418557434705068
+random for images,2,4,baseline,durian,15731,627,0.9153915834199168
+random for images,2,4,baseline,guava,15731,451,0.906674934217787
+random for images,2,4,baseline,mango,15731,902,0.9446149322499092
+random for images,2,4,baseline,papaya,15731,819,0.8205015812395886
+random for images,2,4,mask,all,15731,4176,0.9139442817233168
+random for images,2,4,mask,banana,15731,1377,0.9338393790960462
+random for images,2,4,mask,durian,15731,627,0.8922352869550348
+random for images,2,4,mask,guava,15731,451,0.8771647976831604
+random for images,2,4,mask,mango,15731,902,0.9490022172949002
+random for images,2,4,mask,papaya,15731,819,0.8852135637964946
+random for images,2,4,mask3d,all,15731,4176,0.9093570940727428
+random for images,2,4,mask3d,banana,15731,1377,0.932378366745881
+random for images,2,4,mask3d,durian,15731,627,0.8953603575924876
+random for images,2,4,mask3d,guava,15731,451,0.8747693871169481
+random for images,2,4,mask3d,mango,15731,902,0.9490022172949002
+random for images,2,4,mask3d,papaya,15731,819,0.8570618773211107
+random for images,2,4,colourmask,all,15731,4176,0.902498007730197
+random for images,2,4,colourmask,banana,15731,1377,0.9396778829223404
+random for images,2,4,colourmask,durian,15731,627,0.8984886340464365
+random for images,2,4,colourmask,guava,15731,451,0.9090756260970604
+random for images,2,4,colourmask,mango,15731,902,0.9533345602949382
+random for images,2,4,colourmask,papaya,15731,819,0.7753337656729672
+random for images,3,4,baseline,all,15731,4176,0.906320468540646
+random for images,3,4,baseline,banana,15731,1377,0.938953625463546
+random for images,3,4,baseline,durian,15731,627,0.9170142451177108
+random for images,3,4,baseline,guava,15731,451,0.9066238910442496
+random for images,3,4,baseline,mango,15731,902,0.941308184888722
+random for images,3,4,baseline,papaya,15731,819,0.807055918972183
+random for images,3,4,mask,all,15731,4176,0.9149031198099647
+random for images,3,4,mask,banana,15731,1377,0.9360105563513508
+random for images,3,4,mask,durian,15731,627,0.9005651571961808
+random for images,3,4,mask,guava,15731,451,0.8748787319805971
+random for images,3,4,mask,mango,15731,902,0.9467970837259742
+random for images,3,4,mask,papaya,15731,819,0.8803343873478298
+random for images,3,4,mask3d,all,15731,4176,0.9081424763942156
+random for images,3,4,mask3d,banana,15731,1377,0.9309380081688646
+random for images,3,4,mask3d,durian,15731,627,0.9003203084886351
+random for images,3,4,mask3d,guava,15731,451,0.8657015191436362
+random for images,3,4,mask3d,mango,15731,902,0.9467849223946784
+random for images,3,4,mask3d,papaya,15731,819,0.8680138012333268
+random for images,3,4,colourmask,all,15731,4176,0.901505872344964
+random for images,3,4,colourmask,banana,15731,1377,0.938201617836966
+random for images,3,4,colourmask,durian,15731,627,0.9066704731735132
+random for images,3,4,colourmask,guava,15731,451,0.8867059701707378
+random for images,3,4,colourmask,mango,15731,902,0.9555838001113156
+random for images,3,4,colourmask,papaya,15731,819,0.788757340786861
+random for images,4,4,baseline,all,15731,4176,0.908475687046494
+random for images,4,4,baseline,banana,15731,1377,0.9411362159215594
+random for images,4,4,baseline,durian,15731,627,0.910514486635095
+random for images,4,4,baseline,guava,15731,451,0.9042529259345188
+random for images,4,4,baseline,mango,15731,902,0.945747154541421
+random for images,4,4,baseline,papaya,15731,819,0.8131433564042638
+random for images,4,4,mask,all,15731,4176,0.9139523509552916
+random for images,4,4,mask,banana,15731,1377,0.9294623784343262
+random for images,4,4,mask,durian,15731,627,0.9053390853266036
+random for images,4,4,mask,guava,15731,451,0.877264453866919
+random for images,4,4,mask,mango,15731,902,0.9534141046430816
+random for images,4,4,mask,papaya,15731,819,0.8766685799533718
+random for images,4,4,mask3d,all,15731,4176,0.9108086687418264
+random for images,4,4,mask3d,banana,15731,1377,0.9309312199354328
+random for images,4,4,mask3d,durian,15731,627,0.8989213961962038
+random for images,4,4,mask3d,guava,15731,451,0.8724754599731087
+random for images,4,4,mask3d,mango,15731,902,0.9534020413204808
+random for images,4,4,mask3d,papaya,15731,819,0.8607493919214618
+random for images,4,4,colourmask,all,15731,4176,0.9002886597975898
+random for images,4,4,colourmask,banana,15731,1377,0.9418338658698322
+random for images,4,4,colourmask,durian,15731,627,0.9034522136277724
+random for images,4,4,colourmask,guava,15731,451,0.8956425437713874
+random for images,4,4,colourmask,mango,15731,902,0.9544666327806742
+random for images,4,4,colourmask,papaya,15731,819,0.772840941110172
+related groups,0,4,baseline,all,13503,4176,0.9065715647865056
+related groups,0,4,baseline,banana,13503,1377,0.938213502653954
+related groups,0,4,baseline,durian,13503,627,0.9091711683090744
+related groups,0,4,baseline,guava,13503,451,0.888377516014658
+related groups,0,4,baseline,mango,13503,902,0.9501277768832768
+related groups,0,4,baseline,papaya,13503,819,0.8192427747328492
+related groups,0,4,mask,all,13503,4176,0.9127386388689992
+related groups,0,4,mask,banana,13503,1377,0.9323852995157396
+related groups,0,4,mask,durian,13503,627,0.901885858272494
+related groups,0,4,mask,guava,13503,451,0.8706203069935838
+related groups,0,4,mask,mango,13503,902,0.9379914553025795
+related groups,0,4,mask,papaya,13503,819,0.8888888888888888
+related groups,0,4,mask3d,all,13503,4176,0.9067343451476214
+related groups,0,4,mask3d,banana,13503,1377,0.9287848715936864
+related groups,0,4,mask3d,durian,13503,627,0.9019696473517596
+related groups,0,4,mask3d,guava,13503,451,0.8704101152656184
+related groups,0,4,mask3d,mango,13503,902,0.9479223496023604
+related groups,0,4,mask3d,papaya,13503,819,0.8509774194247222
+related groups,0,4,colourmask,all,13503,4176,0.9039101384173256
+related groups,0,4,colourmask,banana,13503,1377,0.9433093498837444
+related groups,0,4,colourmask,durian,13503,627,0.9164681086587833
+related groups,0,4,colourmask,guava,13503,451,0.8823203153166709
+related groups,0,4,colourmask,mango,13503,902,0.9523109094689156
+related groups,0,4,colourmask,papaya,13503,819,0.7887661589315093
+related groups,0,4,dinov2,all,13503,4176,0.928681619298532
+related groups,0,4,dinov2,banana,13503,1377,0.9535101309723572
+related groups,0,4,dinov2,durian,13503,627,0.9456695097427362
+related groups,0,4,dinov2,guava,13503,451,0.8952741160470395
+related groups,0,4,dinov2,mango,13503,902,0.9524522286166196
+related groups,0,4,dinov2,papaya,13503,819,0.8778510842108374
+random for groups,0,4,baseline,all,13503,4176,0.9063269227917744
+random for groups,0,4,baseline,banana,13503,1377,0.9440385178918096
+random for groups,0,4,baseline,durian,13503,627,0.9090631339935346
+random for groups,0,4,baseline,guava,13503,451,0.9109622618614246
+random for groups,0,4,baseline,mango,13503,902,0.9313802579234474
+random for groups,0,4,baseline,papaya,13503,819,0.8155710763362518
+random for groups,0,4,mask,all,13503,4176,0.9163728592195258
+random for groups,0,4,mask,banana,13503,1377,0.928760490937492
+random for groups,0,4,mask,durian,13503,627,0.9052625423360776
+random for groups,0,4,mask,guava,13503,451,0.8861906754038703
+random for groups,0,4,mask,mango,13503,902,0.957828596920522
+random for groups,0,4,mask,papaya,13503,819,0.8754523050639557
+random for groups,0,4,mask3d,all,13503,4176,0.9129909232641028
+random for groups,0,4,mask3d,banana,13503,1377,0.929477140355126
+random for groups,0,4,mask3d,durian,13503,627,0.9036960269647252
+random for groups,0,4,mask3d,guava,13503,451,0.8683382323299677
+random for groups,0,4,mask3d,mango,13503,902,0.9534020413204808
+random for groups,0,4,mask3d,papaya,13503,819,0.8668997546031437
+random for groups,0,4,colourmask,all,13503,4176,0.9043816132983956
+random for groups,0,4,colourmask,banana,13503,1377,0.9403914311925954
+random for groups,0,4,colourmask,durian,13503,627,0.8953603575924876
+random for groups,0,4,colourmask,guava,13503,451,0.9110181367828232
+random for groups,0,4,colourmask,mango,13503,902,0.9577788878858964
+random for groups,0,4,colourmask,papaya,13503,819,0.7814310057852493
+random for groups,0,4,dinov2,all,13503,4176,0.9333022004210751
+random for groups,0,4,dinov2,banana,13503,1377,0.9520573225652434
+random for groups,0,4,dinov2,durian,13503,627,0.9488992131303828
+random for groups,0,4,dinov2,guava,13503,451,0.9200848608446456
+random for groups,0,4,dinov2,mango,13503,902,0.966809669553572
+random for groups,0,4,dinov2,papaya,13503,819,0.8868765028765028
+random for groups,1,4,baseline,all,13503,4176,0.906308848008122
+random for groups,1,4,baseline,banana,13503,1377,0.9425849729019866
+random for groups,1,4,baseline,durian,13503,627,0.9186846804575336
+random for groups,1,4,baseline,guava,13503,451,0.9042529259345188
+random for groups,1,4,baseline,mango,13503,902,0.9402060461846304
+random for groups,1,4,baseline,papaya,13503,819,0.8131433564042638
+random for groups,1,4,mask,all,13503,4176,0.9151468518614256
+random for groups,1,4,mask,banana,13503,1377,0.9309312199354328
+random for groups,1,4,mask,durian,13503,627,0.8986690011666745
+random for groups,1,4,mask,guava,13503,451,0.8771647976831604
+random for groups,1,4,mask,mango,13503,902,0.9500801418913376
+random for groups,1,4,mask,papaya,13503,819,0.8888839191422216
+random for groups,1,4,mask3d,all,13503,4176,0.9100971092225956
+random for groups,1,4,mask3d,banana,13503,1377,0.9323711463339416
+random for groups,1,4,mask3d,durian,13503,627,0.9036960269647252
+random for groups,1,4,mask3d,guava,13503,451,0.8702968652282677
+random for groups,1,4,mask3d,mango,13503,902,0.9490022172949002
+random for groups,1,4,mask3d,papaya,13503,819,0.865685860831492
+random for groups,1,4,colourmask,all,13503,4176,0.9058000904760122
+random for groups,1,4,colourmask,banana,13503,1377,0.9410841202468608
+random for groups,1,4,colourmask,durian,13503,627,0.9149656190222032
+random for groups,1,4,colourmask,guava,13503,451,0.913268590767732
+random for groups,1,4,colourmask,mango,13503,902,0.9511421801224472
+random for groups,1,4,colourmask,papaya,13503,819,0.7862272609564303
+random for groups,1,4,dinov2,all,13503,4176,0.9340261624437716
+random for groups,1,4,dinov2,banana,13503,1377,0.952061876632773
+random for groups,1,4,dinov2,durian,13503,627,0.9488992131303828
+random for groups,1,4,dinov2,guava,13503,451,0.9090053823338632
+random for groups,1,4,dinov2,mango,13503,902,0.9679141566945052
+random for groups,1,4,dinov2,papaya,13503,819,0.8855747356416701
+random for groups,2,4,baseline,all,13503,4176,0.905602810900448
+random for groups,2,4,baseline,banana,13503,1377,0.9433140807875784
+random for groups,2,4,baseline,durian,13503,627,0.9105736229781698
+random for groups,2,4,baseline,guava,13503,451,0.9110181367828232
+random for groups,2,4,baseline,mango,13503,902,0.9302783930831948
+random for groups,2,4,baseline,papaya,13503,819,0.8106482688255472
+random for groups,2,4,mask,all,13503,4176,0.9115325454491106
+random for groups,2,4,mask,banana,13503,1377,0.9331089457503068
+random for groups,2,4,mask,durian,13503,627,0.8971048345689135
+random for groups,2,4,mask,guava,13503,451,0.8794477172958308
+random for groups,2,4,mask,mango,13503,902,0.946808705551482
+random for groups,2,4,mask,papaya,13503,819,0.8754445053961962
+random for groups,2,4,mask3d,all,13503,4176,0.9120028184514888
+random for groups,2,4,mask3d,banana,13503,1377,0.9302006390437986
+random for groups,2,4,mask3d,durian,13503,627,0.8954521440608546
+random for groups,2,4,mask3d,guava,13503,451,0.8770599917649768
+random for groups,2,4,mask3d,mango,13503,902,0.9511957286737046
+random for groups,2,4,mask3d,papaya,13503,819,0.871689275234565
+random for groups,2,4,colourmask,all,13503,4176,0.9010122534078427
+random for groups,2,4,colourmask,banana,13503,1377,0.942569501529898
+random for groups,2,4,colourmask,durian,13503,627,0.9032781051049864
+random for groups,2,4,colourmask,guava,13503,451,0.915467229943682
+random for groups,2,4,colourmask,mango,13503,902,0.9522862081076722
+random for groups,2,4,colourmask,papaya,13503,819,0.7643270884257499
+random for groups,3,4,baseline,all,13503,4176,0.903176519314701
+random for groups,3,4,baseline,banana,13503,1377,0.9389375636607074
+random for groups,3,4,baseline,durian,13503,627,0.9073185754434916
+random for groups,3,4,baseline,guava,13503,451,0.9108395247627996
+random for groups,3,4,baseline,mango,13503,902,0.9391039489750644
+random for groups,3,4,baseline,papaya,13503,819,0.8021972124124906
+random for groups,3,4,mask,all,13503,4176,0.9125168825517256
+random for groups,3,4,mask,banana,13503,1377,0.933845881509123
+random for groups,3,4,mask,durian,13503,627,0.8986690011666745
+random for groups,3,4,mask,guava,13503,451,0.8770599917649768
+random for groups,3,4,mask,mango,13503,902,0.9522988022517228
+random for groups,3,4,mask,papaya,13503,819,0.8705700113467103
+random for groups,3,4,mask3d,all,13503,4176,0.9100646467356236
+random for groups,3,4,mask3d,banana,13503,1377,0.9279917025239413
+random for groups,3,4,mask3d,durian,13503,627,0.900485894530216
+random for groups,3,4,mask3d,guava,13503,451,0.8702968652282677
+random for groups,3,4,mask3d,mango,13503,902,0.9500801418913376
+random for groups,3,4,mask3d,papaya,13503,819,0.8606125933387802
+random for groups,3,4,colourmask,all,13503,4176,0.8988536071311131
+random for groups,3,4,colourmask,banana,13503,1377,0.9411037387786708
+random for groups,3,4,colourmask,durian,13503,627,0.9116854208217672
+random for groups,3,4,colourmask,guava,13503,451,0.906674934217787
+random for groups,3,4,colourmask,mango,13503,902,0.946819788948392
+random for groups,3,4,colourmask,papaya,13503,819,0.7631003337927654
+random for groups,4,4,baseline,all,13503,4176,0.906094406891406
+random for groups,4,4,baseline,banana,13503,1377,0.9440514608835086
+random for groups,4,4,baseline,durian,13503,627,0.8992246864128337
+random for groups,4,4,baseline,guava,13503,451,0.9043730616157044
+random for groups,4,4,baseline,mango,13503,902,0.9446253589535948
+random for groups,4,4,baseline,papaya,13503,819,0.8058000075328746
+random for groups,4,4,mask,all,13503,4176,0.913472976865906
+random for groups,4,4,mask,banana,13503,1377,0.9309445029661838
+random for groups,4,4,mask,durian,13503,627,0.908397867197546
+random for groups,4,4,mask,guava,13503,451,0.877264453866919
+random for groups,4,4,mask,mango,13503,902,0.9567361229724928
+random for groups,4,4,mask,papaya,13503,819,0.8607348518625368
+random for groups,4,4,mask3d,all,13503,4176,0.9122620649527652
+random for groups,4,4,mask3d,banana,13503,1377,0.9272923323372904
+random for groups,4,4,mask3d,durian,13503,627,0.8972757620957067
+random for groups,4,4,mask3d,guava,13503,451,0.8879774916558661
+random for groups,4,4,mask3d,mango,13503,902,0.9555838001113156
+random for groups,4,4,mask3d,papaya,13503,819,0.8632254328305862
+random for groups,4,4,colourmask,all,13503,4176,0.9036530318184484
+random for groups,4,4,colourmask,banana,13503,1377,0.9411155648597688
+random for groups,4,4,colourmask,durian,13503,627,0.9068298135040274
+random for groups,4,4,colourmask,guava,13503,451,0.9088208261917182
+random for groups,4,4,colourmask,mango,13503,902,0.9566609268788728
+random for groups,4,4,colourmask,papaya,13503,819,0.776454792885867

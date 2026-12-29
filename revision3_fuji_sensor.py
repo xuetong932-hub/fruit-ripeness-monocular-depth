@@ -21,7 +21,7 @@ Targets
      and Spearman rho
 Feature sets: chromatic (14), achromatic (15), 3D sensor (13), 3D monocular (13), metric (4), and colour plus each.
 Paired differences: group bootstrap over frames (2,000 resamples) of the per-apple errors.
-Usage: python revision3_fuji_sensor.py <dataset folder with train/val/test>
+Usage: python revision3_fuji_sensor.py [<dataset folder with train/val/test>]   (without a folder: from the stored features)
 Output: outputs/revision3/fuji_sensor/
 """
 import glob, json, os, re, sys
@@ -63,6 +63,8 @@ def extract(root):
     cache = os.path.join(OUT, 'features.csv')
     if os.path.exists(cache):
         return pd.read_csv(cache)
+    if root is None:
+        sys.exit(__doc__)
     labels = {}
     for j in glob.glob(os.path.join(root, '**', '*_via_final.json'), recursive=True):
         d = json.load(open(j))
@@ -187,4 +189,4 @@ def main(root):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

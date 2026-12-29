@@ -31,7 +31,7 @@ python reproduce.py compare                                # compares every tabl
 - **Network training** needs a GPU and is not repeatable bit by bit. The predictions of every trained network are in `outputs/dl/`; `revision8_verify_networks.py` computes them again from the published weights.
 - **DINOv2 features and SAM masks** are stored (`outputs/extra/dinov2/`, `outputs/dl/sam/`). They can be computed again with `python extra_experiments.py dinov2` and `python dl_baselines.py sam`.
 - **Manual masks** are stored in `outputs/annotation/`. The 100 images were drawn with the earlier perceptual-hash groups (`outputs/annotation/subset.csv`), so a new draw would select other images.
-- **External data** (FruitSeg30, durian-ripeness, Fuji apples, oil palm, banana storage series) belong to others and must be downloaded from their sources. The derived tables are stored.
+- **External data** belong to others and must be downloaded from their sources, see [External data](#external-data). The derived tables are stored, and `main` repeats the statistics of the external durian test, the banana storage series and the apples from the stored features.
 
 ## Main findings
 
@@ -48,9 +48,11 @@ The models predict the labels supplied with the images, not physiological ripene
 
 ## Groups
 
-Related photographs must stay in one fold. Two images of one fruit are linked if they share at least 12 matched SIFT keypoints (and at least 20% of all matches) under one rotation, scale and shift, if their perceptual hashes are equal, if they were made from the same durian source photograph, or if they show the same banana according to the file names of BananaID. Connected images form a group.
+Related photographs should stay in one fold. Two images of one fruit are linked if they share at least 12 matched SIFT keypoints (and at least 20% of all matches) under one rotation, scale and shift, if their perceptual hashes are equal, if they were made from the same durian source photograph, or if they show the same banana according to the file names of BananaID. Connected images form a group.
 
 An earlier version of this repository (up to commit `af32570`) grouped images by perceptual hash alone (dHash distance of at most 6). This left 78% of the cleaned images with a related photograph in another fold, so its folds and scores should not be used. `outputs/revision8/threshold.csv` shows how the groups depend on the matching limit; 3 million comparisons between different fruits gave no match at a limit of 10 or more.
+
+**The groups are not complete.** A second matching with more sensitive settings (`revision8_residual.py match`, CPU, about one hour) compared every durian, guava, mango and papaya image with its five most similar images in other folds. It found a photograph of the same fruit or scene for 3,760 of the 20,862 cleaned images (18%; half of the mangoes). The pairs are listed in `outputs/revision8/residual/`; pairs with 12 or more agreeing matches count. After the related training images had been removed, the pooled scores of the random forests differed by less than 0.3 points from a control in which as many random images were removed (models for single fruits: by at most 1.2 points). The networks were not trained again; on the 17,102 images without such a match, their mean scores differed by less than 0.3 points from those on all images. If you build your own split, keep these pairs together as well.
 
 To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D): `python revision8_allpairs.py durian guava mango papaya control --images downloads --folds outputs/folds.csv --out outputs/revision8/allpairs`.
 
@@ -63,9 +65,11 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Tables I, IV; label conflicts; groups | `groups` | `revision8_tables.py conflicts`, `revision8_groups.py` | `folds.csv`, `extra/leakage/label_conflict_images.csv`, `revision8/` |
 | Fig. 1, Fig. 2 | – | `revision4_fig1.py`, `make_figures.py --pick durian=306.jpg --pick mango=1515.jpg --pick papaya=1768.jpg --out outputs/revision2/figures/fig2_examples.png` | – |
 | Table III, threshold checks (IV-A) | `main` | `revision2_cleaned_robustness.py masksens`, `revision2_threshold_tuning.py` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
+| Related images that the groups miss (IV-B, S7m–S7p) | `main`, `networks` | `revision8_residual.py match` (optional), `related`, `purge`, `networks` | `revision8/residual/` |
 | Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
 | Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
-| Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`; `revision2_banana_days.py <folder of the banana series>` | `revision2/labelbias/`, `revision2/banana_days/` |
+| Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
+| Detail in the depth maps (IV-E) | – | `revision2_experiments.py highres`, then `revision2_highres_nocap.py`; `revision3_palm_depth.py` (PyTorch) | `revision2/highres_nocap/`, `revision3/palm_depth/` |
 | Checks of the statistics (IV-F) | `main` | `revision2_plan_checks.py`, `revision2_cleaned_robustness.py tuned depthsize` | `revision2/plan_checks/`, `revision2/cleaned_extra/` |
 | Fig. 7 | `networks` | `revision2_fig7.py`, `revision5_checks.py groups` | `revision2/leakclean/dl_leakage_like_for_like.csv`, `revision5/groups.csv` |
 | Table IX, Figs. 8–9 | `main`, `networks` | `revision2_pooled.py`, `revision2_pooled_dl.py`; figures: `revision2_dl_figures.py --cache <cache> comparison per_fruit`; CPU time: `revision2_latency.py` | `revision2/cleaned/pooled_hc.csv`, `revision2/dl_clean/`, `revision2/latency/` |
@@ -73,7 +77,7 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Masks and background (IV-I) | `main` | `external_mask_validation.py`, `revision2_experiments.py annotol bgclean`, `revision4_audit.py background`, `revision4_sam_fix.py` | `extra/external_masks/`, `revision2/annotol/`, `revision2/bgclean/`, `revision4/` |
 | Fig. 10, attention (IV-J) | `attention` | `cam_mask_analysis.py`, `cam_clean_stats.py`, `cam_plan_checks.py`, `revision5_checks.py cam` | `revision2/cam_clean/`, `revision4/cam_*.csv`, `revision5/cam_*.csv` |
 | Table X | `main`, `networks` | `revision2_experiments.py lofo`, `revision2_lofo_dl.py`, `revision5_checks.py lofo`, `revision8_lofo_seeds.py` | `revision2/lofo/`, `revision5/lofo.csv`, `revision8/lofo_seeds.csv` |
-| Held-out collection, external durian test (IV-K) | `main` | `extra_experiments.py loso`; `revision6_durian.py feats <zip>`, then `external` | `extra/loso/`, `revision6/` |
+| Held-out collection, external durian test (IV-K) | `main` | `extra_experiments.py loso`; `revision6_durian.py external` | `extra/loso/`, `revision6/` |
 | Table XI | `main` | `revision2_plan_checks.py rescore` | `revision2/plan_checks/rescore_rf.csv`, `dl/` |
 | Remaining opposite labels (V-F, S7i) | `networks` | `revision8_residual_conflicts.py` | `revision8/residual_conflicts.csv` |
 
@@ -111,9 +115,19 @@ The images come from these public collections. Their licences apply, so please c
 
 The class mappings are described in the paper (Section III-A) and on each Kaggle page.
 
-For the external durian test, download [durian-soure-ripeness](https://www.kaggle.com/datasets/ntmduyn/durian-soure-ripeness), a copy of the Roboflow project [durian-ripeness v3](https://universe.roboflow.com/new-workspace-7qbtz/durian-ripeness-pe5jb) (CC BY 4.0). `outputs/revision6/external_index.csv` lists the images that were used.
+## External data
 
-For the external mask validation, download [FruitSeg30](https://doi.org/10.17632/vkht8pfsp3) (Shamrat et al., *Data in Brief* 56, 2024). Place its Banana, Guava and Mango_* classes in `outputs/external/fruitseg30/<class>/{Images,Mask}`.
+Five checks use images of other authors. The commands below repeat them from the original files; they need PyTorch and transformers (see `requirements-exact.txt`), and the models are downloaded on first use.
+
+| Check in the paper | Data | Command |
+|---|---|---|
+| Banana storage series (IV-E) | [banana_ripening_dataset_day0_to_day7](https://data.mendeley.com/datasets/d5tczj7fs7/2) | `python revision2_banana_days.py <folder with Banana_ID_xxx/Day_k.jpg>` |
+| Depth sensor, apples (IV-E, S13b) | [Fuji-Ripeness-and-Size](https://www.kaggle.com/datasets/zhukeyi1/fuji-ripeness-and-size-dataset), RealSense part | `python revision3_fuji_sensor.py <folder with train/val/test>` |
+| Depth sensor, oil palm (IV-E, S13) | [oilpalm-ffb-dataset](https://doi.org/10.6084/m9.figshare.28574489), folder `ffb-localization` | `python revision3_palm_depth.py <ffb-localization folder>` with the environment variable `STRIDE=4` |
+| Manual masks (IV-I, S1) | [FruitSeg30](https://doi.org/10.17632/vkht8pfsp3): the Banana, Guava and Mango_* classes in `outputs/external/fruitseg30/<class>/{Images,Mask}` | `python external_mask_validation.py` |
+| External durian test (IV-K, S15) | [durian-soure-ripeness](https://www.kaggle.com/datasets/ntmduyn/durian-soure-ripeness), a copy of the Roboflow project [durian-ripeness v3](https://universe.roboflow.com/new-workspace-7qbtz/durian-ripeness-pe5jb) (CC BY 4.0); the images used are listed in `outputs/revision6/external_index.csv` | `python revision6_durian.py feats <zip>`, then `python revision6_durian.py external` |
+
+The first two scripts reuse a stored `features.csv` in their output folder; delete it to start from the images.
 
 ## Networks
 
