@@ -154,6 +154,10 @@ def key(d):
     return d.sort_values(t + i, kind='stable').reset_index(drop=True) if t + i else d
 
 
+# scores of the first version of the paper, on its earlier folds; "features" writes these files again with the current folds (see README)
+RECORDS = [f'extra/sammask/{f}.csv' for f in ('best_f1_by_region', 'per_fold', 'rf_f1_by_region', 'summary')] + ['revision2/masksens/per_fold.csv', 'revision2/masksens/rf_f1.csv']
+
+
 def compare(a):
     rows = []
     for f in sorted(glob.glob(os.path.join(REF, '**', '*.csv*'), recursive=True)):
@@ -161,10 +165,14 @@ def compare(a):
         if not os.path.isfile(g):
             rows.append({**r, 'status': 'not recomputed'}); continue
         fresh = os.path.getmtime(g) > START_TIME()
+        if r['file'] in RECORDS:
+            rows.append({**r, 'status': 'record of the first version (not compared)', 'recomputed': fresh}); continue
         x, y = pd.read_csv(f, low_memory=False), pd.read_csv(g, low_memory=False)
         if x.shape != y.shape or list(x.columns) != list(y.columns):
             rows.append({**r, 'status': 'DIFFERENT SHAPE', 'recomputed': fresh}); continue
         x, y = key(x), key(y); dif, txt = 0.0, 0
+        if 'prob' in x.columns:                                # predictions per image: how many decisions change?
+            r['changed_decisions'] = f"{int(((x['prob'] >= .5) != (y['prob'] >= .5)).sum())} of {len(x)}"
         for c in x.columns:
             if 'second' in c or c in ('sec_per_image', 'pred_ms_per_image', 'device'):
                 continue                                       # run times
@@ -182,7 +190,7 @@ def compare(a):
     print(f'{len(d)} published tables, {len(new)} recomputed here:'); print(new.status.value_counts().to_string())
     bad = new[~new.status.isin(['identical'])]
     if len(bad):
-        print(bad.to_string(index=False))
+        print(bad.fillna('').to_string(index=False))
     print('full list: reproduce_report.csv')
 
 
