@@ -1,0 +1,15 @@
+features,model,mean,std,images
+HC,Random Forest,0.875251,0.022038,932
+HC,SVM,0.862303,0.028674,932
+mask (Base),Random Forest,0.870485,0.026058,932
+mask (Base),SVM,0.868174,0.019109,932
+mask (Large),Random Forest,0.873067,0.023218,932
+mask (Large),SVM,0.867747,0.019397,932
+mask (Small),Random Forest,0.87305,0.027152,932
+mask (Small),SVM,0.864088,0.023074,932
+mask+3D (Base),Random Forest,0.877778,0.02638,932
+mask+3D (Base),SVM,0.872908,0.021992,932
+mask+3D (Large),Random Forest,0.873498,0.026486,932
+mask+3D (Large),SVM,0.870336,0.019637,932
+mask+3D (Small),Random Forest,0.877362,0.022057,932
+mask+3D (Small),SVM,0.87095,0.023934,932

@@ -1,0 +1,61 @@
+method,fruit,n,ece
+ConvNeXt-Tiny,banana,6880,0.031042
+ConvNeXt-Tiny,durian,3039,0.046028
+ConvNeXt-Tiny,guava,2202,0.036973
+ConvNeXt-Tiny,mango,4629,0.050058
+ConvNeXt-Tiny,papaya,4112,0.047867
+EfficientNet-B0,banana,6880,0.037367
+EfficientNet-B0,durian,3039,0.045199
+EfficientNet-B0,guava,2202,0.056202
+EfficientNet-B0,mango,4629,0.058396
+EfficientNet-B0,papaya,4112,0.066387
+YOLO26s-cls,banana,6880,0.027212
+YOLO26s-cls,durian,3039,0.033436
+YOLO26s-cls,guava,2202,0.026466
+YOLO26s-cls,mango,4629,0.032038
+YOLO26s-cls,papaya,4112,0.008773
+"EfficientNet-B0, early fusion",banana,6880,0.036423
+"EfficientNet-B0, early fusion",durian,3039,0.044446
+"EfficientNet-B0, early fusion",guava,2202,0.06407
+"EfficientNet-B0, early fusion",mango,4629,0.058025
+"EfficientNet-B0, early fusion",papaya,4112,0.057299
+"EfficientNet-B0, late fusion",banana,6880,0.031971
+"EfficientNet-B0, late fusion",durian,3039,0.037631
+"EfficientNet-B0, late fusion",guava,2202,0.044707
+"EfficientNet-B0, late fusion",mango,4629,0.042672
+"EfficientNet-B0, late fusion",papaya,4112,0.054277
+"EfficientNet-B0, cross-attention",banana,6880,0.038246
+"EfficientNet-B0, cross-attention",durian,3039,0.043866
+"EfficientNet-B0, cross-attention",guava,2202,0.057694
+"EfficientNet-B0, cross-attention",mango,4629,0.050826
+"EfficientNet-B0, cross-attention",papaya,4112,0.049686
+DINOv2 + SVM,banana,6880,0.022668
+DINOv2 + SVM,durian,3039,0.025413
+DINOv2 + SVM,guava,2202,0.024555
+DINOv2 + SVM,mango,4629,0.025988
+DINOv2 + SVM,papaya,4112,0.024771
+HC + SAM mask + RF,banana,6880,0.027759
+HC + SAM mask + RF,durian,3039,0.064465
+HC + SAM mask + RF,guava,2202,0.049051
+HC + SAM mask + RF,mango,4629,0.032504
+HC + SAM mask + RF,papaya,4112,0.04412
+HC + greyscale mask + RF,banana,6880,0.032746
+HC + greyscale mask + RF,durian,3039,0.0867
+HC + greyscale mask + RF,guava,2202,0.055109
+HC + greyscale mask + RF,mango,4629,0.058911
+HC + greyscale mask + RF,papaya,4112,0.04704
+HC + depth mask + RF,banana,6880,0.030618
+HC + depth mask + RF,durian,3039,0.070971
+HC + depth mask + RF,guava,2202,0.049133
+HC + depth mask + RF,mango,4629,0.049516
+HC + depth mask + RF,papaya,4112,0.057471
+HC + RF,banana,6880,0.035203
+HC + RF,durian,3039,0.072958
+HC + RF,guava,2202,0.049074
+HC + RF,mango,4629,0.041335
+HC + RF,papaya,4112,0.04964
+HC + depth mask + 3D + RF,banana,6880,0.035901
+HC + depth mask + 3D + RF,durian,3039,0.069128
+HC + depth mask + 3D + RF,guava,2202,0.052661
+HC + depth mask + 3D + RF,mango,4629,0.043683
+HC + depth mask + 3D + RF,papaya,4112,0.066099

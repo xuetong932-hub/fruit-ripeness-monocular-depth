@@ -1,0 +1,181 @@
+bin,n,mean_prob,frac_unripe,method
+0,8640,0.049114,0.01412,ConvNeXt-Tiny
+1,1308,0.088665,0.082569,ConvNeXt-Tiny
+2,262,0.161679,0.20229,ConvNeXt-Tiny
+3,154,0.230973,0.253247,ConvNeXt-Tiny
+4,116,0.294772,0.293103,ConvNeXt-Tiny
+5,102,0.365626,0.392157,ConvNeXt-Tiny
+6,95,0.432127,0.452632,ConvNeXt-Tiny
+7,100,0.501148,0.49,ConvNeXt-Tiny
+8,88,0.569248,0.465909,ConvNeXt-Tiny
+9,86,0.63585,0.534884,ConvNeXt-Tiny
+10,99,0.702206,0.59596,ConvNeXt-Tiny
+11,129,0.76716,0.682171,ConvNeXt-Tiny
+12,225,0.836687,0.764444,ConvNeXt-Tiny
+13,651,0.91045,0.864823,ConvNeXt-Tiny
+14,8807,0.951551,0.992052,ConvNeXt-Tiny
+0,6459,0.042709,0.007741,EfficientNet-B0
+1,2648,0.090674,0.02719,EfficientNet-B0
+2,646,0.162385,0.092879,EfficientNet-B0
+3,376,0.231121,0.183511,EfficientNet-B0
+4,221,0.300321,0.248869,EfficientNet-B0
+5,181,0.366172,0.325967,EfficientNet-B0
+6,190,0.431043,0.415789,EfficientNet-B0
+7,134,0.501218,0.619403,EfficientNet-B0
+8,163,0.567332,0.490798,EfficientNet-B0
+9,166,0.634298,0.608434,EfficientNet-B0
+10,192,0.701441,0.786458,EfficientNet-B0
+11,281,0.76987,0.871886,EfficientNet-B0
+12,488,0.838619,0.920082,EfficientNet-B0
+13,2203,0.911196,0.976396,EfficientNet-B0
+14,6514,0.956505,0.996316,EfficientNet-B0
+0,9795,0.003584,0.021235,YOLO26s-cls
+1,273,0.096391,0.142857,YOLO26s-cls
+2,189,0.164793,0.349206,YOLO26s-cls
+3,128,0.229728,0.328125,YOLO26s-cls
+4,104,0.298225,0.461538,YOLO26s-cls
+5,89,0.37211,0.505618,YOLO26s-cls
+6,91,0.435648,0.527473,YOLO26s-cls
+7,110,0.499521,0.454545,YOLO26s-cls
+8,88,0.566568,0.590909,YOLO26s-cls
+9,101,0.63586,0.594059,YOLO26s-cls
+10,135,0.702281,0.62963,YOLO26s-cls
+11,138,0.77093,0.666667,YOLO26s-cls
+12,204,0.83699,0.705882,YOLO26s-cls
+13,299,0.899488,0.73913,YOLO26s-cls
+14,9118,0.997181,0.986401,YOLO26s-cls
+0,6257,0.041162,0.007192,"EfficientNet-B0, early fusion"
+1,2552,0.091056,0.032132,"EfficientNet-B0, early fusion"
+2,772,0.162465,0.11399,"EfficientNet-B0, early fusion"
+3,386,0.232611,0.19171,"EfficientNet-B0, early fusion"
+4,292,0.298408,0.277397,"EfficientNet-B0, early fusion"
+5,263,0.364801,0.395437,"EfficientNet-B0, early fusion"
+6,222,0.43309,0.495495,"EfficientNet-B0, early fusion"
+7,186,0.497931,0.564516,"EfficientNet-B0, early fusion"
+8,178,0.565921,0.589888,"EfficientNet-B0, early fusion"
+9,191,0.635835,0.701571,"EfficientNet-B0, early fusion"
+10,228,0.703177,0.70614,"EfficientNet-B0, early fusion"
+11,286,0.768121,0.786713,"EfficientNet-B0, early fusion"
+12,532,0.837068,0.87782,"EfficientNet-B0, early fusion"
+13,2074,0.910753,0.969142,"EfficientNet-B0, early fusion"
+14,6443,0.957325,0.993792,"EfficientNet-B0, early fusion"
+0,8624,0.047952,0.014958,"EfficientNet-B0, late fusion"
+1,1432,0.084836,0.068436,"EfficientNet-B0, late fusion"
+2,255,0.162675,0.219608,"EfficientNet-B0, late fusion"
+3,151,0.229369,0.350993,"EfficientNet-B0, late fusion"
+4,135,0.295502,0.340741,"EfficientNet-B0, late fusion"
+5,91,0.363991,0.472527,"EfficientNet-B0, late fusion"
+6,88,0.436801,0.488636,"EfficientNet-B0, late fusion"
+7,108,0.500492,0.555556,"EfficientNet-B0, late fusion"
+8,69,0.567319,0.521739,"EfficientNet-B0, late fusion"
+9,80,0.632925,0.7,"EfficientNet-B0, late fusion"
+10,113,0.702052,0.761062,"EfficientNet-B0, late fusion"
+11,119,0.76853,0.781513,"EfficientNet-B0, late fusion"
+12,224,0.837188,0.857143,"EfficientNet-B0, late fusion"
+13,1299,0.916264,0.926867,"EfficientNet-B0, late fusion"
+14,8074,0.949364,0.990711,"EfficientNet-B0, late fusion"
+0,9263,0.0499,0.008852,"EfficientNet-B0, cross-attention"
+1,871,0.086691,0.128588,"EfficientNet-B0, cross-attention"
+2,216,0.163048,0.25,"EfficientNet-B0, cross-attention"
+3,145,0.231471,0.386207,"EfficientNet-B0, cross-attention"
+4,101,0.297024,0.415842,"EfficientNet-B0, cross-attention"
+5,68,0.367505,0.470588,"EfficientNet-B0, cross-attention"
+6,75,0.437976,0.546667,"EfficientNet-B0, cross-attention"
+7,72,0.498212,0.444444,"EfficientNet-B0, cross-attention"
+8,58,0.568364,0.465517,"EfficientNet-B0, cross-attention"
+9,94,0.632319,0.648936,"EfficientNet-B0, cross-attention"
+10,94,0.702763,0.585106,"EfficientNet-B0, cross-attention"
+11,130,0.768986,0.784615,"EfficientNet-B0, cross-attention"
+12,203,0.838616,0.827586,"EfficientNet-B0, cross-attention"
+13,878,0.913927,0.925968,"EfficientNet-B0, cross-attention"
+14,8594,0.948457,0.99104,"EfficientNet-B0, cross-attention"
+0,8742,0.012383,0.02345,DINOv2 + SVM
+1,767,0.094933,0.151239,DINOv2 + SVM
+2,432,0.163854,0.166667,DINOv2 + SVM
+3,254,0.233183,0.267717,DINOv2 + SVM
+4,217,0.295817,0.345622,DINOv2 + SVM
+5,192,0.3647,0.401042,DINOv2 + SVM
+6,195,0.432339,0.487179,DINOv2 + SVM
+7,147,0.49603,0.442177,DINOv2 + SVM
+8,161,0.565847,0.614907,DINOv2 + SVM
+9,186,0.636709,0.650538,DINOv2 + SVM
+10,197,0.699821,0.695431,DINOv2 + SVM
+11,242,0.76875,0.77686,DINOv2 + SVM
+12,317,0.835933,0.804416,DINOv2 + SVM
+13,614,0.904048,0.874593,DINOv2 + SVM
+14,8199,0.991136,0.985974,DINOv2 + SVM
+0,6298,0.021958,0.006828,HC + SAM mask + RF
+1,1866,0.09523,0.041265,HC + SAM mask + RF
+2,808,0.163552,0.091584,HC + SAM mask + RF
+3,635,0.227291,0.184252,HC + SAM mask + RF
+4,449,0.299087,0.296214,HC + SAM mask + RF
+5,362,0.365359,0.400552,HC + SAM mask + RF
+6,299,0.429431,0.474916,HC + SAM mask + RF
+7,342,0.498187,0.602339,HC + SAM mask + RF
+8,299,0.565151,0.622074,HC + SAM mask + RF
+9,361,0.629391,0.759003,HC + SAM mask + RF
+10,482,0.701577,0.744813,HC + SAM mask + RF
+11,457,0.766652,0.833698,HC + SAM mask + RF
+12,677,0.833486,0.909897,HC + SAM mask + RF
+13,1212,0.903804,0.964521,HC + SAM mask + RF
+14,6315,0.986614,0.993191,HC + SAM mask + RF
+0,4834,0.024638,0.006413,HC + greyscale mask + RF
+1,2137,0.09613,0.046795,HC + greyscale mask + RF
+2,1074,0.164088,0.114525,HC + greyscale mask + RF
+3,914,0.229486,0.16849,HC + greyscale mask + RF
+4,680,0.299059,0.298529,HC + greyscale mask + RF
+5,543,0.366004,0.355433,HC + greyscale mask + RF
+6,604,0.429321,0.374172,HC + greyscale mask + RF
+7,551,0.499564,0.520871,HC + greyscale mask + RF
+8,468,0.565085,0.662393,HC + greyscale mask + RF
+9,548,0.629142,0.718978,HC + greyscale mask + RF
+10,672,0.699628,0.821429,HC + greyscale mask + RF
+11,592,0.76451,0.869932,HC + greyscale mask + RF
+12,798,0.831178,0.923559,HC + greyscale mask + RF
+13,1185,0.903705,0.966245,HC + greyscale mask + RF
+14,5262,0.985901,0.992778,HC + greyscale mask + RF
+0,5518,0.023016,0.007974,HC + depth mask + RF
+1,1870,0.095882,0.039037,HC + depth mask + RF
+2,955,0.162681,0.094241,HC + depth mask + RF
+3,778,0.227802,0.158098,HC + depth mask + RF
+4,581,0.300052,0.251291,HC + depth mask + RF
+5,516,0.364981,0.325581,HC + depth mask + RF
+6,495,0.429434,0.452525,HC + depth mask + RF
+7,435,0.500115,0.574713,HC + depth mask + RF
+8,420,0.565262,0.661905,HC + depth mask + RF
+9,493,0.630284,0.768763,HC + depth mask + RF
+10,513,0.701481,0.764133,HC + depth mask + RF
+11,521,0.766987,0.854127,HC + depth mask + RF
+12,869,0.832877,0.899885,HC + depth mask + RF
+13,1359,0.902664,0.955114,HC + depth mask + RF
+14,5539,0.985324,0.99332,HC + depth mask + RF
+0,5259,0.022778,0.008747,HC + RF
+1,2033,0.096493,0.050172,HC + RF
+2,1040,0.162308,0.092308,HC + RF
+3,755,0.228,0.14702,HC + RF
+4,532,0.298083,0.278195,HC + RF
+5,412,0.36318,0.317961,HC + RF
+6,522,0.430268,0.39272,HC + RF
+7,479,0.500355,0.480167,HC + RF
+8,418,0.564952,0.588517,HC + RF
+9,553,0.631935,0.667269,HC + RF
+10,659,0.702003,0.764795,HC + RF
+11,689,0.764862,0.86357,HC + RF
+12,934,0.831039,0.942184,HC + RF
+13,1341,0.903028,0.977629,HC + RF
+14,5236,0.985571,0.996944,HC + RF
+0,5181,0.024885,0.004825,HC + depth mask + 3D + RF
+1,1986,0.096269,0.038771,HC + depth mask + 3D + RF
+2,1052,0.162994,0.076046,HC + depth mask + 3D + RF
+3,831,0.227846,0.160048,HC + depth mask + 3D + RF
+4,659,0.299666,0.274659,HC + depth mask + 3D + RF
+5,521,0.365144,0.355086,HC + depth mask + 3D + RF
+6,523,0.429025,0.424474,HC + depth mask + 3D + RF
+7,437,0.500458,0.549199,HC + depth mask + 3D + RF
+8,395,0.564177,0.625316,HC + depth mask + 3D + RF
+9,487,0.629199,0.702259,HC + depth mask + 3D + RF
+10,618,0.700647,0.841424,HC + depth mask + 3D + RF
+11,574,0.766411,0.855401,HC + depth mask + 3D + RF
+12,917,0.831538,0.91385,HC + depth mask + 3D + RF
+13,1406,0.902959,0.969417,HC + depth mask + 3D + RF
+14,5275,0.984574,0.995261,HC + depth mask + 3D + RF

@@ -1,0 +1,49 @@
+fold,images,n,unripe_share,training,features,predicted_unripe,f1
+1,all,4149,0.478911,all,baseline,0.481562,0.913964
+1,all,4149,0.478911,all,colourmask,0.468065,0.916799
+1,all,4149,0.478911,all,mask,0.472403,0.92309
+1,all,4149,0.478911,all,mask3d,0.472644,0.917063
+1,all,4149,0.478911,random groups,baseline,0.483466,0.90541
+1,all,4149,0.478911,random groups,colourmask,0.477031,0.90864
+1,all,4149,0.478911,random groups,mask,0.477971,0.920241
+1,all,4149,0.478911,random groups,mask3d,0.477079,0.920504
+1,all,4149,0.478911,random images,baseline,0.470571,0.912664
+1,all,4149,0.478911,random images,colourmask,0.465799,0.913651
+1,all,4149,0.478911,random images,mask,0.469655,0.921679
+1,all,4149,0.478911,random images,mask3d,0.467872,0.921236
+1,all,4149,0.478911,related groups,baseline,0.524705,0.858256
+1,all,4149,0.478911,related groups,colourmask,0.479152,0.902869
+1,all,4149,0.478911,related groups,mask,0.477223,0.922144
+1,all,4149,0.478911,related groups,mask3d,0.476018,0.924309
+1,all but the largest group,3378,0.509177,all,baseline,0.496152,0.921261
+1,all but the largest group,3378,0.509177,all,colourmask,0.491415,0.91652
+1,all but the largest group,3378,0.509177,all,mask,0.491415,0.928361
+1,all but the largest group,3378,0.509177,all,mask3d,0.488751,0.922732
+1,all but the largest group,3378,0.509177,random groups,baseline,0.495115,0.917144
+1,all but the largest group,3378,0.509177,random groups,colourmask,0.493931,0.918446
+1,all but the largest group,3378,0.509177,random groups,mask,0.493843,0.929251
+1,all but the largest group,3378,0.509177,random groups,mask3d,0.495086,0.927357
+1,all but the largest group,3378,0.509177,random images,baseline,0.489402,0.914621
+1,all but the largest group,3378,0.509177,random images,colourmask,0.487981,0.915685
+1,all but the largest group,3378,0.509177,random images,mask,0.488277,0.926757
+1,all but the largest group,3378,0.509177,random images,mask3d,0.487211,0.925808
+1,all but the largest group,3378,0.509177,related groups,baseline,0.492895,0.913265
+1,all but the largest group,3378,0.509177,related groups,colourmask,0.490527,0.920959
+1,all but the largest group,3378,0.509177,related groups,mask,0.492007,0.931914
+1,all but the largest group,3378,0.509177,related groups,mask3d,0.495263,0.931621
+1,largest group,771,0.346304,all,baseline,0.417639,0.884076
+1,largest group,771,0.346304,all,colourmask,0.365759,0.918787
+1,largest group,771,0.346304,all,mask,0.389105,0.901346
+1,largest group,771,0.346304,all,mask3d,0.402075,0.89396
+1,largest group,771,0.346304,random groups,baseline,0.432425,0.856784
+1,largest group,771,0.346304,random groups,colourmask,0.402983,0.867718
+1,largest group,771,0.346304,random groups,mask,0.408431,0.882739
+1,largest group,771,0.346304,random groups,mask3d,0.398184,0.892103
+1,largest group,771,0.346304,random images,baseline,0.388067,0.905434
+1,largest group,771,0.346304,random images,colourmask,0.368612,0.905735
+1,largest group,771,0.346304,random images,mask,0.388067,0.900811
+1,largest group,771,0.346304,random images,mask3d,0.383139,0.902489
+1,largest group,771,0.346304,related groups,baseline,0.664073,0.616118
+1,largest group,771,0.346304,related groups,colourmask,0.429313,0.827065
+1,largest group,771,0.346304,related groups,mask,0.412451,0.881421
+1,largest group,771,0.346304,related groups,mask3d,0.391699,0.893722

@@ -126,7 +126,8 @@ def main_(a):
     run([['tuned', 'revision2_cleaned_robustness.py', 'tuned', a.jobs], ['pooled', 'revision2_pooled.py'], ['rescore', pc, 'rescore'], ['stats', 'revision4_audit.py', 'stats'], ['tables', 'revision8_tables.py', 'astar', 'depthfreq', 'tuned'],
          ['durian', 'revision5_checks.py', 'durian'], ['durian_eye', 'revision6_durian.py', 'eye'],
          ['durian_external', 'revision6_durian.py', 'external'], ['banana_days', 'revision2_banana_days.py'], ['fuji', 'revision3_fuji_sensor.py'],
-         ['sam_fix', 'revision4_sam_fix.py'], ['related', 'revision8_residual.py', 'related'], ['purge', 'revision8_residual.py', 'purge', a.jobs]], a)
+         ['sam_fix', 'revision4_sam_fix.py'], ['related', 'revision8_residual.py', 'related'], ['purge', 'revision8_residual.py', 'purge', a.jobs],
+         ['whole_groups', 'revision9_checks.py', 'groups', *j]], a)
 
 
 def networks(a):
@@ -134,7 +135,8 @@ def networks(a):
          ['fig7', 'revision2_fig7.py'], ['fusion', 'revision4_audit.py', 'fusion'], ['fusion_lofo_groups', 'revision5_checks.py', 'fusion', 'lofo', 'groups']], a)
     run([['lofo_tables', 'revision8_tables.py', 'lofo'], ['lofo_drop_one', 'revision2_plan_checks.py', 'lofo'],
          ['lofo_seeds', 'revision8_lofo_seeds.py'], ['residual', 'revision8_residual_conflicts.py'], ['seeds_scores', 'revision2_seeds_analysis.py', '--no-cam'],
-         ['related_networks', 'revision8_residual.py', 'networks'], ['retrained_networks', 'revision8_residual.py', 'retrained']], a)
+         ['related_networks', 'revision8_residual.py', 'networks'], ['retrained_networks', 'revision8_residual.py', 'retrained'],
+         ['one_photo_two_fruits', 'revision9_checks.py', 'pair', 'pair_control', 'crossfruit', '--jobs', a.jobs], ['supplement', 'revision9_supplement.py']], a)
 
 
 def attention(a):

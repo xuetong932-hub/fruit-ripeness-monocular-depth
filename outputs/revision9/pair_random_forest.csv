@@ -1,0 +1,6 @@
+features,f1 all images,f1 without the pair,change_points
+baseline,0.914738,0.915315,0.057704
+mask,0.917496,0.915229,-0.226738
+mask3d,0.916,0.917177,0.117623
+colourmask,0.907191,0.904081,-0.310947
+dinov2,0.938625,0.938619,-0.000638

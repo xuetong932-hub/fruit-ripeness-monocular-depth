@@ -59,9 +59,9 @@ def table(suffix='_clean', out='dl_leakage_like_for_like.csv'):
 
 
 def figure(t):
-    rf = pd.read_csv(os.path.join(R2, 'cleaned_extra', 'threshold', 'threshold_sensitivity.csv'))
-    rf_r = float(rf.loc[rf.threshold == 'random split', 'f1_mean'].iloc[0])
-    rf_g = float(rf.loc[rf.threshold.astype(str) == '6', 'f1_mean'].iloc[0])
+    rf = pd.read_csv(os.path.join(OUT, 'per_fold.csv'))          # random forest, baseline features, final groups (as in Fig. 3)
+    rf = rf[rf.fruit == 'all'].groupby('split').f1_score.mean()
+    rf_r, rf_g = rf['random'], rf['grouped']
     a0 = t.iloc[0]
     rows = [('HC + RF', rf_g, rf_r, 'hc'), ('EfficientNet-B0', a0.grouped_split, a0.random_split, 'cnn')]
     fig, (a, b) = plt.subplots(1, 2, figsize=(SINGLE, 1.8), gridspec_kw={'width_ratios': [1.1, 1], 'wspace': 0.75})

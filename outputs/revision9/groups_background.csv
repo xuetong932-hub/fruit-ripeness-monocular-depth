@@ -1,0 +1,49 @@
+label,green_table,n,training,features,predicted_unripe,mango_training_images_ripe_green,mango_training_images_unripe_green
+ripe,False,237,all,baseline,0.029536,152.0,18.0
+ripe,False,237,all,colourmask,0.021097,152.0,18.0
+ripe,False,237,all,mask,0.075949,152.0,18.0
+ripe,False,237,all,mask3d,0.092827,152.0,18.0
+ripe,False,237,random groups,baseline,0.036287,,
+ripe,False,237,random groups,colourmask,0.023629,,
+ripe,False,237,random groups,mask,0.086076,,
+ripe,False,237,random groups,mask3d,0.063291,,
+ripe,False,237,random images,baseline,0.024473,104.2,8.4
+ripe,False,237,random images,colourmask,0.021941,104.2,8.4
+ripe,False,237,random images,mask,0.070042,104.2,8.4
+ripe,False,237,random images,mask3d,0.050633,104.2,8.4
+ripe,False,237,related groups,baseline,0.012658,68.0,0.0
+ripe,False,237,related groups,colourmask,0.021097,68.0,0.0
+ripe,False,237,related groups,mask,0.067511,68.0,0.0
+ripe,False,237,related groups,mask3d,0.046414,68.0,0.0
+ripe,True,267,all,baseline,0.247191,152.0,18.0
+ripe,True,267,all,colourmask,0.127341,152.0,18.0
+ripe,True,267,all,mask,0.138577,152.0,18.0
+ripe,True,267,all,mask3d,0.153558,152.0,18.0
+ripe,True,267,random groups,baseline,0.302996,,
+ripe,True,267,random groups,colourmask,0.254682,,
+ripe,True,267,random groups,mask,0.185393,,
+ripe,True,267,random groups,mask3d,0.176779,,
+ripe,True,267,random images,baseline,0.176779,104.2,8.4
+ripe,True,267,random images,colourmask,0.149813,104.2,8.4
+ripe,True,267,random images,mask,0.143071,104.2,8.4
+ripe,True,267,random images,mask3d,0.150562,104.2,8.4
+ripe,True,267,related groups,baseline,1.0,68.0,0.0
+ripe,True,267,related groups,colourmask,0.355805,68.0,0.0
+ripe,True,267,related groups,mask,0.209738,68.0,0.0
+ripe,True,267,related groups,mask3d,0.179775,68.0,0.0
+unripe,False,267,all,baseline,0.932584,152.0,18.0
+unripe,False,267,all,colourmask,0.910112,152.0,18.0
+unripe,False,267,all,mask,0.917603,152.0,18.0
+unripe,False,267,all,mask3d,0.925094,152.0,18.0
+unripe,False,267,random groups,baseline,0.913483,,
+unripe,False,267,random groups,colourmask,0.888015,,
+unripe,False,267,random groups,mask,0.917603,,
+unripe,False,267,random groups,mask3d,0.916854,,
+unripe,False,267,random images,baseline,0.922097,104.2,8.4
+unripe,False,267,random images,colourmask,0.895131,104.2,8.4
+unripe,False,267,random images,mask,0.915356,104.2,8.4
+unripe,False,267,random images,mask3d,0.910861,104.2,8.4
+unripe,False,267,related groups,baseline,0.906367,68.0,0.0
+unripe,False,267,related groups,colourmask,0.865169,68.0,0.0
+unripe,False,267,related groups,mask,0.921348,68.0,0.0
+unripe,False,267,related groups,mask3d,0.910112,68.0,0.0

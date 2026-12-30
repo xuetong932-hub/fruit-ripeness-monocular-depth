@@ -1,0 +1,9 @@
+features,held_out,f1 all images,f1 without the pair,change_points
+baseline,mango,0.827005,0.826675,-0.033037
+baseline,papaya,0.470422,0.483473,1.305126
+colourmask,mango,0.850583,0.847858,-0.272517
+colourmask,papaya,0.539563,0.538245,-0.131821
+mask,mango,0.887653,0.885146,-0.250684
+mask,papaya,0.666572,0.675256,0.868322
+mask3d,mango,0.881441,0.893087,1.164635
+mask3d,papaya,0.685193,0.687299,0.210668
