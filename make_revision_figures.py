@@ -378,12 +378,12 @@ def fig_masks(cache):
     sam = load_sam_masks(len(folds))
     d = np.load(os.path.join(EXTRA, 'sammask', 'sam_features.npz'), allow_pickle=False)
     iou = d['iou']
-    agree = pd.read_csv(os.path.join(EXTRA, 'sammask', 'mask_agreement.csv')).set_index('fruit')
+    clean = ~folds['path'].isin(pd.read_csv(os.path.join(EXTRA, 'leakage', 'label_conflict_images.csv'))['path']).values
     fig, axes = plt.subplots(4, 5, figsize=(DOUBLE, 5.95), gridspec_kw={'hspace': 0.06, 'wspace': 0.04})
     rows = ['RGB', 'Depth map', 'Depth mask', 'SAM 2.1 mask']
     for c, f in enumerate(FRUITS):
-        idx = np.flatnonzero((folds['fruit'].values == f) & np.isfinite(iou))
-        med = agree.loc[f, 'iou_median']
+        idx = np.flatnonzero((folds['fruit'].values == f) & clean & np.isfinite(iou))
+        med = np.median(iou[idx])
         i = int(idx[np.argmin(np.abs(iou[idx] - med))])  # the image whose IoU is closest to the fruit median
         img = np.asarray(rgb[i])
         dep = np.asarray(depth[i], np.float32) / 255

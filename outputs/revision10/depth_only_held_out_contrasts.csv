@@ -1,0 +1,5 @@
+a,b,diff_points,ci95_lo,ci95_hi
+depth alone,HC,17.56259,15.21827,19.749593
+depth alone,HC + colour mask,2.412804,0.465408,4.164567
+depth alone,HC + depth mask,-0.040982,-1.199636,1.045218
+depth alone,HC + SAM mask,0.729482,-0.855736,2.378751

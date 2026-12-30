@@ -1,0 +1,17 @@
+labels,fruit,mode,f1_score,auc_score,f1_durian_part
+"published labels, all durian images",durian,baseline,0.813221,0.906183,0.814331
+"published labels, all durian images",durian,colourmask,0.80571,0.897269,0.806359
+"published labels, all durian images",durian,mask,0.794714,0.893956,0.795599
+"published labels, all durian images",durian,mask3d,0.799528,0.899841,0.799407
+"published labels, same images",durian,baseline,0.823598,0.919491,0.825152
+"published labels, same images",durian,colourmask,0.822801,0.914558,0.823617
+"published labels, same images",durian,mask,0.826419,0.91787,0.827064
+"published labels, same images",durian,mask3d,0.827614,0.920625,0.828412
+source labels,all,baseline,0.912835,0.973418,0.894879
+source labels,all,colourmask,0.905386,0.968086,0.880851
+source labels,all,mask,0.921316,0.9751,0.91451
+source labels,all,mask3d,0.920044,0.975665,0.917254
+source labels,durian,baseline,0.887811,0.965621,0.887851
+source labels,durian,colourmask,0.891176,0.962755,0.891748
+source labels,durian,mask,0.908086,0.971021,0.907159
+source labels,durian,mask3d,0.909534,0.970837,0.910337

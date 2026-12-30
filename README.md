@@ -66,10 +66,14 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 |---|---|---|---|
 | Tables I, IV; label conflicts; groups | `groups` | `revision8_tables.py conflicts`, `revision8_groups.py` | `folds.csv`, `extra/leakage/label_conflict_images.csv`, `revision8/` |
 | Fig. 1, Fig. 2 | – | `revision4_fig1.py`, `make_figures.py --pick durian=306.jpg --pick mango=1515.jpg --pick papaya=1768.jpg --out outputs/revision2/figures/fig2_examples.png` | – |
-| Table III, threshold checks (IV-A) | `main` | `revision2_cleaned_robustness.py masksens`, `revision2_threshold_tuning.py` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
+| Table III; mask from depth alone (IV-F, S8c–S8e) | `features`, `main` | `revision10_checks.py depth_features`, `depth_only`, `masks` | `revision10/depth_only_*` |
+| Threshold checks (IV-A, S8a–S8b, S11n–S11p) | `main` | `revision2_cleaned_robustness.py masksens`, `revision2_threshold_tuning.py` | `revision2/cleaned_extra/masksens/`, `revision2/thrtune/` |
 | Whole related groups left out; one photograph under two fruits (IV-B, S7s–S7u) | `main`, `networks` | `revision9_checks.py groups`, `pair`, `pair_control`, `crossfruit` (optional, needs the images) | `revision9/` |
+| Fig. S1 | – | `make_revision_figures.py --cache <cache> masks` | – |
 | Supplementary Sections S1–S6 | `main`, `networks` | `external_mask_validation.py`, `revision2_cleaned_robustness.py depthsize`, `extra_experiments.py loso`, `revision9_supplement.py` | `annotation/`, `extra/external_masks/`, `extra/loso/`, `revision9/` |
 | Related images that the groups miss (IV-B, S7m–S7r) | `main`, `networks` | `revision8_residual.py match` (optional), `related`, `purge`, `networks`, `droplists`, `retrained` | `revision8/residual/` |
+| Test images without a related photograph (IV-B, S7v–S7x) | `main` | `revision10_checks.py unrelated` | `revision10/unrelated_*.csv` |
+| Durian images with the labels of their source (IV-F, IV-L, S15e–S15f) | `main` | `revision10_checks.py source_labels` | `revision10/source_labels_*.csv` |
 | Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
 | Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
 | Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
@@ -162,14 +166,14 @@ Their predictions are in `outputs/revision8/residual/networks_retrained_predicti
 | `reproduce.py` | Runs the analysis and compares the results with the published tables |
 | `app.py`, `depth_utils.py` | Feature extraction (29 colour/texture/shape + 13 depth features), classifiers, foreground masks |
 | `data_preparation/` | `generate_depth.py` (depth maps), `assemble_from_kaggle.py` (folder layout) |
-| `revision8_*.py`, `revision9_*.py` | Matching of photographs, groups and folds, checks of the split, verification of the networks, held-out seeds, tables and figures of the supplement |
+| `revision8_*.py` to `revision10_*.py` | Matching of photographs, groups and folds, checks of the split, the mask and the durian labels, verification of the networks, held-out seeds, tables and figures of the supplement |
 | `extra_experiments.py`, `revision2_*.py` to `revision6_*.py` | Experiments and figures, see the table above |
 | `dl_baselines.py` | Fine-tuned networks and zero-shot Grounding DINO + SAM 2.1 masks |
 | `mask_annotation.py` | Browser annotation tool and scoring against our manual papaya and durian masks (`outputs/annotation/`) |
 | `UI.py`, `test.py` | Tkinter GUI with 3D view, and a test script for saved models |
 | `outputs/` | All result tables of the paper |
 
-Some results belong to the first version of the paper and are kept as a record; they are not used in the current version: `outputs/ablation*/`, `outputs/revision2/masksens/`, `lofo_bootstrap.csv` and `lofo_cnn.csv` in `outputs/extra/loso/`, the folders `background`, `calibration`, `cam`, `comparison`, `sammask` and `tuned` in `outputs/extra/`, the score tables in `outputs/extra/dinov2/`, the tables on random splits and re-scoring in `outputs/extra/leakage/`, and the output of `aggregate_results.py`, `calibration_analysis.py` and `make_revision_figures.py`. Their cross-validated scores are based on the earlier hash groups, and no conclusion of the paper rests on them.
+Some results belong to the first version of the paper and are kept as a record; they are not used in the current version: `outputs/ablation*/`, `outputs/revision2/masksens/`, `lofo_bootstrap.csv` and `lofo_cnn.csv` in `outputs/extra/loso/`, the folders `background`, `calibration`, `cam`, `comparison`, `sammask` and `tuned` in `outputs/extra/`, the score tables in `outputs/extra/dinov2/`, the tables on random splits and re-scoring in `outputs/extra/leakage/`, and the output of `aggregate_results.py`, `calibration_analysis.py` and `make_revision_figures.py` (except Fig. S1). Their cross-validated scores are based on the earlier hash groups, and no conclusion of the paper rests on them.
 
 ## Licence
 

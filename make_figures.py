@@ -1,5 +1,5 @@
 """
-Paper figure: one row per fruit, "Image | Depth | Mask | 3D surface"
+Paper figure: one row per fruit, "Image | Depth | Region from depth alone | Final mask | 3D surface"
 
     python make_figures.py                     # first image with a depth map per fruit (ripe)
     python make_figures.py --ripeness unripe
@@ -20,6 +20,7 @@ from skimage import io
 
 from app import FruitRipenessDetection
 from depth_utils import DEFAULT_DATA_FOLDER, DEFAULT_DEPTH_FOLDER, depth_path_for, load_depth, to_rgb
+from revision10_checks import near_region
 
 
 def main():
@@ -52,15 +53,16 @@ def main():
         print("No depth maps found. Run python data_preparation/generate_depth.py first.")
         return
 
-    fig = plt.figure(figsize=(13, 3.2 * len(rows)))
+    fig = plt.figure(figsize=(16, 3.2 * len(rows)))
     n = 80
     for r, (fruit, path, depth) in enumerate(rows):
         img, depth_s, mask = detector.compute_mask(to_rgb(io.imread(path)), depth)
-        panels = [(img, None, f"{fruit} ({args.ripeness})"), (depth_s, "inferno", "Depth"), (mask, "gray", "Mask")]
+        panels = [(img, None, f"{fruit} ({args.ripeness})"), (depth_s, "inferno", "Relative depth"),
+                  (near_region(img, depth_s)[0], "gray", "Depth alone"), (mask, "gray", "Final mask")]
         for c, (data, cmap, title) in enumerate(panels):
-            ax = fig.add_subplot(len(rows), 4, r * 4 + c + 1)
+            ax = fig.add_subplot(len(rows), 5, r * 5 + c + 1)
             ax.imshow(data, cmap=cmap)
-            ax.set_title(title if r == 0 or c == 0 else "", fontsize=11)
+            ax.set_title(title if r == 0 or c == 0 else "", fontsize=14)
             ax.axis("off")
 
         img_s = cv2.resize(img, (n, n), interpolation=cv2.INTER_AREA) / 255.0
@@ -69,14 +71,14 @@ def main():
         lo, hi = np.percentile(z[m], [2, 98])
         z = np.clip((z - lo) / max(hi - lo, 1e-6), 0, 1)
         yy, xx = np.mgrid[0:n, 0:n]
-        ax = fig.add_subplot(len(rows), 4, r * 4 + 4, projection="3d")
+        ax = fig.add_subplot(len(rows), 5, r * 5 + 5, projection="3d")
         ax.plot_surface(xx, -yy, z * n * 0.4, facecolors=np.dstack([img_s, m.astype(float)]),
                         rstride=1, cstride=1, linewidth=0, antialiased=False, shade=False)
-        ax.set_box_aspect((1, 1, 0.4))
-        ax.view_init(elev=35, azim=-70)
+        ax.set_box_aspect((1, 1, 0.4), zoom=1.3)
+        ax.view_init(elev=60, azim=-70)
         ax.set_axis_off()
         if r == 0:
-            ax.set_title("3D surface", fontsize=11)
+            ax.set_title("3D surface", fontsize=14)
 
     plt.tight_layout()
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

@@ -85,6 +85,7 @@ def features(a):
     run([['sam_features', 'extra_experiments.py', 'sammask', '--jobs', a.jobs], ['colourmask', 'revision2_experiments.py', 'colourmask', '--jobs', a.jobs],
          ['bg_features', 'revision2_experiments.py', 'bgclean', '--jobs', a.jobs],
          ['masksens_features', 'revision2_experiments.py', 'masksens', '--jobs', a.jobs], ['thr_features', 'revision2_threshold_tuning.py', 'feats', '--jobs', a.jobs]], a)
+    run([['depth_only_features', 'revision10_checks.py', 'depth_features', '--jobs', a.jobs]], a)      # uses the SAM masks and the depth maps
 
 
 def groups(a):
@@ -111,7 +112,7 @@ def run(jobs, a, stop=True):
 
 def main_(a):
     j = ['--jobs', a.jobs]
-    if not all(glob.glob(os.path.join(OUT, *f)) for f in (('feature_cache', 'mask3d_all_*.npz'), ('extra', 'sammask', 'sam_features.npz'), ('revision2', 'thrtune', 'thr_features.npz'))):
+    if not all(glob.glob(os.path.join(OUT, *f)) for f in (('feature_cache', 'mask3d_all_*.npz'), ('extra', 'sammask', 'sam_features.npz'), ('revision2', 'thrtune', 'thr_features.npz'), ('revision10', 'depth_only_features.npz'))):
         print('no features in outputs/ yet: computing them first', flush=True)
         features(a)
     r2, ex_, pc = 'revision2_experiments.py', 'extra_experiments.py', 'revision2_plan_checks.py'
@@ -127,7 +128,8 @@ def main_(a):
          ['durian', 'revision5_checks.py', 'durian'], ['durian_eye', 'revision6_durian.py', 'eye'],
          ['durian_external', 'revision6_durian.py', 'external'], ['banana_days', 'revision2_banana_days.py'], ['fuji', 'revision3_fuji_sensor.py'],
          ['sam_fix', 'revision4_sam_fix.py'], ['related', 'revision8_residual.py', 'related'], ['purge', 'revision8_residual.py', 'purge', a.jobs],
-         ['whole_groups', 'revision9_checks.py', 'groups', *j]], a)
+         ['whole_groups', 'revision9_checks.py', 'groups', *j], ['depth_only', 'revision10_checks.py', 'depth_only', 'masks', *j],
+         ['source_labels', 'revision10_checks.py', 'source_labels', *j], ['unrelated', 'revision10_checks.py', 'unrelated', *j]], a)
 
 
 def networks(a):

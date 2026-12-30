@@ -1,0 +1,17 @@
+labels,fruit,a,b,f1_a,f1_b,diff_points,ci90_lo,ci90_hi,positive,p,p_tost
+"published labels, all durian images",durian,mask,baseline,0.794714,0.813221,-1.85078,-3.528994,-0.172566,3,0.071341,0.802828
+"published labels, all durian images",durian,colourmask,baseline,0.80571,0.813221,-0.751104,-1.852303,0.350095,8,0.254693,0.351194
+"published labels, all durian images",durian,mask,colourmask,0.794714,0.80571,-1.099676,-2.889494,0.690142,9,0.303647,0.537558
+"published labels, all durian images",durian,mask3d,mask,0.799528,0.794714,0.481448,-0.410222,1.373118,20,0.3648,0.16484
+"published labels, same images",durian,mask,baseline,0.826419,0.823598,0.282088,-1.01732,1.581496,14,0.713587,0.176976
+"published labels, same images",durian,colourmask,baseline,0.822801,0.823598,-0.07968,-1.350714,1.191354,14,0.915479,0.113699
+"published labels, same images",durian,mask,colourmask,0.826419,0.822801,0.361768,-1.326879,2.050415,13,0.71718,0.262002
+"published labels, same images",durian,mask3d,mask,0.827614,0.826419,0.119556,-0.788136,1.027248,14,0.823617,0.055011
+source labels,all,mask,baseline,0.921316,0.912835,0.848104,0.108264,1.587944,21,0.061553,0.364229
+source labels,all,colourmask,baseline,0.905386,0.912835,-0.744912,-1.63281,0.142986,5,0.164089,0.31376
+source labels,all,mask,colourmask,0.921316,0.905386,1.593016,0.805116,2.380916,25,0.002038,0.894936
+source labels,all,mask3d,mask,0.920044,0.921316,-0.127164,-0.450828,0.1965,9,0.507885,5.5e-05
+source labels,durian,mask,baseline,0.908086,0.887811,2.027508,0.395414,3.659602,21,0.044044,0.85393
+source labels,durian,colourmask,baseline,0.891176,0.887811,0.33648,-0.817331,1.490291,13,0.622367,0.167496
+source labels,durian,mask,colourmask,0.908086,0.891176,1.691028,-0.3005,3.682556,19,0.159249,0.720849
+source labels,durian,mask3d,mask,0.909534,0.908086,0.14484,-0.641798,0.931478,14,0.755472,0.037599

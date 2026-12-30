@@ -1,0 +1,7 @@
+fruit,images,changed_by_step3,fallback_depth_only,fallback_mask,median_area_depth_only,median_area_mask,median_iou_sam_depth_only,median_iou_sam_mask,median_iou_sam_mask_all_images,manual_n,median_iou_manual_depth_only,median_iou_manual_mask
+all,20862,0.175439,0.038827,0.03945,0.3449,0.3263,0.9563,0.9476,0.9397,99,0.609213,0.585032
+banana,6880,0.021076,0.108721,0.109884,0.1012,0.1006,0.9629,0.9606,0.957,0,,
+durian,3039,0.384666,0.000329,0.000987,0.3401,0.2873,0.9107,0.8548,0.797,49,0.615375,0.58013
+guava,2202,0.407811,0.0,0.0,0.7191,0.6737,0.8242,0.8986,0.8986,0,,
+mango,4629,0.143444,0.0,0.000648,0.372,0.3625,0.9838,0.9819,0.9817,0,,
+papaya,4112,0.190661,0.014835,0.014835,0.4714,0.4305,0.6661,0.6566,0.6081,50,0.607028,0.621925

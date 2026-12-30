@@ -199,7 +199,8 @@ mcache = {}
 def mask56(path):
     if path not in mcache:
         m = masks[mpos[path]]
-        mcache[path] = None if m.all() else cv2.resize(m.astype(np.uint8), (56, 56), interpolation=cv2.INTER_NEAREST).astype(bool)
+        m = cv2.resize(m.astype(np.uint8), (56, 56), interpolation=cv2.INTER_NEAREST).astype(bool)
+        mcache[path] = None if m.all() else m  # a mask that covers the whole map says nothing about attention
     return mcache[path]
 
 
@@ -226,6 +227,7 @@ if cam_rows:
     cdf['fruit'] = folds.loc[cdf['path'], 'fruit'].values
     cdf.to_csv(os.path.join(OUT, 'cam_per_image.csv.gz'), index=False)
     out = []
+    rng = np.random.default_rng(42)
     for target in ('true', 'predicted'):
         for v in ['RGB-D early', 'RGB-D late', 'RGB-D x-attn', 'Depth only']:
             for s in SEEDS:
