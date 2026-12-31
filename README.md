@@ -74,6 +74,7 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Related images that the groups miss (IV-B, S7m–S7r) | `main`, `networks` | `revision8_residual.py match` (optional), `related`, `purge`, `networks`, `droplists`, `retrained` | `revision8/residual/` |
 | Test images without a related photograph (IV-B, S7v–S7x) | `main` | `revision10_checks.py unrelated` | `revision10/unrelated_*.csv` |
 | Durian images with the labels of their source (IV-F, IV-L, S15e–S15f) | `main` | `revision10_checks.py source_labels` | `revision10/source_labels_*.csv` |
+| Published and source labels on identical durian images and folds (IV-F, IV-L, S15e, S15g, S15h) | `main` | `revision11_checks.py fit tables` | `revision11/same_images_*.csv` |
 | Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
 | Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
 | Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
@@ -166,7 +167,7 @@ Their predictions are in `outputs/revision8/residual/networks_retrained_predicti
 | `reproduce.py` | Runs the analysis and compares the results with the published tables |
 | `app.py`, `depth_utils.py` | Feature extraction (29 colour/texture/shape + 13 depth features), classifiers, foreground masks |
 | `data_preparation/` | `generate_depth.py` (depth maps), `assemble_from_kaggle.py` (folder layout) |
-| `revision8_*.py` to `revision10_*.py` | Matching of photographs, groups and folds, checks of the split, the mask and the durian labels, verification of the networks, held-out seeds, tables and figures of the supplement |
+| `revision8_*.py` to `revision11_*.py` | Matching of photographs, groups and folds, checks of the split, the mask and the durian labels, verification of the networks, held-out seeds, tables and figures of the supplement |
 | `extra_experiments.py`, `revision2_*.py` to `revision6_*.py` | Experiments and figures, see the table above |
 | `dl_baselines.py` | Fine-tuned networks and zero-shot Grounding DINO + SAM 2.1 masks |
 | `mask_annotation.py` | Browser annotation tool and scoring against our manual papaya and durian masks (`outputs/annotation/`) |

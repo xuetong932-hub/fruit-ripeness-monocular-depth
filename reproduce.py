@@ -129,7 +129,8 @@ def main_(a):
          ['durian_external', 'revision6_durian.py', 'external'], ['banana_days', 'revision2_banana_days.py'], ['fuji', 'revision3_fuji_sensor.py'],
          ['sam_fix', 'revision4_sam_fix.py'], ['related', 'revision8_residual.py', 'related'], ['purge', 'revision8_residual.py', 'purge', a.jobs],
          ['whole_groups', 'revision9_checks.py', 'groups', *j], ['depth_only', 'revision10_checks.py', 'depth_only', 'masks', *j],
-         ['source_labels', 'revision10_checks.py', 'source_labels', *j], ['unrelated', 'revision10_checks.py', 'unrelated', *j]], a)
+         ['source_labels', 'revision10_checks.py', 'source_labels', *j], ['unrelated', 'revision10_checks.py', 'unrelated', *j],
+         ['same_images', 'revision11_checks.py', 'fit', 'tables', *j]], a)
 
 
 def networks(a):
