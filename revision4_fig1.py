@@ -3,7 +3,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 plt.rcParams['font.family'] = 'Times New Roman'
-fig, ax = plt.subplots(figsize=(7.16, 3.75)); ax.set_xlim(0, 100); ax.set_ylim(0, 54); ax.axis('off')
+fig, ax = plt.subplots(figsize=(7.16, 2.7)); ax.set_xlim(0, 100); ax.set_ylim(0, 54); ax.axis('off')
 G, O, B, N, R = '#EDEDED', '#FBE9D8', '#DCE7F5', '#E8EDF7', '#E2F0DF'
 def box(x, y, w, h, t, c, fs=8):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=0.9', fc=c, ec='#444444', lw=1)); ax.text(x + w / 2, y + h / 2, t, ha='center', va='center', fontsize=fs, linespacing=1.15)

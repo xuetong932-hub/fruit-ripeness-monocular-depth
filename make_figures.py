@@ -53,17 +53,18 @@ def main():
         print("No depth maps found. Run python data_preparation/generate_depth.py first.")
         return
 
-    fig = plt.figure(figsize=(16, 3.2 * len(rows)))
+    # column width of the journal: square panels of 0.56 inch, row names on the left, column names on top
+    s, left, top, gap = 0.56, 0.2, 0.17, 0.03
+    W, H = left + 5 * (s + gap), top + len(rows) * (s + gap)
+    fig = plt.figure(figsize=(W, H)); box = lambda r, c, k=0.0: [(left + c * (s + gap) - k) / W, 1 - (top + r * (s + gap) + s + k) / H, (s + 2 * k) / W, (s + 2 * k) / H]
     n = 80
     for r, (fruit, path, depth) in enumerate(rows):
         img, depth_s, mask = detector.compute_mask(to_rgb(io.imread(path)), depth)
-        panels = [(img, None, f"{fruit} ({args.ripeness})"), (depth_s, "inferno", "Relative depth"),
-                  (near_region(img, depth_s)[0], "gray", "Depth alone"), (mask, "gray", "Final mask")]
+        panels = [(img, None, "Image"), (depth_s, "inferno", "Depth"), (near_region(img, depth_s)[0], "gray", "Depth alone"), (mask, "gray", "Final mask")]
         for c, (data, cmap, title) in enumerate(panels):
-            ax = fig.add_subplot(len(rows), 5, r * 5 + c + 1)
-            ax.imshow(data, cmap=cmap)
-            ax.set_title(title if r == 0 or c == 0 else "", fontsize=14)
-            ax.axis("off")
+            ax = fig.add_axes(box(r, c)); ax.imshow(data, cmap=cmap); ax.axis("off")
+            if r == 0: ax.set_title(title, fontsize=6.5, pad=2.5)
+            if c == 0: ax.text(-0.07, 0.5, fruit.capitalize(), transform=ax.transAxes, rotation=90, ha="right", va="center", fontsize=6.5)
 
         img_s = cv2.resize(img, (n, n), interpolation=cv2.INTER_AREA) / 255.0
         z = cv2.resize(depth_s, (n, n), interpolation=cv2.INTER_AREA)
@@ -71,18 +72,16 @@ def main():
         lo, hi = np.percentile(z[m], [2, 98])
         z = np.clip((z - lo) / max(hi - lo, 1e-6), 0, 1)
         yy, xx = np.mgrid[0:n, 0:n]
-        ax = fig.add_subplot(len(rows), 5, r * 5 + 5, projection="3d")
+        ax = fig.add_axes(box(r, 4, 0.02), projection="3d"); ax.patch.set_alpha(0)
         ax.plot_surface(xx, -yy, z * n * 0.4, facecolors=np.dstack([img_s, m.astype(float)]),
                         rstride=1, cstride=1, linewidth=0, antialiased=False, shade=False)
-        ax.set_box_aspect((1, 1, 0.4), zoom=1.3)
+        ax.set_box_aspect((1, 1, 0.4), zoom=1.5)
         ax.view_init(elev=60, azim=-70)
         ax.set_axis_off()
-        if r == 0:
-            ax.set_title("3D surface", fontsize=14)
+        if r == 0: fig.text((left + 4 * (s + gap) + s / 2) / W, 1 - (top - 0.012) / H, "3D surface", fontsize=6.5, ha="center", va="bottom")
 
-    plt.tight_layout()
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    plt.savefig(args.out, dpi=300, bbox_inches="tight")
+    plt.savefig(args.out, dpi=600)
     print(f"Saved {args.out}")
 
 

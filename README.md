@@ -85,7 +85,7 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Tables V–VIII, Figs. 4–6, Table S11y | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
 | Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
 | Detail in the depth maps (IV-E) | – | `revision2_experiments.py highres`, then `revision2_highres_nocap.py`; `revision3_palm_depth.py` (PyTorch) | `revision2/highres_nocap/`, `revision3/palm_depth/` |
-| Checks of the statistics (IV-F) | `main` | `revision2_plan_checks.py`, `revision2_cleaned_robustness.py tuned depthsize` | `revision2/plan_checks/`, `revision2/cleaned_extra/` |
+| Checks of the statistics (IV-F), Table S11ab | `main` | `revision2_plan_checks.py`, `revision2_cleaned_robustness.py tuned depthsize` | `revision2/plan_checks/`, `revision2/cleaned_extra/` |
 | Fig. 7 | `networks` | `revision2_fig7.py`, `revision5_checks.py groups` | `revision2/leakclean/dl_leakage_like_for_like.csv`, `revision5/groups.csv` |
 | Table IX, Figs. 8–9 | `main`, `networks` | `revision2_pooled.py`, `revision2_pooled_dl.py`; figures: `revision2_dl_figures.py --cache <cache> comparison per_fruit`; CPU time: `revision2_latency.py` | `revision2/cleaned/pooled_hc.csv`, `revision2/dl_clean/`, `revision2/latency/` |
 | Seeds and fusion (IV-H) | `networks`, `attention` | `revision2_seeds_analysis.py`, `revision4_audit.py fusion`, `revision5_checks.py fusion`, `revision3_recipe.py` | `revision2/seeds/`, `revision5/fusion.csv`, `revision3/recipe/` |

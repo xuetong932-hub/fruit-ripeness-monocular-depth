@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 import make_revision_figures as mrf
-from make_revision_figures import COLORS, DOUBLE, INK
+from make_revision_figures import COLORS, DOUBLE, INK, SINGLE
 
 R2 = os.path.join('outputs', 'revision2')
 OUT = os.path.join(R2, 'figures')
@@ -39,14 +39,14 @@ def finish(ax):
 def fig3():
     t = pd.read_csv(os.path.join(R2, 'leakclean', 'per_fold.csv'))
     g = t.groupby(['fruit', 'split'])['f1_score'].agg(['mean', 'std']).unstack('split').loc[SUBSETS]
-    fig, ax = plt.subplots(figsize=(DOUBLE, 2.5))
+    fig, ax = plt.subplots(figsize=(SINGLE, 1.85))
     x = np.arange(len(SUBSETS))
     w = 0.36
     kw = dict(capsize=2.2, error_kw=dict(elinewidth=0.7, capthick=0.7, ecolor=INK))
     ax.bar(x - w / 2 - 0.01, g[('mean', 'random')], w, yerr=g[('std', 'random')], color='#D3D3D3',
-           label='Random 5-fold (ignores near-duplicates)', **kw)
+           label='Random split', **kw)
     ax.bar(x + w / 2 + 0.01, g[('mean', 'grouped')], w, yerr=g[('std', 'grouped')], color=COLORS['cnn'],
-           label='Grouped 5-fold (near-duplicates in the same fold)', **kw)
+           label='Grouped split', **kw)
     for xi, f in zip(x, SUBSETS):
         r = g.loc[f]
         top = max(r[('mean', 'random')] + r[('std', 'random')], r[('mean', 'grouped')] + r[('std', 'grouped')])
@@ -64,17 +64,17 @@ def fig4():
     s = pd.read_csv(os.path.join(R2, 'cleaned', 'per_fold.csv'))
     s = s[(s['data'] == 'cleaned') & (s['model'] == 'Random Forest')]
     g = s.groupby(['mode', 'fruit'])['f1_score'].agg(['mean', 'std'])
-    fig, ax = plt.subplots(figsize=(DOUBLE, 2.35))
+    fig, ax = plt.subplots(figsize=(SINGLE, 1.8))
     x = np.arange(len(SUBSETS))
     w = 0.2
     for k, mode in enumerate(MODES):
         r = g.loc[mode].loc[SUBSETS]
         ax.bar(x + (k - 1.5) * (w + 0.01), r['mean'], w, yerr=r['std'], color=MODE_COL[mode], label=MODE_LABEL[mode],
-               capsize=1.8, error_kw=dict(elinewidth=0.6, capthick=0.6, ecolor=INK))
+               capsize=1.1, error_kw=dict(elinewidth=0.5, capthick=0.5, ecolor=INK))
     ax.set_xticks(x, [f.capitalize() for f in SUBSETS])
     ax.set_ylabel('Weighted F1 (random forest)')
-    ax.set_ylim(0.80, 1.03)
-    ax.legend(loc='upper left', ncol=4, handlelength=1.2, borderaxespad=0.2, fontsize=6.5)
+    ax.set_ylim(0.78, 1.0)
+    ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.2, borderaxespad=0.2, fontsize=7, labelspacing=0.3)
     finish(ax)
     mrf.save(fig, 'fig4_ablation')
 
@@ -111,12 +111,12 @@ def fig5():
 def fig6():
     an = pd.read_csv(os.path.join(R2, 'leakclean', 'anova.csv'))
     a = an[an['subset'] == 'all'].sort_values('rank').head(25)
-    fig, ax = plt.subplots(figsize=(DOUBLE, 2.55))
+    fig, ax = plt.subplots(figsize=(SINGLE, 1.55))
     ax.bar(range(25), a['F'], width=0.72, color=[COLORS['rgbd'] if d else COLORS['dino'] for d in a['is_3d']])
     ax.set_yscale('log')
-    ax.set_xticks(range(25), a['feature'], rotation=60, ha='right', rotation_mode='anchor', fontsize=6.5)
+    ax.set_xticks(range(25), a['feature'], rotation=90, fontsize=6.5)
     ax.set_xlim(-0.6, 24.6)
-    ax.set_ylabel('ANOVA F-value (log scale)')
+    ax.set_ylabel('F-value (log scale)')
     ax.legend(handles=[mpl.patches.Patch(color=COLORS['dino'], label='Colour / texture / shape'),
                        mpl.patches.Patch(color=COLORS['rgbd'], label='3D geometric')],
               loc='upper right', handlelength=1.2)
