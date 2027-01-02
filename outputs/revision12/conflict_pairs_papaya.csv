@@ -1,0 +1,7 @@
+fruit,ripe,unripe,hash_distance,grey_difference
+papaya,ripe papaya/1575.jpg,unripe papaya/1912.jpg,2,6.715
+papaya,ripe papaya/718.jpg,unripe papaya/1173.jpg,3,4.853
+papaya,ripe papaya/718.jpg,unripe papaya/1175.jpg,2,5.926
+papaya,ripe papaya/718.jpg,unripe papaya/1218.jpg,2,3.073
+papaya,ripe papaya/718.jpg,unripe papaya/1219.jpg,0,0.0
+papaya,ripe papaya/732.jpg,unripe papaya/1195.jpg,8,7.906

@@ -20,6 +20,8 @@ outputs/**/*.npz
 !outputs/extra/dinov2/dinov2_small_features.npz
 !outputs/extra/depthsize/measures_*.npz
 !outputs/revision6/external_features.npz
+!outputs/revision12/depth518_features.npz
+!outputs/revision12/held_out_seeds_decisions.npz
 !outputs/revision8/allpairs/*.npz
 outputs_published/
 reproduce_logs/

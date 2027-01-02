@@ -1,0 +1,25 @@
+fruit,images,mode,f1_score,auc_score
+all,all,baseline,0.916604,0.975197
+all,all,colourmask,0.907051,0.969694
+all,all,mask,0.917593,0.974564
+all,all,mask3d,0.917206,0.975192
+all,without 166,baseline,0.917592,0.97595
+all,without 166,colourmask,0.908026,0.970442
+all,without 166,mask,0.917975,0.975167
+all,without 166,mask3d,0.918445,0.975586
+durian,all,baseline,0.907201,0.96968
+durian,all,colourmask,0.897888,0.963709
+durian,all,mask,0.889262,0.962244
+durian,all,mask3d,0.889993,0.965197
+durian,without 166,baseline,0.910398,0.969441
+durian,without 166,colourmask,0.899557,0.963848
+durian,without 166,mask,0.885121,0.961568
+durian,without 166,mask3d,0.892017,0.966238
+papaya,all,baseline,0.895727,0.95932
+papaya,all,colourmask,0.847759,0.934498
+papaya,all,mask,0.922401,0.978955
+papaya,all,mask3d,0.920012,0.980761
+papaya,without 166,baseline,0.903519,0.962849
+papaya,without 166,colourmask,0.856026,0.939038
+papaya,without 166,mask,0.924825,0.981466
+papaya,without 166,mask3d,0.924522,0.983231

@@ -1,0 +1,11 @@
+fruit,ripe,unripe,hash_distance,grey_difference
+mango,ripe mango/1193.jpg,unripe mango/2453.jpg,0,2.71
+mango,ripe mango/1193.jpg,unripe mango/649.jpg,1,1.667
+mango,ripe mango/1232.jpg,unripe mango/1506.jpg,2,2.698
+mango,ripe mango/1464.jpg,unripe mango/1.jpg,1,3.595
+mango,ripe mango/1702.jpg,unripe mango/537.jpg,5,4.397
+mango,ripe mango/1950.jpg,unripe mango/67.jpg,2,3.774
+mango,ripe mango/2006.jpg,unripe mango/503.jpg,8,5.512
+mango,ripe mango/2006.jpg,unripe mango/703.jpg,2,3.064
+mango,ripe mango/262.jpg,unripe mango/67.jpg,3,6.119
+mango,ripe mango/402.jpg,unripe mango/537.jpg,5,3.425

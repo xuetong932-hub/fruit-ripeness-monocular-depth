@@ -37,10 +37,11 @@ python reproduce.py compare                                # compares every tabl
 
 Random forest, weighted F1, related photographs kept in one fold; one point is 0.01.
 
-- **Geometric depth features:** adding them to the depth-assisted mask changed the pooled score by −0.04 points (90% CI −0.30 to 0.22), within the ±1-point equivalence margin.
-- **Depth-assisted mask:** equivalent to the whole image on average (+0.10 points, −0.46 to 0.66). The fruits differ: depth helps for papaya, the greyscale mask for banana.
+- **Geometric depth features:** adding them to the depth-assisted mask changed the pooled score by −0.04 points (90% CI −0.30 to 0.22), within the ±1-point equivalence margin. On fruit species that were absent from training they added 0.9 points (95% CI 0.6 to 1.3, mean of 20 forests; 0.1 points with the single seed of Table X).
+- **Depth-assisted mask:** equivalent to the whole image on average (+0.10 points, −0.46 to 0.66). This was not confirmed with a second set of durian labels or with larger groups of related photographs. The fruits differ: depth helps for papaya, the greyscale mask for banana.
+- **Masks without depth:** a threshold on the colour saturation scored as high as the depth-assisted mask (0.921 against 0.918), the mask of a trained segmenter higher (0.931).
 - **Fine-tuned networks:** adding depth to EfficientNet-B0 lowered the score by 1.1 points when mixed in the first layer and gave no significant gain when fused later (five seeds).
-- **Fruit species held out:** 0.564 for whole images, 0.715 for greyscale masks and 0.740 for depth-assisted masks (mean of five fruits). The mix of image sources changes as well, and mango and papaya share one collection, so species and acquisition effects cannot be separated.
+- **Fruit species held out:** 0.564 for whole images, 0.715 for greyscale masks, 0.703 and 0.698 for two colour masks and 0.740 for depth-assisted masks (mean of five fruits). The mix of image sources changes as well, and mango and papaya share one collection, so species and acquisition effects cannot be separated.
 - **Networks on held-out species** (mean of three seeds): 0.766 for ConvNeXt-Tiny, 0.711 for EfficientNet-B0 and 0.668 with depth in the first layer. The results of single runs differ by up to 16 points for one fruit.
 - **Random versus grouped splits:** random splits scored 4.3 points higher for the random forest and 2.9 for EfficientNet-B0.
 
@@ -75,8 +76,13 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 | Test images without a related photograph (IV-B, S7v–S7x) | `main` | `revision10_checks.py unrelated` | `revision10/unrelated_*.csv` |
 | Durian images with the labels of their source (IV-F, IV-L, S15e–S15f) | `main` | `revision10_checks.py source_labels` | `revision10/source_labels_*.csv` |
 | Published and source labels on identical durian images and folds (IV-F, IV-L, S15e, S15g, S15h) | `main` | `revision11_checks.py fit tables` | `revision11/same_images_*.csv` |
+| Held-out fruits and external durian test with 20 seeds of the forest (IV-K, S11z, S11aa) | `main` | `revision12_checks.py held_out_seeds`, `external_seeds` | `revision12/held_out_seeds*`, `revision12/external_seeds.csv` |
+| Other limits of the grouping rule; results without 166 remaining images (IV-F, IV-L, S7y–S7aa) | `main` | `revision12_checks.py limits`, `remaining` | `revision12/limits_*.csv`, `revision12/remaining_*.csv` |
+| Limits of the search for label conflicts (III-A, S10c) | `main` | `revision12_checks.py conflicts --fruit <fruit>` (optional, needs the images), `conflict_table` | `revision12/conflict_*.csv` |
+| Masks from colour (IV-F, IV-K, S8f–S8i) | `features`, `main` | `revision12_checks.py colour_features`, `colour_scores` | `revision12/colour_*` |
+| Depth maps at an input size of 518 (IV-F, S9d–S9g) | `main` | `revision12_checks.py depth`, `depth_features` (both optional, see below), `depth_scores` | `revision12/depth518_*` |
 | Fig. 3, hash limits (IV-B) | `main` | `revision2_experiments.py leakclean`, `revision2_cleaned_robustness.py sweep`; figure: `revision2_figures.py` | `revision2/leakclean/`, `revision2/cleaned_extra/threshold/` |
-| Tables V–VIII, Figs. 4–6 | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
+| Tables V–VIII, Figs. 4–6, Table S11y | `main` | `revision2_experiments.py cleaned`, `revision4_audit.py stats`; figures: `revision2_figures.py` | `revision2/cleaned/`, `revision2/leakclean/anova.csv` |
 | Colour and label checks (IV-E) | `main` | `revision2_label_bias.py`, `revision2_banana_days.py`, `revision3_fuji_sensor.py` | `revision2/labelbias/`, `revision2/banana_days/`, `revision3/` |
 | Detail in the depth maps (IV-E) | – | `revision2_experiments.py highres`, then `revision2_highres_nocap.py`; `revision3_palm_depth.py` (PyTorch) | `revision2/highres_nocap/`, `revision3/palm_depth/` |
 | Checks of the statistics (IV-F) | `main` | `revision2_plan_checks.py`, `revision2_cleaned_robustness.py tuned depthsize` | `revision2/plan_checks/`, `revision2/cleaned_extra/` |
@@ -95,6 +101,7 @@ To repeat the matching itself (GPU with PyTorch, about 35 min on an RTX 5090 D):
 - **Intervals for held-out fruits:** the paper uses `outputs/revision5/lofo.csv` for the random forests and `outputs/revision8/lofo_seed_diffs.csv` for the networks. Other files come from separate resampling runs, so their limits can differ slightly.
 - **SAM masks:** Grounding DINO is prompted with the known fruit name. Up to ten boxes with the highest scores are kept, and their SAM 2.1 masks are merged. 607 of the 20,862 images have no box and use the full frame; 2,571 have several boxes.
 - **SAM masks that select the background:** an automatic screening flags 290 images (246 guava, 40 papaya, 4 mango). The masks are published as generated; `outputs/revision4/sam_fixed_results.csv` shows the effect of correcting them.
+- **Depth maps at an input size of 518:** the maps are not published (they take about 7 h on a laptop GPU: `python revision12_checks.py depth`). The features computed from them are stored in `outputs/revision12/depth518_features.npz`, and `main` starts from these.
 - **YOLO26s-cls:** HSV jitter, automatic augmentation and random erasing are switched off.
 
 ## Data
@@ -167,7 +174,7 @@ Their predictions are in `outputs/revision8/residual/networks_retrained_predicti
 | `reproduce.py` | Runs the analysis and compares the results with the published tables |
 | `app.py`, `depth_utils.py` | Feature extraction (29 colour/texture/shape + 13 depth features), classifiers, foreground masks |
 | `data_preparation/` | `generate_depth.py` (depth maps), `assemble_from_kaggle.py` (folder layout) |
-| `revision8_*.py` to `revision11_*.py` | Matching of photographs, groups and folds, checks of the split, the mask and the durian labels, verification of the networks, held-out seeds, tables and figures of the supplement |
+| `revision8_*.py` to `revision12_*.py` | Matching of photographs, groups and folds, checks of the split, the masks, the depth maps and the durian labels, verification of the networks, held-out seeds, tables and figures of the supplement |
 | `extra_experiments.py`, `revision2_*.py` to `revision6_*.py` | Experiments and figures, see the table above |
 | `dl_baselines.py` | Fine-tuned networks and zero-shot Grounding DINO + SAM 2.1 masks |
 | `mask_annotation.py` | Browser annotation tool and scoring against our manual papaya and durian masks (`outputs/annotation/`) |

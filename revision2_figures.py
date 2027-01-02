@@ -2,8 +2,8 @@
 Figures 3-6 for the second revision, on the cleaned data, in the style of make_revision_figures.py
 
     fig3_leakage_per_fruit   random vs grouped 5-fold CV (RF, baseline), cleaned data   (outputs/revision2/leakclean)
-    fig4_ablation            RF, four feature sets                          (outputs/revision2/cleaned)
-    fig5_paired              paired F1 differences, 25 classifier-fold pairs              (outputs/revision2/cleaned)
+    fig4_ablation            pre-specified RF, four feature sets                          (outputs/revision2/cleaned)
+    fig5_paired              paired F1 differences of the random forest, 25 splits        (outputs/revision2/cleaned)
     fig6_feature_scores      ANOVA F of the 42 features, cleaned data                     (outputs/revision2/leakclean)
 
 Usage: python revision2_figures.py   -> outputs/revision2/figures/
@@ -80,26 +80,27 @@ def fig4():
 
 
 def fig5():
-    res = pd.read_csv(os.path.join(R2, 'cleaned', 'per_fold.csv'))
-    res = res[res['data'] == 'cleaned']
-    wide = res.pivot_table(index=['fruit', 'model', 'fold'], columns='mode', values='f1_score')
-    diffs = {'Greyscale mask − Baseline': (100 * (wide['colourmask'] - wide['baseline']), MODE_COL['colourmask']),
-             'Depth mask − Greyscale mask': (100 * (wide['mask'] - wide['colourmask']), COLORS['cnn']),
-             '(Depth mask + 3D) − Depth mask': (100 * (wide['mask3d'] - wide['mask']), COLORS['rgbd'])}
-    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 2.3), sharey=True, gridspec_kw={'wspace': 0.08})
+    """random forest, 25 repeated splits: every split, mean and corrected 90% CI, equivalence margin of 1 point"""
+    res = pd.read_csv(os.path.join(R2, 'cleaned', 'repeated_per_fold.csv'))
+    res = res[res['model'] == 'Random Forest']
+    wide = res.pivot_table(index=['fruit', 'repeat', 'fold'], columns='mode', values='f1_score')
+    pw = pd.read_csv(os.path.join(R2, 'cleaned', 'pairwise.csv')).set_index(['fruit', 'a', 'b'])
+    panels = [('colourmask', 'baseline', 'Greyscale mask − whole image', MODE_COL['colourmask']), ('mask', 'baseline', 'Depth mask − whole image', COLORS['cnn']),
+              ('mask', 'colourmask', 'Depth mask − greyscale mask', COLORS['cnn']), ('mask3d', 'mask', '3D features added', COLORS['rgbd'])]
+    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.35), sharey=True, gridspec_kw={'wspace': 0.08})
     rng = np.random.default_rng(0)
-    for ax, (title, (d, col)) in zip(axes, diffs.items()):
-        data = [d.xs(f, level='fruit').values for f in SUBSETS]
-        bp = ax.boxplot(data, positions=range(len(SUBSETS)), widths=0.5, showfliers=False, patch_artist=True,
-                        medianprops=dict(color=INK, lw=1.0), whiskerprops=dict(color='#777777', lw=0.7),
-                        capprops=dict(color='#777777', lw=0.7), boxprops=dict(lw=0.6, ec='#777777'))
-        for b in bp['boxes']:
-            b.set_facecolor(mpl.colors.to_rgba(col, 0.18))
-        for i, v in enumerate(data):
-            ax.scatter(i + rng.uniform(-0.16, 0.16, len(v)), v, s=6, color=col, lw=0, alpha=0.9, zorder=3)
+    for ax, (a, b, title, col) in zip(axes, panels):
+        ax.axhspan(-1, 1, color='#EDEDED', lw=0, zorder=0)
         ax.axhline(0, color='#888888', lw=0.7, ls=(0, (3, 2)), zorder=1)
-        ax.set_xticks(range(len(SUBSETS)), [f.capitalize()[:3] if f != 'all' else 'All' for f in SUBSETS])
-        ax.set_title(title, fontsize=7.5, pad=4)
+        for i, f in enumerate(SUBSETS):
+            v = 100 * (wide.loc[f, a] - wide.loc[f, b]).values
+            r = pw.loc[(f, a, b)]
+            assert len(v) == 25 and abs(v.mean() - r.diff_points) < 1e-3, (f, a, b, v.mean(), r.diff_points)
+            ax.scatter(i + rng.uniform(-0.2, 0.2, 25), v, s=4, color=col, lw=0, alpha=0.4, zorder=2)
+            ax.errorbar(i, r.diff_points, yerr=[[r.diff_points - r.ci90_lo_points], [r.ci90_hi_points - r.diff_points]], fmt='o', ms=3.6, color=INK, mfc='white', mew=0.9,
+                        elinewidth=1.0, capsize=2.2, capthick=0.9, zorder=3)
+        ax.set_xticks(range(len(SUBSETS)), ['All', 'Ban.', 'Dur.', 'Gua.', 'Man.', 'Pap.'], fontsize=6.5)
+        ax.set_title(title, fontsize=7, pad=4)
         finish(ax)
     axes[0].set_ylabel('F1 difference (points)')
     for ax in axes[1:]:

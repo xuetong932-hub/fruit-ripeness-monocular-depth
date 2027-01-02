@@ -1,7 +1,7 @@
 """Revision 2, resolution check without the 512-pixel pre-shrink (plan item R1-5).
 The original DepthEstimator.predict shrinks every photo to a long side of 512 before the processor resizes it to the
 model input size, so 518/1,022-pixel inputs were partly upsampled. Here the full-resolution photo goes to the processor
-(which builds an input tensor of exactly size x size), and the predicted depth is resampled to one fixed output grid
+(which keeps the aspect ratio, scales one side to the chosen size and rounds both sides to multiples of 14), and the predicted depth is resampled to one fixed output grid
 per image (the saved-depth grid, long side <= 512), so that the high-frequency share is measured on the same pixels at
 every input size. Same 320 images, same fixed mask, same hf_ratio as run_highres. AUC direction is fixed in advance:
 ripe = positive class, score = depth high-frequency share (sigma = 2); values below 0.5 mean the opposite direction.

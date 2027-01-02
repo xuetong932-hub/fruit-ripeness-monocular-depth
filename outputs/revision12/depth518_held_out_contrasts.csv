@@ -1,0 +1,5 @@
+a,b,diff_points,ci95_lo,ci95_hi
+mask518,HC + depth mask,-0.686033,-1.508044,0.084727
+mask518,HC + colour mask,1.767753,0.0312,3.29082
+mask3d518,mask518,1.186002,0.333851,1.994413
+mask3d518fine,mask518,0.973203,0.06184,1.848681

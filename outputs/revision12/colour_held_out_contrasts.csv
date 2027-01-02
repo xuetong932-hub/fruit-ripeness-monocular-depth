@@ -1,0 +1,9 @@
+a,b,diff_points,ci95_lo,ci95_hi
+saturation,HC,13.924682,11.992566,15.603708
+saturation,HC + colour mask,-1.225103,-2.700429,0.094429
+clusters,HC,13.380201,10.87986,15.799606
+clusters,HC + colour mask,-1.769584,-4.234092,0.402318
+HC + depth mask,saturation,3.678889,2.25693,5.213166
+HC + SAM mask,saturation,2.908426,0.815578,5.16046
+HC + depth mask,clusters,4.22337,2.635412,5.972698
+HC + SAM mask,clusters,3.452907,2.021828,4.891058
